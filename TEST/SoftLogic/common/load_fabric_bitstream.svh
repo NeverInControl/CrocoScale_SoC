@@ -23,10 +23,16 @@ task automatic cpu_load_fabric_bitstream(input string default_hex_file);
         cpu_axi_write_word(MGR_BASE_ADDR + 32'h0000_0008, {bs[n+3], bs[n+2], bs[n+1], bs[n]});
     end
     $display("  -> [OK] Bitstream loaded (%0d words).", MAX_BITBYTES / 4);
-    // Pulse rst_n so newly configured soft-logic flip-flops see a clean reset;
-    // fabric configuration latches survive resetn (only ConfigFSM resets).
+    // Pulse rst_n and release software-controlled DEBUG_OUT[0] soft-reset so newly
+    // configured soft-logic flip-flops see a clean reset; configuration latches survive.
     rst_n = 1'b0;
     repeat (10) @(negedge clk);
     rst_n = 1'b1;
     repeat (10) @(negedge clk);
+    cpu_axi_write_word(MGR_BASE_ADDR + 32'h0000_1010, 32'h0000_0000);
+    repeat (4) @(negedge clk);
+    cpu_axi_write_word(MGR_BASE_ADDR + 32'h0000_1010, 32'h0000_0001);
+    repeat (4) @(negedge clk);
+    cpu_axi_write_word(MGR_BASE_ADDR + 32'h0000_100C, 32'h001F_0300);
+    repeat (4) @(negedge clk);
 endtask

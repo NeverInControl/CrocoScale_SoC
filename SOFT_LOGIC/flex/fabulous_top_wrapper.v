@@ -981,11 +981,11 @@ module fabulous_top_wrapper;
         .FAB_WEIGHT_SHIFT_EN(npu_weight_shift_en[7])
     );
 
-    // Reset and IRQ use the direct bypass paths, matching the routed NPU.
+    // Software-controllable fabric soft reset via DEBUG_OUT[0] and direct bypass IRQ.
     (* keep, BEL = "X1Y17.A" *)
     SOC_DEBUG_CTRL_BEL #(.BYPASS_RST(1'b1), .BYPASS_IRQ(1'b1)) croco_X1Y17_A (
         .FAB_USR_IRQ(efpga_usr_irq_o[0]),
-        .FAB_SLOT_SOFT_RST_N(rst_n)
+        .FAB_DEBUG_OUT0(rst_n)
     );
 
     (* keep, BEL = "X2Y17.A" *)
