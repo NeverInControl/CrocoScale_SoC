@@ -72,3 +72,11 @@ exports/
 # bin files
 *.bin
 
+# Reproducible Golden Reference .mem Vectors & Auto-Downloaded Model Weights
+# Regenerate via: python3 scripts/generate_golden_mem.py
+TEST/GoldenReference/**/*.mem
+TEST/GoldenReference/yolo_tiny/model/
+TEST/GoldenReference/gpt_chat/model/
+TEST/GoldenReference/gpt_chat/prompt_tokens.json
+TEST/GoldenReference/gpt_chat/output_chat_card.png
+

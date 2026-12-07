@@ -20,9 +20,60 @@ Usage:
 """
 
 import argparse
+import hashlib
 import os
 import struct
+import urllib.request
 import numpy as np
+
+ONNX_MODEL_SHA256 = "583fb7fdc948435ceac9fa82efc7708701efe8382a859a3dd46526b155f5f2ae"
+ONNX_MODEL_URLS = (
+    "https://huggingface.co/onnxmodelzoo/tinyyolov2-8/resolve/869707e16e57006f97d98af54cfdc8a1d388ae61/tinyyolov2-8.onnx",
+    "https://github.com/onnx/models/raw/main/validated/vision/object_detection_segmentation/tiny-yolov2/model/tinyyolov2-8.onnx",
+)
+
+
+def ensure_onnx_model(onnx_path):
+    """Ensure tinyyolov2-8.onnx exists locally, auto-downloading and verifying SHA-256 if absent."""
+    if os.path.isfile(onnx_path) and os.path.getsize(onnx_path) > 0:
+        return onnx_path
+
+    parent_dir = os.path.dirname(os.path.abspath(onnx_path))
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
+
+    tmp_path = f"{onnx_path}.part"
+    last_err = None
+    for url in ONNX_MODEL_URLS:
+        try:
+            print(f"  [DOWNLOAD] Fetching tinyyolov2-8.onnx from {url}...")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            hasher = hashlib.sha256()
+            with urllib.request.urlopen(req, timeout=180) as resp, open(tmp_path, "wb") as f:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    hasher.update(chunk)
+
+            digest = hasher.hexdigest().lower()
+            if digest != ONNX_MODEL_SHA256:
+                raise ValueError(
+                    f"SHA-256 mismatch for tinyyolov2-8.onnx: got {digest}, expected {ONNX_MODEL_SHA256}"
+                )
+            os.replace(tmp_path, onnx_path)
+            print(f"  [DOWNLOAD] Verified SHA-256 and saved {onnx_path}")
+            return onnx_path
+        except Exception as exc:
+            last_err = exc
+            if os.path.isfile(tmp_path):
+                os.remove(tmp_path)
+            print(f"  [WARN] Download failed from {url}: {exc}")
+
+    raise RuntimeError(
+        f"Unable to fetch tinyyolov2-8.onnx to {onnx_path} from official mirrors: {last_err}"
+    )
 
 VOC_CLASSES = [
     "aeroplane", "bicycle", "bird", "boat", "bottle",
@@ -283,9 +334,7 @@ def main():
     args = parser.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
-    onnx_path = args.onnx if os.path.isfile(args.onnx) else "/tmp/tinyyolov2-8.onnx"
-    if not os.path.isfile(onnx_path):
-        raise FileNotFoundError(f"ONNX model not found at {args.onnx}")
+    onnx_path = ensure_onnx_model(args.onnx)
 
     if not os.path.isfile(args.rgb):
         raise FileNotFoundError(f"Prepared RGB file not found at {args.rgb}. Run 1_prepare_image.py first.")

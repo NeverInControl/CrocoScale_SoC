@@ -22,6 +22,7 @@ All build automation, code generation, formal verification, and standalone IP pa
 | **Flatten a nested `.f` filelist into a single file** | `python3 scripts/flatten_filelists.py -f FILE_LISTS/soc.f -o gemini_workspace/soc_flat.f` |
 | **Strip Windows CRLF line endings from all `.f` files** | `python3 scripts/clean_filelists_crlf.py` |
 | **Sync NEORV32 CPU RTL & bootloader to a pinned commit** | `./scripts/update_neorv32.sh` *(writes `RTL/CPU/NEORV32_VERSION.md`)* |
+| **Regenerate all GoldenReference `.mem` vectors & models** | `python3 scripts/generate_golden_mem.py` *(run inside `pyenv golden_reference`)* |
 
 ---
 
@@ -186,5 +187,19 @@ Fetches an exact 40-character commit SHA of `stnolting/neorv32` in an isolated `
 ./scripts/update_neorv32.sh --dry-run
 ./scripts/update_neorv32.sh
 ./scripts/update_neorv32.sh --commit <40-char-sha> --tag <release-tag>
+```
+
+---
+
+### 12. `generate_golden_mem.py` — Deterministic Golden Reference `.mem` Dataset Generator
+
+Runs the deterministic Python reference pipelines under `TEST/GoldenReference/` (PyTorch, TensorFlow/TFLite, and NumPy) to regenerate all 157 `.mem` testbench vectors on demand. Automatically fetches SHA-256-verified pretrained weights for `yolo_tiny` (`tinyyolov2-8.onnx`) and `gpt_chat` (`Veyra2-Mango-15M-Instruct`) when absent.
+
+```bash
+python3 scripts/generate_golden_mem.py --help
+python3 scripts/generate_golden_mem.py --list
+python3 scripts/generate_golden_mem.py --suite core
+python3 scripts/generate_golden_mem.py --skip gpt_chat
+python3 scripts/generate_golden_mem.py
 ```
 
