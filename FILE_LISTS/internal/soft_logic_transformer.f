@@ -1,0 +1,7 @@
+SOFT_LOGIC/transformer/npu_xfmr_axil_csr.sv
+SOFT_LOGIC/transformer/npu_xfmr_fsm.sv
+SOFT_LOGIC/transformer/npu_xfmr_addr.sv
+SOFT_LOGIC/transformer/npu_xfmr_psum.sv
+SOFT_LOGIC/transformer/npu_xfmr_axi_reader.sv
+SOFT_LOGIC/transformer/npu_xfmr_axi_writer.sv
+SOFT_LOGIC/transformer/npu_xfmr_sequencer.sv
