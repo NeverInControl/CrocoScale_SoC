@@ -574,7 +574,6 @@ module tb_npu_flex_yolo_tiny;
     ) u_efpga_subsystem (
         .clk_i                   (clk),
         .rst_efpga_connector_n_i (rst_n),
-        .rst_efpga_connector_i   (rst),
         .rst_efpga_fabric_n_i    (rst_n),
         .rst_efpga_slot_n_i      ({4{rst_n}}),
         .rst_efpga_npu_n_i       (rst_n),

@@ -1,16 +1,29 @@
 `timescale 1ns / 1ps
 
 module efpga_subsystem_top #(
-    parameter int NUM_SLOTS        = 1,
-    parameter int AXI_ID_WIDTH     = 8,
-    parameter logic [31:0] HW_VERSION = 32'hFAB00001,
-    parameter int WEIGHT_SPLIT      = 8,
-    parameter int USE_LADDER_CLOCKS = target_config_pkg::TARGET_USE_LADDER_CLOCKS
+    parameter int          NUM_SLOTS               = 1,
+    parameter int          NUM_PMP_REGIONS         = 2,
+    parameter int          AXI_ID_WIDTH            = 8,
+    parameter logic [31:0] HW_VERSION              = 32'hFAB00001,
+    parameter bit          PAGE_GRANULARITY        = 1'b1,
+    parameter int          ADDR_WIDTH              = 32,
+    parameter int          WATCHDOG_LIMIT          = 512,
+    parameter int          MAX_OUTSTANDING         = 1,
+    parameter bit          ENABLE_PMP              = 1'b1,
+    parameter bit          ENABLE_WDOG_CTRL_SLAVE  = 1'b1,
+    parameter bit          ENABLE_WDOG_DMA_MASTER  = 1'b1,
+    parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
+    parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
+    parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
+    parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
+    parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
+    parameter int          WEIGHT_SPLIT            = 8,
+    parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (
     // Global Clock & eFPGA Subsystem Reset Domain Inputs (from Top-Level Reset Controller)
     input  logic                                clk_i,
     input  logic                                rst_efpga_connector_n_i, // Active-Low Reset for eFPGA AXI Connector (Manager, Decouplers, Watchdogs, Bridges)
-    input  logic                                rst_efpga_connector_i,   // Active-High Reset for eFPGA AXI Register Slices (Forencich IP)
     input  logic                                rst_efpga_fabric_n_i,    // Active-Low Configuration FSM Reset for eFPGA Fabric
     input  logic [NUM_SLOTS-1:0][3:0]           rst_efpga_slot_n_i,      // Active-Low Soft Resets for eFPGA User Softlogic Slots (4 per slot)
     input  logic [NUM_SLOTS-1:0]                rst_efpga_npu_n_i,       // Active-Low Reset for Hardened NPU Complex
@@ -110,8 +123,8 @@ module efpga_subsystem_top #(
     // =========================================================================
     // External BitBang Configuration Interface
     // =========================================================================
-    input  logic                                efpga_cfg_sclk_i = 1'b0,
-    input  logic                                efpga_cfg_sdata_i = 1'b0,
+    input  logic                                efpga_cfg_sclk_i,
+    input  logic                                efpga_cfg_sdata_i,
 
     // =========================================================================
     // Interrupt Lines to CPU and SoC Subsystems
@@ -186,13 +199,26 @@ module efpga_subsystem_top #(
     // eFPGA Connector (Isolation, Decouplers, Watchdogs, Dynamic PMP)
     // =========================================================================
     efpga_connector #(
-        .NUM_SLOTS(NUM_SLOTS),
-        .AXI_ID_WIDTH(AXI_ID_WIDTH),
-        .HW_VERSION(HW_VERSION)
+        .NUM_SLOTS               (NUM_SLOTS),
+        .NUM_PMP_REGIONS         (NUM_PMP_REGIONS),
+        .AXI_ID_WIDTH            (AXI_ID_WIDTH),
+        .HW_VERSION              (HW_VERSION),
+        .PAGE_GRANULARITY        (PAGE_GRANULARITY),
+        .ADDR_WIDTH              (ADDR_WIDTH),
+        .WATCHDOG_LIMIT          (WATCHDOG_LIMIT),
+        .MAX_OUTSTANDING         (MAX_OUTSTANDING),
+        .ENABLE_PMP              (ENABLE_PMP),
+        .ENABLE_WDOG_CTRL_SLAVE  (ENABLE_WDOG_CTRL_SLAVE),
+        .ENABLE_WDOG_DMA_MASTER  (ENABLE_WDOG_DMA_MASTER),
+        .ENABLE_WDOG_CTRL_MASTER (ENABLE_WDOG_CTRL_MASTER),
+        .ENABLE_WDOG_DMA_SLAVE   (ENABLE_WDOG_DMA_SLAVE),
+        .ENABLE_WDOG_WSTRB       (ENABLE_WDOG_WSTRB),
+        .ENABLE_WDOG_OVERFLOW    (ENABLE_WDOG_OVERFLOW),
+        .ENABLE_BRIDGE_CTRL      (ENABLE_BRIDGE_CTRL),
+        .ENABLE_BRIDGE_DMA       (ENABLE_BRIDGE_DMA)
     ) efpga_connector_inst (
         .clk_i               (clk_i),
         .rstn_i              (rst_efpga_connector_n_i),
-        .rst_i               (rst_efpga_connector_i),
 
         // Global Manager Interface
         .mgr_s_awaddr        (s_axil_mgr_awaddr),

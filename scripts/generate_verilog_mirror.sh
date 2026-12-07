@@ -6,6 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 SRC_RTL="${REPO_ROOT}/RTL"
+SRC_BUSKIT_RTL="${REPO_ROOT}/CrocoScale_BusKit/rtl"
 SRC_MACROS="${REPO_ROOT}/MACROS"
 SRC_VIVADO="${REPO_ROOT}/VIVADO"
 SRC_UNIFIED="${REPO_ROOT}/UNIFIED_GENERATED"
@@ -14,6 +15,7 @@ SRC_TEST="${REPO_ROOT}/TEST"
 SRC_FLISTS="${REPO_ROOT}/FILE_LISTS"
 OUT_DIR="${REPO_ROOT}/VERILOG_MIRROR_GENERATED"
 OUT_RTL="${OUT_DIR}/RTL"
+OUT_BUSKIT_RTL="${OUT_DIR}/CrocoScale_BusKit/rtl"
 OUT_MACROS="${OUT_DIR}/MACROS"
 OUT_VIVADO="${OUT_DIR}/VIVADO"
 OUT_UNIFIED="${OUT_DIR}/UNIFIED_GENERATED"
@@ -233,6 +235,33 @@ EOF
         echo "Transpiled: ${rel_path} -> $(basename "${out_v}")"
     done
     echo "SystemVerilog transpilation complete."
+
+    # Recreate CrocoScale_BusKit RTL hierarchy in output mirror
+    if [[ -d "${SRC_BUSKIT_RTL}" ]]; then
+        mkdir -p "${OUT_BUSKIT_RTL}"
+        find "${SRC_BUSKIT_RTL}" -type d | while read -r dir; do
+            rel_dir="${dir#"${SRC_BUSKIT_RTL}"}"
+            if [[ -n "${rel_dir}" ]]; then
+                mkdir -p "${OUT_BUSKIT_RTL}${rel_dir}"
+            fi
+        done
+
+        find "${SRC_BUSKIT_RTL}" -type f \( -name "*.v" -o -name "*.vh" -o -name "*.svh" \) | while read -r src_file; do
+            rel_path="${src_file#"${SRC_BUSKIT_RTL}/"}"
+            mkdir -p "$(dirname "${OUT_BUSKIT_RTL}/${rel_path}")"
+            cp -p "${src_file}" "${OUT_BUSKIT_RTL}/${rel_path}"
+        done
+
+        echo "Transpiling CrocoScale_BusKit RTL sources via sv2v (${SV2V_BIN})..."
+        find "${SRC_BUSKIT_RTL}" -type f -name "*.sv" | while read -r sv_file; do
+            rel_path="${sv_file#"${SRC_BUSKIT_RTL}/"}"
+            out_v="${OUT_BUSKIT_RTL}/${rel_path%.sv}.v"
+            mkdir -p "$(dirname "${out_v}")"
+            "${SV2V_BIN}" "${sv_file}" > "${out_v}"
+            echo "Transpiled BusKit: ${rel_path} -> $(basename "${out_v}")"
+        done
+        echo "CrocoScale_BusKit RTL transpilation complete."
+    fi
 
     # Recreate MACROS directory hierarchy in output mirror
     if [[ -d "${SRC_MACROS}" ]]; then
@@ -489,20 +518,28 @@ else
     lec_failed=0
     lec_skipped=0
 
+    search_src_roots=()
+    [[ -d "${SRC_BUSKIT_RTL}" ]] && search_src_roots+=("${SRC_BUSKIT_RTL}")
+    search_src_roots+=("${SRC_RTL}" "${SRC_MACROS}" "${SRC_SOFT_LOGIC}")
+
+    search_out_roots=()
+    [[ -d "${OUT_BUSKIT_RTL}" ]] && search_out_roots+=("${OUT_BUSKIT_RTL}")
+    search_out_roots+=("${OUT_RTL}" "${OUT_MACROS}" "${OUT_SOFT_LOGIC}")
+
     inc_dirs=()
     while IFS= read -r dir; do
         inc_dirs+=("-I" "${dir}")
-    done < <(find "${SRC_RTL}" "${SRC_MACROS}" "${SRC_SOFT_LOGIC}" -type d ! -path "*/CPU*")
+    done < <(find "${search_src_roots[@]}" -type d ! -path "*/CPU*")
 
     slang_lib_dirs=()
     while IFS= read -r dir; do
         slang_lib_dirs+=("-y" "${dir}")
-    done < <(find "${SRC_RTL}" "${SRC_MACROS}" "${SRC_SOFT_LOGIC}" -type d ! -path "*/CPU*")
+    done < <(find "${search_src_roots[@]}" -type d ! -path "*/CPU*")
 
     iv_lib_args=()
     while IFS= read -r dir; do
         iv_lib_args+=("-y" "${dir}" "-I" "${dir}")
-    done < <(find "${OUT_RTL}" "${OUT_MACROS}" "${OUT_SOFT_LOGIC}" -type d)
+    done < <(find "${search_out_roots[@]}" -type d)
 
     shared_models=()
     while IFS= read -r f; do
@@ -511,7 +548,7 @@ else
 
     # Determine files to verify: either full tree or target subdirectory
     if [[ -z "${TARGET_SUBDIR}" ]]; then
-        verify_source_dirs=("${SRC_RTL}" "${SRC_MACROS}" "${SRC_SOFT_LOGIC}")
+        verify_source_dirs=("${search_src_roots[@]}")
     else
         verify_source_dirs=("${REPO_ROOT}/${TARGET_SUBDIR}")
     fi
@@ -525,7 +562,11 @@ else
 
     while IFS= read -r sv_file; do
         # Determine relative path and corresponding output .v file
-        if [[ "${sv_file}" == "${SRC_MACROS}"* ]]; then
+        if [[ "${sv_file}" == "${SRC_BUSKIT_RTL}"* ]]; then
+            rel_path="CrocoScale_BusKit/rtl/${sv_file#"${SRC_BUSKIT_RTL}/"}"
+            v_file="${OUT_BUSKIT_RTL}/${sv_file#"${SRC_BUSKIT_RTL}/"}"
+            v_file="${v_file%.sv}.v"
+        elif [[ "${sv_file}" == "${SRC_MACROS}"* ]]; then
             rel_path="MACROS/${sv_file#"${SRC_MACROS}/"}"
             v_file="${OUT_MACROS}/${sv_file#"${SRC_MACROS}/"}"
             v_file="${v_file%.sv}.v"

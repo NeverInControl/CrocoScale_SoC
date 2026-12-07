@@ -369,7 +369,6 @@ module crocoscale_soc #(
     ) efpga_subsystem_top_inst (
         .clk_i                   (clk_10mhz),
         .rst_efpga_connector_n_i (sys_rstn),
-        .rst_efpga_connector_i   (sys_rst),
         .rst_efpga_fabric_n_i    (sys_rstn),
         .rst_efpga_slot_n_i      ({(4*NUM_SLOTS){sys_rstn}}),
         .rst_efpga_npu_n_i       ({NUM_SLOTS{sys_rstn}}),

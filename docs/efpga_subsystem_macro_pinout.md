@@ -17,8 +17,8 @@ module efpga_subsystem_top #(
     // =========================================================================
     // External BitBang Configuration Interface (2 Pins — North of AXI Slice)
     // =========================================================================
-    input  logic                                efpga_cfg_sclk_i = 1'b0,
-    input  logic                                efpga_cfg_sdata_i = 1'b0,
+    input  logic                                efpga_cfg_sclk_i,
+    input  logic                                efpga_cfg_sdata_i,
 
     // =========================================================================
     // External Padring PMOD Interface (24 Pins — Left North Routing Channel)
@@ -119,10 +119,10 @@ module efpga_subsystem_top #(
 
 
     // #########################################################################
-    // # SOUTH (50 Pins — 36p South AXI Slice + 14p in Left South Routing Channel)
+    // # SOUTH (49 Pins — 36p South AXI Slice + 13p in Left South Routing Channel)
     // #   1. South of AXI Slice (36p):
     // #      s_axil_mgr Read Data (R) Channel (rdata[31:0], rresp[1:0], rvalid, rready)
-    // #   2. Left Half of South Routing Channel (14p — All Clk, Resets & Interrupts)
+    // #   2. Left Half of South Routing Channel (13p — All Clk, Resets & Interrupts)
     // #########################################################################
 
     // =========================================================================
@@ -140,11 +140,10 @@ module efpga_subsystem_top #(
     output logic [NUM_SLOTS-1:0]                efpga_fault_irq_o,
 
     // =========================================================================
-    // Global Clock & eFPGA Subsystem Reset Domain Inputs (9 Pins — Left South Routing Channel)
+    // Global Clock & eFPGA Subsystem Reset Domain Inputs (8 Pins — Left South Routing Channel)
     // =========================================================================
     input  logic                                clk_i,
     input  logic                                rst_efpga_connector_n_i, // Active-Low Reset for eFPGA AXI Connector
-    input  logic                                rst_efpga_connector_i,   // Active-High Reset for AXI Register Slices
     input  logic                                rst_efpga_fabric_n_i,    // Active-Low Configuration FSM Reset for eFPGA
     input  logic [NUM_SLOTS-1:0][3:0]           rst_efpga_slot_n_i,      // Active-Low Soft Resets for User Softlogic Slots
     input  logic [NUM_SLOTS-1:0]                rst_efpga_npu_n_i        // Active-Low Reset for Hardened NPU Complex

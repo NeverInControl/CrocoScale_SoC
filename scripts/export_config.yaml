@@ -8,6 +8,9 @@ path_mappings:
   # Map external FABulous soft-fabric IP into the eFPGA Subsystem hierarchy
   - source_prefix: "FABulousProject/CrocoScale_Fabric"
     export_prefix: "eFPGA_Subsystem/FABulous"
+  # Map CrocoScale_BusKit IP into the eFPGA Subsystem hierarchy
+  - source_prefix: "CrocoScale_BusKit/rtl"
+    export_prefix: "eFPGA_Subsystem/BusKit"
 
 # Source path prefix stripping rules (top-level folders stripped before export)
 strip_prefixes:

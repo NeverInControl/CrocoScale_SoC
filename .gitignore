@@ -5,7 +5,6 @@
 # AI Scratchpad, Workspace & Notes (kept local, never published to git)
 gemini.md
 gemini_workspace/
-CrocoScale_BusKit/
 workspace/
 .gemini/
 .agents/

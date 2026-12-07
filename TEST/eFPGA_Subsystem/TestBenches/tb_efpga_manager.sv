@@ -46,6 +46,8 @@ module tb_efpga_manager;
 
     logic [NUM_SLOTS-1:0]       decoupler_req_o;
     logic [NUM_SLOTS-1:0]       decoupler_force_o;
+    logic [NUM_SLOTS-1:0]       decoupler_force_m_o;
+    logic [NUM_SLOTS-1:0]       decoupler_force_s_o;
     logic [NUM_SLOTS-1:0]       decoupler_is_decoupled_i;
     logic [NUM_SLOTS-1:0]       decoupler_host_act_i;
     logic [NUM_SLOTS-1:0]       decoupler_dma_act_i;
@@ -126,6 +128,8 @@ module tb_efpga_manager;
 
         .decoupler_req_o(decoupler_req_o),
         .decoupler_force_o(decoupler_force_o),
+        .decoupler_force_m_o(decoupler_force_m_o),
+        .decoupler_force_s_o(decoupler_force_s_o),
         .decoupler_is_decoupled_i(decoupler_is_decoupled_i),
         .decoupler_host_act_i(decoupler_host_act_i),
         .decoupler_dma_act_i(decoupler_dma_act_i),

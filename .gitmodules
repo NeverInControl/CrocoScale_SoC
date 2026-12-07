@@ -2,3 +2,7 @@
 	path = FABulousProject/CrocoScale_Fabric
 	url = https://github.com/NeverInControl/CrocoScale_Fabric
 	branch = OWAS130
+[submodule "CrocoScale_BusKit"]
+	path = CrocoScale_BusKit
+	url = https://github.com/NeverInControl/CrocoScale_BusKit.git
+	branch = main
