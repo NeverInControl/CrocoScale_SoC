@@ -3,7 +3,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2026 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -18,7 +18,7 @@ use neorv32.neorv32_package.all;
 entity neorv32_cpu_control is
   generic (
     -- General --
-    HART_ID             : natural range 0 to 1023;        -- hardware thread ID
+    HART_ID             : natural range 0 to 1;           -- hardware thread ID
     VENDOR_ID           : std_ulogic_vector(31 downto 0); -- vendor ID
     BOOT_ADDR           : std_ulogic_vector(31 downto 0); -- boot address
     DEBUG_PARK_ADDR     : std_ulogic_vector(31 downto 0); -- debug-mode parking loop entry address, 4-byte aligned
@@ -32,13 +32,15 @@ entity neorv32_cpu_control is
     RISCV_ISA_U         : boolean; -- user mode extension
     RISCV_ISA_Zaamo     : boolean; -- atomic read-modify-write extension
     RISCV_ISA_Zalrsc    : boolean; -- atomic reservation-set operations extension
-    RISCV_ISA_Zcb       : boolean; -- additional code size reduction instructions
     RISCV_ISA_Zba       : boolean; -- shifted-add bit-manipulation extension
     RISCV_ISA_Zbb       : boolean; -- basic bit-manipulation extension
+    RISCV_ISA_Zbc       : boolean; -- carry-less multiplication instructions
     RISCV_ISA_Zbkb      : boolean; -- bit-manipulation instructions for cryptography
     RISCV_ISA_Zbkc      : boolean; -- carry-less multiplication instructions
     RISCV_ISA_Zbkx      : boolean; -- cryptography crossbar permutation extension
     RISCV_ISA_Zbs       : boolean; -- single-bit bit-manipulation extension
+    RISCV_ISA_Zcb       : boolean; -- additional code size reduction instructions
+    RISCV_ISA_Zcmop     : boolean; -- compressed may-be-operations
     RISCV_ISA_Zfinx     : boolean; -- 32-bit floating-point extension
     RISCV_ISA_Zibi      : boolean; -- branch with immediate
     RISCV_ISA_Zicntr    : boolean; -- base counters
@@ -79,14 +81,14 @@ entity neorv32_cpu_control is
     xcsr_rdata_i  : in  std_ulogic_vector(31 downto 0); -- external CSR read data
     -- interrupts --
     irq_dbg_i     : in  std_ulogic;                     -- debug mode (halt) request
-    irq_machine_i : in  std_ulogic_vector(2 downto 0);  -- RISC-V interrupt
+    irq_machine_i : in  std_ulogic_vector(2 downto 0);  -- RISC-V interrupts
     irq_fast_i    : in  std_ulogic_vector(15 downto 0); -- fast interrupts
     -- load/store unit interface --
     lsu_wait_i    : in  std_ulogic;                     -- wait for data bus
     lsu_mar_i     : in  std_ulogic_vector(31 downto 0); -- memory address register
     lsu_err_i     : in  std_ulogic_vector(3 downto 0)   -- alignment/access errors
   );
-end neorv32_cpu_control;
+end entity;
 
 architecture neorv32_cpu_control_rtl of neorv32_cpu_control is
 
@@ -96,32 +98,30 @@ architecture neorv32_cpu_control_rtl of neorv32_cpu_control is
   type exec_t is record
     state : exec_state_t;
     ir    : std_ulogic_vector(31 downto 0); -- instruction word being executed right now
+    irc   : std_ulogic_vector(15 downto 0); -- original 16-bit format of "ir"
     ci    : std_ulogic;                     -- current instruction is decompressed instruction
     pc    : std_ulogic_vector(31 downto 0); -- current PC (current instruction)
     pc2   : std_ulogic_vector(31 downto 0); -- next PC (next linear instruction)
   end record;
-  signal exec, exec_nxt : exec_t;
+  signal exec, exec_nxt : exec_t; -- FSM
   signal ctrl, ctrl_nxt : ctrl_bus_t; -- CPU control bus
 
-  -- trap controller --
-  type trap_t is record
-    exc_buf   : std_ulogic_vector(exc_width_c-1 downto 0); -- synchronous exception buffer (one bit per exception)
-    exc_fire  : std_ulogic;                                -- set if there is a valid source in the exception buffer
-    irq_pnd   : std_ulogic_vector(irq_width_c-1 downto 0); -- pending interrupt
-    irq_buf   : std_ulogic_vector(irq_width_c-1 downto 0); -- asynchronous exception/interrupt buffer (one bit per interrupt)
-    irq_fire  : std_ulogic_vector(1 downto 0);             -- set if an interrupt is actually kicking in
-    cause     : std_ulogic_vector(6 downto 0);             -- trap ID for cause CSRs
-    pc        : std_ulogic_vector(31 downto 0);            -- trap program counter
-    env_pend  : std_ulogic; -- pending start of trap environment
-    env_enter : std_ulogic; -- enter trap environment
-    env_exit  : std_ulogic; -- leave trap environment
-    instr_be  : std_ulogic; -- instruction fetch bus error
-    instr_ma  : std_ulogic; -- instruction fetch misaligned address
-    instr_il  : std_ulogic; -- illegal instruction
-    ecall     : std_ulogic; -- ecall instruction
-    ebreak    : std_ulogic; -- ebreak instruction
-  end record;
-  signal trap : trap_t;
+  -- trap logic --
+  signal exc_buf   : std_ulogic_vector(exc_width_c-1 downto 0); -- synchronous exception buffer (one bit per exception)
+  signal exc_fire  : std_ulogic;                                -- set if there is a valid source in the exception buffer
+  signal irq_pnd   : std_ulogic_vector(irq_width_c-1 downto 0); -- pending interrupt
+  signal irq_buf   : std_ulogic_vector(irq_width_c-1 downto 0); -- asynchronous exception/interrupt buffer (one bit per interrupt)
+  signal irq_fire  : std_ulogic_vector(1 downto 0);             -- set if an interrupt is actually kicking in
+  signal env_pend  : std_ulogic; -- pending start of trap environment
+  signal env_enter : std_ulogic; -- enter trap environment
+  signal env_exit  : std_ulogic; -- leave trap environment
+  signal instr_be  : std_ulogic; -- instruction fetch bus error
+  signal instr_ma  : std_ulogic; -- instruction fetch misaligned address
+  signal instr_il  : std_ulogic; -- illegal instruction
+  signal ecall     : std_ulogic; -- ecall instruction
+  signal ebreak    : std_ulogic; -- ebreak instruction
+  signal epc       : std_ulogic_vector(31 downto 0); -- trap program counter
+  signal ecause    : std_ulogic_vector(6 downto 0);  -- trap ID for cause CSRs
 
   -- control and status registers (CSR) --
   type csr_t is record
@@ -139,9 +139,8 @@ architecture neorv32_cpu_control_rtl of neorv32_cpu_control is
     mcause       : std_ulogic_vector(5 downto 0);  -- machine trap cause
     mtvec        : std_ulogic_vector(31 downto 0); -- machine trap-handler base address
     mtval        : std_ulogic_vector(31 downto 0); -- machine bad address or instruction
-    mtinst       : std_ulogic_vector(31 downto 0); -- machine trap instruction
     mscratch     : std_ulogic_vector(31 downto 0); -- machine scratch register
-    mcounteren   : std_ulogic_vector(2 downto 0);  -- machine counter access enable: instruction, time, cycle
+    mcounteren   : std_ulogic_vector(31 downto 0); -- machine counter access enable
     dcsr_ebreakm : std_ulogic; -- behavior of ebreak instruction in m-mode
     dcsr_ebreaku : std_ulogic; -- behavior of ebreak instruction in u-mode
     dcsr_step    : std_ulogic; -- single-step mode
@@ -150,7 +149,7 @@ architecture neorv32_cpu_control_rtl of neorv32_cpu_control is
     dpc          : std_ulogic_vector(31 downto 0); -- mode program counter
     dscratch0    : std_ulogic_vector(31 downto 0); -- debug mode scratch register 0
   end record;
-  signal csr : csr_t;
+  signal csr : csr_t; -- register set
   signal csr_wdata, csr_rdata, dcsr_rdata : std_ulogic_vector(31 downto 0); -- read/write data
 
   -- debug-mode controller --
@@ -164,9 +163,11 @@ architecture neorv32_cpu_control_rtl of neorv32_cpu_control is
   signal monitor_cnt  : std_ulogic_vector(alu_cp_tmo_c downto 0); -- execution monitor cycle counter
   signal csr_valid    : std_ulogic_vector(2 downto 0); -- CSR access: [2] implemented, [1] r/w access, [0] privilege
   signal illegal_cmd  : std_ulogic; -- illegal instruction check
-  signal cnt_event    : std_ulogic_vector(10 downto 0); -- counter events
+  signal cnt_event    : std_ulogic_vector(cnt_event_width_c-1 downto 0); -- counter events
   signal ebreak_trig  : std_ulogic; -- environment break exception trigger
   signal trap_env     : std_ulogic_vector(6 downto 0); -- environment call cause-value helper
+  signal retire_start : std_ulogic; -- start of instruction retire tracking
+  signal retired      : std_ulogic; -- tracked instruction has retired
 
 begin
 
@@ -176,10 +177,10 @@ begin
 
   -- Branch Condition Check -----------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  branch_check: process(exec, alu_cmp_i)
+  branch_check: process(exec.ir, alu_cmp_i)
   begin
     if (exec.ir(instr_opcode_lsb_c+2) = '0') then -- conditional branch
-      if (exec.ir(instr_funct3_msb_c) = '0') then -- bge / bne
+      if (exec.ir(instr_funct3_msb_c) = '0') then -- beq / bne
         branch_taken <= alu_cmp_i(0) xor exec.ir(instr_funct3_lsb_c);
       else -- blt(u) / bge(u)
         branch_taken <= alu_cmp_i(1) xor exec.ir(instr_funct3_lsb_c);
@@ -187,7 +188,7 @@ begin
     else -- unconditional branch are always taken
       branch_taken <= '1';
     end if;
-  end process branch_check;
+  end process;
 
 
   -- Execution Micro Sequencer Sync ---------------------------------------------------------
@@ -195,22 +196,24 @@ begin
   exec_sync: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      ctrl       <= ctrl_bus_zero_c;
+      ctrl       <= ctrl_bus_terminate_c;
       exec.state <= S_RESTART;
       exec.ir    <= (others => '0');
+      exec.irc   <= (others => '0');
       exec.ci    <= '0';
       exec.pc    <= BOOT_ADDR(31 downto 2) & "00"; -- 32-bit-aligned boot address
-      exec.pc2   <= BOOT_ADDR(31 downto 2) & "00"; -- 32-bit-aligned boot address
+      exec.pc2   <= BOOT_ADDR(31 downto 2) & "00";
     elsif rising_edge(clk_i) then
       ctrl <= ctrl_nxt;
       exec <= exec_nxt;
     end if;
-  end process exec_sync;
+  end process;
 
 
   -- Execution Micro Sequencer Comb ---------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  exec_comb: process(exec, debug_ctrl, trap, hwtrig_i, frontend_i, csr, ctrl, alu_cp_done_i, lsu_wait_i, alu_add_i, branch_taken)
+  exec_comb: process(exec, env_pend, exc_fire, ecause, exc_buf, irq_buf, debug_ctrl, hwtrig_i,
+                     frontend_i, csr, ctrl, alu_cp_done_i, lsu_wait_i, alu_add_i, branch_taken)
     variable opcode_v : std_ulogic_vector(6 downto 0);
     variable funct7_v : std_ulogic_vector(6 downto 0);
     variable funct3_v : std_ulogic_vector(2 downto 0);
@@ -222,13 +225,13 @@ begin
 
     -- defaults --
     exec_nxt          <= exec;
-    trap.env_enter    <= '0';
-    trap.env_exit     <= '0';
-    trap.instr_be     <= '0';
-    trap.instr_ma     <= '0';
-    trap.ecall        <= '0';
-    trap.ebreak       <= '0';
-    ctrl_nxt          <= ctrl_bus_zero_c; -- all zero/off by default (ALU operation = ZERO, ALU.adder_out = ADD)
+    env_enter         <= '0';
+    env_exit          <= '0';
+    instr_be          <= '0';
+    instr_ma          <= '0';
+    ecall             <= '0';
+    ebreak            <= '0';
+    ctrl_nxt          <= ctrl_bus_terminate_c; -- all zero/off by default (ALU operation = ZERO, ALU.adder_out = ADD)
     ctrl_nxt.csr_addr <= ctrl.csr_addr; -- keep previous CSR address
     ctrl_nxt.lsu_rd   <= ctrl.lsu_rd; -- keep memory read access type
     ctrl_nxt.lsu_wr   <= ctrl.lsu_wr; -- keep memory write access type
@@ -237,8 +240,7 @@ begin
     case opcode_v is
       when opcode_store_c  => ctrl_nxt.alu_imm <= replicate_f(exec.ir(31), 21) & exec.ir(30 downto 25) & exec.ir(11 downto 7); -- S-type
       when opcode_branch_c => ctrl_nxt.alu_imm <= replicate_f(exec.ir(31), 20) & exec.ir(7) & exec.ir(30 downto 25) & exec.ir(11 downto 8) & '0'; -- B-type
-      when opcode_lui_c |
-           opcode_auipc_c  => ctrl_nxt.alu_imm <= exec.ir(31 downto 12) & x"000"; -- U-type
+      when opcode_lui_c | opcode_auipc_c => ctrl_nxt.alu_imm <= exec.ir(31 downto 12) & x"000"; -- U-type
       when opcode_jal_c    => ctrl_nxt.alu_imm <= replicate_f(exec.ir(31), 12) & exec.ir(19 downto 12) & exec.ir(20) & exec.ir(30 downto 21) & '0'; -- J-type
       when opcode_amo_c    => ctrl_nxt.alu_imm <= (others => '0'); -- atomic memory access
       when others          => ctrl_nxt.alu_imm <= replicate_f(exec.ir(31), 21) & exec.ir(30 downto 21) & exec.ir(20); -- I-type
@@ -270,7 +272,7 @@ begin
 
       when S_DISPATCH => -- wait for ISSUE ENGINE to emit a valid instruction word
       -- ------------------------------------------------------------
-        -- prepare update of next-PC (pc2) in S_EXECUTE state --
+        -- prepare PC increment (pc2 in S_EXECUTE state) --
         ctrl_nxt.alu_opa_mux <= '1'; -- opa = current PC
         ctrl_nxt.alu_opb_mux <= '1'; -- opb = immediate = +2/4
         if RISCV_ISA_C and (frontend_i.compr = '1') then
@@ -279,31 +281,33 @@ begin
           ctrl_nxt.alu_imm <= x"00000004";
         end if;
         -- dispatch instruction --
-        if (trap.env_pend = '1') or (trap.exc_fire = '1') then -- pending trap or pending exception (fast)
+        if (env_pend = '1') or (exc_fire = '1') then -- pending trap or pending exception (fast)
           exec_nxt.state <= S_TRAP_ENTER;
         elsif (frontend_i.valid = '1') and (hwtrig_i = '0') then -- new instruction word available and no pending HW trigger
-          trap.instr_be  <= frontend_i.fault; -- access fault during instruction fetch
+          instr_be       <= frontend_i.fault; -- access fault during instruction fetch
           exec_nxt.ci    <= frontend_i.compr; -- this is a decompressed instruction
-          exec_nxt.ir    <= frontend_i.instr; -- actual instruction word
+          exec_nxt.ir    <= frontend_i.i32; -- actual instruction word
+          exec_nxt.irc   <= frontend_i.i16; -- original instruction word
           exec_nxt.pc    <= exec.pc2(31 downto 1) & '0';
           exec_nxt.state <= S_EXECUTE; -- start executing new instruction
-          if (frontend_i.instr(instr_opcode_msb_c downto instr_opcode_lsb_c+2) = opcode_system_c(6 downto 2)) then
-            ctrl_nxt.csr_addr <= frontend_i.instr(instr_imm12_msb_c downto instr_imm12_lsb_c); -- reduce switching activity on csr_addr net
-          end if;
+        end if;
+        -- buffer CSR address for SYSTEM instructions to reduce switching activity on csr_addr net --
+        if (frontend_i.i32(instr_opcode_msb_c downto instr_opcode_lsb_c+2) = opcode_system_c(6 downto 2)) then
+          ctrl_nxt.csr_addr <= frontend_i.i32(instr_imm12_msb_c downto instr_imm12_lsb_c);
         end if;
 
       when S_TRAP_ENTER => -- enter trap environment and jump to trap vector
       -- ------------------------------------------------------------
-        if (trap.cause(5) = '1') and RISCV_ISA_Sdext then -- debug mode entry
+        if (ecause(5) = '1') and RISCV_ISA_Sdext then -- debug mode entry
           exec_nxt.pc2 <= DEBUG_PARK_ADDR(31 downto 2) & "00"; -- start at "parking loop" <normal_entry>
         elsif (debug_ctrl.run = '1') and RISCV_ISA_Sdext then -- any other trap INSIDE debug mode
           exec_nxt.pc2 <= DEBUG_EXC_ADDR(31 downto 2) & "00"; -- start at "parking loop" <exception_entry>
-        elsif (csr.mtvec(0) = '1') and (trap.cause(6) = '1') then -- M-mode trap: vectored mode and interrupt
-          exec_nxt.pc2 <= csr.mtvec(31 downto 7) & trap.cause(4 downto 0) & "00"; -- PC = mtvec + 4 * mcause
+        elsif (csr.mtvec(0) = '1') and (ecause(6) = '1') then -- M-mode trap: vectored mode and interrupt
+          exec_nxt.pc2 <= csr.mtvec(31 downto 7) & ecause(4 downto 0) & "00"; -- PC = mtvec + 4 * mcause
         else -- M-mode trap: direct mode
           exec_nxt.pc2 <= csr.mtvec(31 downto 2) & "00"; -- PC = mtvec
         end if;
-        trap.env_enter <= '1';
+        env_enter      <= '1';
         exec_nxt.state <= S_RESTART; -- restart instruction fetch
 
       when S_TRAP_EXIT => -- return from trap environment and jump to trap PC
@@ -313,7 +317,7 @@ begin
         else -- normal end of trap
           exec_nxt.pc2 <= csr.mepc(31 downto 1) & '0';
         end if;
-        trap.env_exit  <= '1';
+        env_exit       <= '1';
         exec_nxt.state <= S_RESTART; -- restart instruction fetch
 
       when S_EXECUTE => -- decode and prepare execution (FSM will be here for exactly 1 cycle in any case)
@@ -341,7 +345,7 @@ begin
               ctrl_nxt.alu_sub <= '1';
             end if;
 
-            -- is base rv32i/e ALU[I] instruction (excluding shifts)? --
+            -- base rv32 ALU[I] instruction (excluding shifts) --
             if ((opcode_v(5) = '0') and (funct3_v /= funct3_sll_c) and (funct3_v /= funct3_sr_c)) or -- base ALUI instruction (excluding SLLI, SRLI, SRAI)
                ((opcode_v(5) = '1') and (((funct3_v = funct3_sadd_c) and (funct7_v = "0000000")) or ((funct3_v = funct3_sadd_c) and (funct7_v = "0100000")) or
                                          ((funct3_v = funct3_slt_c)  and (funct7_v = "0000000")) or ((funct3_v = funct3_sltu_c) and (funct7_v = "0000000")) or
@@ -350,7 +354,7 @@ begin
               ctrl_nxt.rf_wb_en <= '1'; -- valid RF write-back (won't happen if exception)
               exec_nxt.state    <= S_DISPATCH;
             else -- [NOTE] illegal ALU[I] instructions are handled as multi-cycle operations that will time-out if no ALU co-processor responds
-              ctrl_nxt.alu_cp_alu <= '1'; -- trigger ALU[I] opcode co-processor
+              ctrl_nxt.alu_cp_alu <= '1'; -- trigger ALU[I] co-processor
               exec_nxt.state      <= S_ALU_WAIT;
             end if;
 
@@ -386,17 +390,20 @@ begin
 
           -- memory fence operations --
           when opcode_fence_c =>
-            ctrl_nxt.lsu_fence <= not exec.ir(instr_funct3_lsb_c); -- data fence
-            ctrl_nxt.if_fence  <= exec.ir(instr_funct3_lsb_c); -- instruction fence
-            exec_nxt.state     <= S_RESTART; -- reset instruction fetch & IPB via branch to next-PC (actually only required for fence.i)
+            if (exec.ir(instr_funct3_lsb_c) = '1') then -- fence.i
+              ctrl_nxt.if_fence <= '1'; -- instruction fence
+            else -- fence
+              ctrl_nxt.lsu_fence <= or_reduce_f(exec.ir(31 downto 24)); -- data fence if pred/succ != 0; execute as NOP otherwise
+            end if;
+            exec_nxt.state <= S_RESTART; -- reset instruction fetch & IPB via branch to next-PC (only required for fence.i)
 
           -- FPU: floating-point operations --
           when opcode_fpu_c =>
             ctrl_nxt.alu_cp_fpu <= '1';
             exec_nxt.state      <= S_ALU_WAIT; -- will be aborted by monitor timeout if FPU is not implemented
 
-          -- CFU: custom RISC-V instructions --
-          when opcode_cust0_c | opcode_cust1_c =>
+          -- CFU: custom / extended RISC-V instructions --
+          when opcode_cust0_c | opcode_cust1_c | opcode_op32_c | opcode_op32i_c =>
             ctrl_nxt.alu_cp_cfu <= '1';
             exec_nxt.state      <= S_ALU_WAIT; -- will be aborted by monitor timeout if CFU is not implemented
 
@@ -413,7 +420,7 @@ begin
       -- ------------------------------------------------------------
         ctrl_nxt.alu_op   <= alu_op_cp_c;
         ctrl_nxt.rf_wb_en <= alu_cp_done_i; -- valid RF write-back (won't happen if exception)
-        if (alu_cp_done_i = '1') or (or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c)) = '1') then
+        if (alu_cp_done_i = '1') or (or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c)) = '1') then
           exec_nxt.state <= S_DISPATCH;
         end if;
 
@@ -423,16 +430,18 @@ begin
           ctrl_nxt.if_reset <= '1'; -- reset instruction fetch to restart at next-PC (pc2)
         end if;
         if (branch_taken = '1') then -- taken/unconditional branch
-          trap.instr_ma <= alu_add_i(1) and bool_to_ulogic_f(not RISCV_ISA_C); -- branch destination misaligned?
-          exec_nxt.pc2  <= alu_add_i(31 downto 1) & '0';
+          instr_ma     <= alu_add_i(1) and bool_to_ulogic_f(not RISCV_ISA_C); -- branch destination misaligned?
+          exec_nxt.pc2 <= alu_add_i(31 downto 1) & '0';
         end if;
-        ctrl_nxt.pc_ret   <= exec.pc2(31 downto 1) & '0'; -- output return address
-        ctrl_nxt.rf_wb_en <= exec.ir(instr_opcode_lsb_c+2); -- save return address if link operation (won't happen if exception)
-        exec_nxt.state    <= S_DISPATCH;
+        if (exec.ir(instr_opcode_lsb_c+2) = '1') then -- is link operation
+          ctrl_nxt.pc_ret   <= exec.pc2(31 downto 1) & '0'; -- output return address
+          ctrl_nxt.rf_wb_en <= '1'; -- save return address (won't happen if exception)
+        end if;
+        exec_nxt.state <= S_DISPATCH;
 
       when S_MEM_REQ => -- trigger memory request
       -- ------------------------------------------------------------
-        if (or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c)) = '0') then -- memory request if no instruction exception
+        if (or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c)) = '0') then -- memory request if no instruction exception
           ctrl_nxt.lsu_req <= '1';
           exec_nxt.state   <= S_MEM_RSP;
         else
@@ -441,7 +450,7 @@ begin
 
       when S_MEM_RSP => -- wait for memory response
       -- ------------------------------------------------------------
-        if (lsu_wait_i = '0') or (or_reduce_f(trap.exc_buf(exc_laccess_c downto exc_salign_c)) = '1') then -- bus response or load/store exception
+        if (lsu_wait_i = '0') or (or_reduce_f(exc_buf(exc_laccess_c downto exc_salign_c)) = '1') then -- bus response or load/store exception
           ctrl_nxt.rf_wb_en <= ctrl.lsu_rd; -- write to RF if read operation (won't happen in case of exception)
           exec_nxt.state    <= S_DISPATCH;
         end if;
@@ -449,14 +458,14 @@ begin
       when S_SYSTEM => -- CSR/ENVIRONMENT operation; no effect if illegal instruction
       -- ------------------------------------------------------------
         exec_nxt.state <= S_DISPATCH; -- default
-        if (or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c)) = '0') then -- non-illegal instruction
+        if (or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c)) = '0') then -- non-illegal instruction
           if (funct3_v = funct3_env_c) then -- environment instruction
             case exec.ir(instr_imm12_lsb_c+2 downto instr_imm12_lsb_c) is -- three LSBs are sufficient here
-              when "000"  => trap.ecall     <= '1'; -- ecall
-              when "001"  => trap.ebreak    <= '1'; -- ebreak
-              when "010"  => exec_nxt.state <= S_TRAP_EXIT; -- xret
-              when "101"  => exec_nxt.state <= S_SLEEP; -- wfi
-              when others => exec_nxt.state <= S_DISPATCH; -- illegal or CSR operation
+              when "000"  => ecall          <= '1';         -- ecall
+              when "001"  => ebreak         <= '1';         -- ebreak
+              when "010"  => exec_nxt.state <= S_TRAP_EXIT; -- mret/dret
+              when "101"  => exec_nxt.state <= S_SLEEP;     -- wfi
+              when others => exec_nxt.state <= S_DISPATCH;  -- illegal or CSR operation
             end case;
           elsif (funct3_v /= funct3_zimop_c) and -- write to CSR if not may-be-operation
                 ((funct3_v = funct3_csrrw_c) or (funct3_v = funct3_csrrwi_c) or (exec.ir(instr_rs1_msb_c downto instr_rs1_lsb_c) /= "00000")) then
@@ -468,26 +477,26 @@ begin
 
       when others => -- S_SLEEP / undefined state: halt CPU
       -- ------------------------------------------------------------
-        if (or_reduce_f(trap.irq_buf) = '1') or (trap.exc_fire = '1') then -- wake up on enabled pending IRQ or if pending exception
+        if (or_reduce_f(irq_buf) = '1') or (exc_fire = '1') then -- wake up on enabled pending IRQ or on pending exception
           exec_nxt.state <= S_DISPATCH;
         end if;
 
     end case;
-  end process exec_comb;
+  end process;
 
 
   -- CPU Control Bus Output -----------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   -- instruction fetch --
-  ctrl_o.if_fence     <= ctrl.if_fence;
   ctrl_o.if_reset     <= ctrl_nxt.if_reset; -- this is an ASYNC control signal!
   ctrl_o.if_ready     <= '1' when (exec.state = S_DISPATCH) else '0';
+  ctrl_o.if_fence     <= ctrl.if_fence;
   -- program counter --
   ctrl_o.pc_cur       <= exec.pc(31 downto 1) & '0';
   ctrl_o.pc_nxt       <= exec.pc2(31 downto 1) & '0';
   ctrl_o.pc_ret       <= ctrl.pc_ret(31 downto 1) & '0';
   -- register file --
-  ctrl_o.rf_wb_en     <= ctrl.rf_wb_en and (not or_reduce_f(trap.exc_buf(exc_laccess_c downto exc_iaccess_c))); -- no sync. exception
+  ctrl_o.rf_wb_en     <= ctrl.rf_wb_en and (not or_reduce_f(exc_buf(exc_laccess_c downto exc_iaccess_c))); -- write if no sync exception
   ctrl_o.rf_rs1       <= exec.ir(instr_rs1_msb_c downto instr_rs1_lsb_c);
   ctrl_o.rf_rs2       <= exec.ir(instr_rs2_msb_c downto instr_rs2_lsb_c);
   ctrl_o.rf_rd        <= exec.ir(instr_rd_msb_c downto instr_rd_lsb_c);
@@ -499,17 +508,17 @@ begin
   ctrl_o.alu_opb_mux  <= ctrl.alu_opb_mux;
   ctrl_o.alu_unsigned <= ctrl.alu_unsigned;
   ctrl_o.alu_imm      <= ctrl.alu_imm;
-  ctrl_o.alu_cp_alu   <= ctrl.alu_cp_alu and (not or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
-  ctrl_o.alu_cp_cfu   <= ctrl.alu_cp_cfu and (not or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
-  ctrl_o.alu_cp_fpu   <= ctrl.alu_cp_fpu and (not or_reduce_f(trap.exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
+  ctrl_o.alu_cp_alu   <= ctrl.alu_cp_alu and (not or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
+  ctrl_o.alu_cp_cfu   <= ctrl.alu_cp_cfu and (not or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
+  ctrl_o.alu_cp_fpu   <= ctrl.alu_cp_fpu and (not or_reduce_f(exc_buf(exc_ialign_c downto exc_iaccess_c))); -- trigger if no instruction exception
   -- load/store unit --
   ctrl_o.lsu_req      <= ctrl.lsu_req;
   ctrl_o.lsu_rd       <= ctrl.lsu_rd;
   ctrl_o.lsu_wr       <= ctrl.lsu_wr;
   ctrl_o.lsu_mo_en    <= '1' when (exec.state = S_MEM_REQ) else '0'; -- write memory output registers
   ctrl_o.lsu_mi_en    <= '1' when (exec.state = S_MEM_RSP) else '0'; -- write memory input registers
-  ctrl_o.lsu_fence    <= ctrl.lsu_fence;
   ctrl_o.lsu_priv     <= csr.mstatus_mpp when (csr.mstatus_mprv = '1') else csr.prv_level; -- effective privilege level for loads/stores in M-mode
+  ctrl_o.lsu_fence    <= ctrl.lsu_fence;
   -- control and status registers --
   ctrl_o.csr_we       <= ctrl.csr_we;
   ctrl_o.csr_re       <= ctrl.csr_re;
@@ -521,26 +530,43 @@ begin
   ctrl_o.ir_funct3    <= exec.ir(instr_funct3_msb_c downto instr_funct3_lsb_c);
   ctrl_o.ir_funct12   <= exec.ir(instr_imm12_msb_c downto instr_imm12_lsb_c);
   ctrl_o.ir_opcode    <= exec.ir(instr_opcode_msb_c downto instr_opcode_lsb_c);
+  ctrl_o.ir_rvc       <= exec.irc;
   -- status --
+  ctrl_o.cpu_exec     <= '1' when (exec.state = S_EXECUTE) else '0';
   ctrl_o.cpu_priv     <= csr.prv_level;
-  ctrl_o.cpu_trap     <= trap.env_enter;
-  ctrl_o.cpu_sync_exc <= trap.exc_fire;
+  ctrl_o.cpu_trap     <= env_enter;
+  ctrl_o.cpu_sync_exc <= exc_fire;
   ctrl_o.cpu_debug    <= debug_ctrl.run;
 
 
   -- Counter Events -------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   cnt_event(cnt_event_cy_c)       <= '0' when (exec.state = S_SLEEP)                                     else '1'; -- active cycle
-  cnt_event(cnt_event_tm_c)       <= '0';
-  cnt_event(cnt_event_ir_c)       <= '1' when (exec.state = S_EXECUTE)                                   else '0'; -- retired (=executed) instr.
-  cnt_event(cnt_event_compr_c)    <= '1' when (exec.state = S_EXECUTE) and (exec.ci = '1')               else '0'; -- executed compressed instr.
+  cnt_event(cnt_event_ir_c)       <= '1' when (retired = '1')                                            else '0'; -- retired instr.
+  cnt_event(cnt_event_ci_c)       <= '1' when (retired = '1') and (exec.ci = '1')                        else '0'; -- retired compressed instr.
   cnt_event(cnt_event_wait_dis_c) <= '1' when (exec.state = S_DISPATCH) and (frontend_i.valid = '0')     else '0'; -- instruction dispatch wait
   cnt_event(cnt_event_wait_alu_c) <= '1' when (exec.state = S_ALU_WAIT)                                  else '0'; -- multi-cycle ALU wait
-  cnt_event(cnt_event_branch_c)   <= '1' when (exec.state = S_BRANCH)                                    else '0'; -- executed branch instruction
-  cnt_event(cnt_event_ctrlflow_c) <= '1' when (ctrl.if_reset = '1') and (exec.ir(6 downto 2) /= "00011") else '0'; -- control flow transfer
-  cnt_event(cnt_event_load_c)     <= '1' when (ctrl.lsu_req = '1') and (ctrl.lsu_rd = '1')               else '0'; -- executed load operation
-  cnt_event(cnt_event_store_c)    <= '1' when (ctrl.lsu_req = '1') and (ctrl.lsu_wr = '1')               else '0'; -- executed store operation
   cnt_event(cnt_event_wait_lsu_c) <= '1' when (ctrl.lsu_req = '0') and (exec.state = S_MEM_RSP)          else '0'; -- load/store memory wait
+  cnt_event(cnt_event_delta_c)    <= '1' when (ctrl.if_reset = '1') and (exec.ir(6 downto 2) /= "00011") else '0'; -- control flow transfer
+  cnt_event(cnt_event_load_c)     <= '1' when (ctrl.lsu_req = '1') and (ctrl.lsu_rd = '1')               else '0'; -- memory load
+  cnt_event(cnt_event_store_c)    <= '1' when (ctrl.lsu_req = '1') and (ctrl.lsu_wr = '1')               else '0'; -- memory store
+
+  -- retire tracking --
+  retire_tracking: process(rstn_i, clk_i)
+  begin
+    if (rstn_i = '0') then
+      retire_start <= '0';
+    elsif rising_edge(clk_i) then
+      if (exec.state = S_DISPATCH) then -- instruction completed
+        retire_start <= '0';
+      elsif (exec.state = S_EXECUTE) then -- instruction started
+        retire_start <= '1';
+      end if;
+    end if;
+  end process;
+
+  -- instruction has retired: execution completed without any sync. exception --
+  retired <= '1' when (retire_start = '1') and (exec.state = S_DISPATCH) and (exc_fire = '0') else '0';
 
 
   -- ****************************************************************************************************************************
@@ -551,9 +577,9 @@ begin
   -- -------------------------------------------------------------------------------------------
   csr_check: process(ctrl, exec, csr, debug_ctrl)
   begin
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     -- Available at all
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     case ctrl.csr_addr is
 
       -- floating-point-unit CSRs --
@@ -561,10 +587,9 @@ begin
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Zfinx);
 
       -- machine trap setup/handling, environment/information registers, etc. --
-      when csr_mstatus_c  | csr_mstatush_c      | csr_misa_c      | csr_mie_c     | csr_mtvec_c  |
-           csr_mscratch_c | csr_mepc_c          | csr_mcause_c    | csr_mip_c     | csr_mtval_c  |
-           csr_mtinst_c   | csr_mcountinhibit_c | csr_mvendorid_c | csr_marchid_c | csr_mimpid_c |
-           csr_mhartid_c  | csr_mconfigptr_c    | csr_mxisa_c =>
+      when csr_mstatus_c       | csr_mstatush_c  | csr_misa_c    | csr_mie_c    | csr_mtvec_c | csr_mhartid_c    |
+           csr_mscratch_c      | csr_mepc_c      | csr_mcause_c  | csr_mip_c    | csr_mtval_c | csr_mconfigptr_c |
+           csr_mcountinhibit_c | csr_mvendorid_c | csr_marchid_c | csr_mimpid_c | csr_mxisa_c | csr_mxisah_c =>
         csr_valid(2) <= '1';
 
       -- machine-controlled user-mode CSRs --
@@ -579,20 +604,51 @@ begin
            csr_pmpaddr12_c | csr_pmpaddr13_c | csr_pmpaddr14_c | csr_pmpaddr15_c =>
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Smpmp);
 
-      -- hardware performance monitors (HPM) --
-      when csr_mhpmcounter3_c   | csr_mhpmcounter4_c   | csr_mhpmcounter5_c   | csr_mhpmcounter6_c   | csr_mhpmcounter7_c   |
-           csr_mhpmcounter8_c   | csr_mhpmcounter9_c   | csr_mhpmcounter10_c  | csr_mhpmcounter11_c  | csr_mhpmcounter12_c  |
-           csr_mhpmcounter13_c  | csr_mhpmcounter14_c  | csr_mhpmcounter15_c  | -- machine counters LOW
-           csr_mhpmcounter3h_c  | csr_mhpmcounter4h_c  | csr_mhpmcounter5h_c  | csr_mhpmcounter6h_c  | csr_mhpmcounter7h_c  |
-           csr_mhpmcounter8h_c  | csr_mhpmcounter9h_c  | csr_mhpmcounter10h_c | csr_mhpmcounter11h_c | csr_mhpmcounter12h_c |
-           csr_mhpmcounter13h_c | csr_mhpmcounter14h_c | csr_mhpmcounter15h_c | -- machine counters HIGH
-           csr_mhpmevent3_c     | csr_mhpmevent4_c     | csr_mhpmevent5_c     | csr_mhpmevent6_c     | csr_mhpmevent7_c     |
-           csr_mhpmevent8_c     | csr_mhpmevent9_c     | csr_mhpmevent10_c    | csr_mhpmevent11_c    | csr_mhpmevent12_c    |
-           csr_mhpmevent13_c    | csr_mhpmevent14_c    | csr_mhpmevent15_c => -- machine event configuration
+      when csr_hpmcounter3_c    | csr_hpmcounter4_c    | csr_hpmcounter5_c    | csr_hpmcounter6_c    |
+           csr_hpmcounter7_c    | csr_hpmcounter8_c    | csr_hpmcounter9_c    | csr_hpmcounter10_c   |
+           csr_hpmcounter11_c   | csr_hpmcounter12_c   | csr_hpmcounter13_c   | csr_hpmcounter14_c   |
+           csr_hpmcounter15_c   | csr_hpmcounter16_c   | csr_hpmcounter17_c   | csr_hpmcounter18_c   |
+           csr_hpmcounter19_c   | csr_hpmcounter20_c   | csr_hpmcounter21_c   | csr_hpmcounter22_c   |
+           csr_hpmcounter23_c   | csr_hpmcounter24_c   | csr_hpmcounter25_c   | csr_hpmcounter26_c   |
+           csr_hpmcounter27_c   | csr_hpmcounter28_c   | csr_hpmcounter29_c   | csr_hpmcounter30_c   |
+           csr_hpmcounter31_c   | -- user counters LOW
+           csr_hpmcounter3h_c   | csr_hpmcounter4h_c   | csr_hpmcounter5h_c   | csr_hpmcounter6h_c   |
+           csr_hpmcounter7h_c   | csr_hpmcounter8h_c   | csr_hpmcounter9h_c   | csr_hpmcounter10h_c  |
+           csr_hpmcounter11h_c  | csr_hpmcounter12h_c  | csr_hpmcounter13h_c  | csr_hpmcounter14h_c  |
+           csr_hpmcounter15h_c  | csr_hpmcounter16h_c  | csr_hpmcounter17h_c  | csr_hpmcounter18h_c  |
+           csr_hpmcounter19h_c  | csr_hpmcounter20h_c  | csr_hpmcounter21h_c  | csr_hpmcounter22h_c  |
+           csr_hpmcounter23h_c  | csr_hpmcounter24h_c  | csr_hpmcounter25h_c  | csr_hpmcounter26h_c  |
+           csr_hpmcounter27h_c  | csr_hpmcounter28h_c  | csr_hpmcounter29h_c  | csr_hpmcounter30h_c  |
+           csr_hpmcounter31h_c  | -- user counters HIGH
+           csr_mhpmcounter3_c   | csr_mhpmcounter4_c   | csr_mhpmcounter5_c   | csr_mhpmcounter6_c   |
+           csr_mhpmcounter7_c   | csr_mhpmcounter8_c   | csr_mhpmcounter9_c   | csr_mhpmcounter10_c  |
+           csr_mhpmcounter11_c  | csr_mhpmcounter12_c  | csr_mhpmcounter13_c  | csr_mhpmcounter14_c  |
+           csr_mhpmcounter15_c  | csr_mhpmcounter16_c  | csr_mhpmcounter17_c  | csr_mhpmcounter18_c  |
+           csr_mhpmcounter19_c  | csr_mhpmcounter20_c  | csr_mhpmcounter21_c  | csr_mhpmcounter22_c  |
+           csr_mhpmcounter23_c  | csr_mhpmcounter24_c  | csr_mhpmcounter25_c  | csr_mhpmcounter26_c  |
+           csr_mhpmcounter27_c  | csr_mhpmcounter28_c  | csr_mhpmcounter29_c  | csr_mhpmcounter30_c  |
+           csr_mhpmcounter31_c  | -- machine counters LOW
+           csr_mhpmcounter3h_c  | csr_mhpmcounter4h_c  | csr_mhpmcounter5h_c  | csr_mhpmcounter6h_c  |
+           csr_mhpmcounter7h_c  | csr_mhpmcounter8h_c  | csr_mhpmcounter9h_c  | csr_mhpmcounter10h_c |
+           csr_mhpmcounter11h_c | csr_mhpmcounter12h_c | csr_mhpmcounter13h_c | csr_mhpmcounter14h_c |
+           csr_mhpmcounter15h_c | csr_mhpmcounter16h_c | csr_mhpmcounter17h_c | csr_mhpmcounter18h_c |
+           csr_mhpmcounter19h_c | csr_mhpmcounter20h_c | csr_mhpmcounter21h_c | csr_mhpmcounter22h_c |
+           csr_mhpmcounter23h_c | csr_mhpmcounter24h_c | csr_mhpmcounter25h_c | csr_mhpmcounter26h_c |
+           csr_mhpmcounter27h_c | csr_mhpmcounter28h_c | csr_mhpmcounter29h_c | csr_mhpmcounter30h_c |
+           csr_mhpmcounter31h_c | -- machine counters HIGH
+           csr_mhpmevent3_c     | csr_mhpmevent4_c     | csr_mhpmevent5_c     | csr_mhpmevent6_c     |
+           csr_mhpmevent7_c     | csr_mhpmevent8_c     | csr_mhpmevent9_c     | csr_mhpmevent10_c    |
+           csr_mhpmevent11_c    | csr_mhpmevent12_c    | csr_mhpmevent13_c    | csr_mhpmevent14_c    |
+           csr_mhpmevent15_c    | csr_mhpmevent16_c    | csr_mhpmevent17_c    | csr_mhpmevent18_c    |
+           csr_mhpmevent19_c    | csr_mhpmevent20_c    | csr_mhpmevent21_c    | csr_mhpmevent22_c    |
+           csr_mhpmevent23_c    | csr_mhpmevent24_c    | csr_mhpmevent25_c    | csr_mhpmevent26_c    |
+           csr_mhpmevent27_c    | csr_mhpmevent28_c    | csr_mhpmevent29_c    | csr_mhpmevent30_c    |
+           csr_mhpmevent31_c => -- machine event configuration (LOW-word only for RV32 without Sscofpmf)
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Zihpm);
 
       -- counter and timer CSRs --
-      when csr_cycle_c | csr_mcycle_c | csr_instret_c | csr_minstret_c | csr_cycleh_c | csr_mcycleh_c | csr_instreth_c | csr_minstreth_c =>
+      when csr_cycle_c  | csr_time_c  | csr_instret_c  | csr_mcycle_c  | csr_minstret_c |
+           csr_cycleh_c | csr_timeh_c | csr_instreth_c | csr_mcycleh_c | csr_minstreth_c =>
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Zicntr);
 
       -- counter privilege-mode filtering CSRs --
@@ -604,7 +660,7 @@ begin
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Sdext);
 
       -- trigger module CSRs --
-      when csr_tselect_c | csr_tdata1_c | csr_tdata2_c | csr_tinfo_c =>
+      when csr_tselect_c | csr_tdata1_c | csr_tdata2_c | csr_tdata3_c | csr_tinfo_c =>
         csr_valid(2) <= bool_to_ulogic_f(RISCV_ISA_Sdtrig);
 
       -- undefined / not implemented --
@@ -613,9 +669,9 @@ begin
 
     end case;
 
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     -- R/W capabilities
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     if (ctrl.csr_addr(11 downto 10) = "11") and -- CSR is read-only
        ((exec.ir(instr_funct3_msb_c downto instr_funct3_lsb_c) = funct3_csrrw_c)  or -- will always write to CSR
         (exec.ir(instr_funct3_msb_c downto instr_funct3_lsb_c) = funct3_csrrwi_c) or -- will always write to CSR
@@ -625,23 +681,22 @@ begin
       csr_valid(1) <= '1'; -- access granted
     end if;
 
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     -- Privilege level
-    -- ------------------------------------------------------------
+    -- --------------------------------------------------------------------
     if (ctrl.csr_addr(11 downto 4) = csr_dcsr_c(11 downto 4)) and -- debug-mode-only CSR?
        RISCV_ISA_Sdext and (debug_ctrl.run = '0') then -- debug-mode implemented and not running?
       csr_valid(0) <= '0'; -- invalid access
-    elsif RISCV_ISA_Zicntr and RISCV_ISA_U and (csr.prv_level = '0') and -- any user-mode counters available and in user-mode?
-          (ctrl.csr_addr(11 downto 8) = csr_cycle_c(11 downto 8)) and -- user-mode counter access
-          (((ctrl.csr_addr(1 downto 0) = csr_cycle_c(1 downto 0)) and (csr.mcounteren(0) = '0')) or -- illegal access to cycle
-           ((ctrl.csr_addr(1 downto 0) = csr_instret_c(1 downto 0)) and (csr.mcounteren(2) = '0'))) then -- illegal access to instret
+    elsif (RISCV_ISA_Zicntr or RISCV_ISA_Zihpm) and RISCV_ISA_U and (csr.prv_level = '0') and -- any user-mode counters available and in U-mode?
+          (ctrl.csr_addr(11 downto 8) = "1100") and (ctrl.csr_addr(6 downto 5) = "00") and -- U-mode counter CSRs
+          (csr.mcounteren(to_integer(unsigned(ctrl.csr_addr(4 downto 0)))) = '0') then -- U-mode counter access not permitted by mcounteren
       csr_valid(0) <= '0'; -- invalid access
     elsif (ctrl.csr_addr(9 downto 8) /= "00") and (csr.prv_level = '0') then -- invalid privilege level
       csr_valid(0) <= '0'; -- invalid access
     else
       csr_valid(0) <= '1'; -- access granted
     end if;
-  end process csr_check;
+  end process;
 
 
   -- Illegal Instruction Check --------------------------------------------------------------
@@ -686,13 +741,14 @@ begin
         if (exec.ir(instr_funct3_msb_c downto instr_funct3_lsb_c) = "010") then -- word-quantity only
           case exec.ir(instr_funct5_msb_c downto instr_funct5_lsb_c) is
             when "00001" | "00000" | "00100" | "01100" | "01000" | "10000" | "10100" | "11000" | "11100" => illegal_cmd <= not bool_to_ulogic_f(RISCV_ISA_Zaamo);
-            when "00010" | "00011" => illegal_cmd <= not bool_to_ulogic_f(RISCV_ISA_Zalrsc);
-            when others => illegal_cmd <= '1';
+            when "00010" => illegal_cmd <= (not bool_to_ulogic_f(RISCV_ISA_Zalrsc)) or or_reduce_f(exec.ir(instr_rs2_msb_c downto instr_rs2_lsb_c)); -- LR
+            when "00011" => illegal_cmd <= not bool_to_ulogic_f(RISCV_ISA_Zalrsc); -- SC
+            when others  => illegal_cmd <= '1';
           end case;
         end if;
 
-      -- ALU[I] / FPU / custom operations --
-      when opcode_alu_c | opcode_alui_c | opcode_fpu_c | opcode_cust0_c | opcode_cust1_c =>
+      -- ALU[I] / FPU / OP32 / custom operations --
+      when opcode_alu_c | opcode_alui_c | opcode_fpu_c | opcode_op32_c | opcode_op32i_c | opcode_cust0_c | opcode_cust1_c =>
         illegal_cmd <= '0'; -- [NOTE] valid if not terminated/invalidated by the "instruction execution monitor"
 
       -- memory ordering --
@@ -715,7 +771,11 @@ begin
             end case;
           end if;
         elsif (exec.ir(instr_funct3_msb_c downto instr_funct3_lsb_c) = funct3_zimop_c) then
-          illegal_cmd <= not bool_to_ulogic_f(RISCV_ISA_Zimop);
+          if RISCV_ISA_Zimop and (exec.ir(31) = '1') and (exec.ir(29 downto 28) = "00") and ((exec.ir(25) = '1') or (exec.ir(25 downto 22) = "0111")) then
+            illegal_cmd <= '0';
+          else
+            illegal_cmd <= '1';
+          end if;
         elsif (csr_valid = "111") then -- valid CSR operation
           illegal_cmd <= '0';
         end if;
@@ -725,29 +785,27 @@ begin
         illegal_cmd <= '1';
 
     end case;
-  end process illegal_check;
+  end process;
 
 
   -- Instruction Execution Monitor (trap if multi-cycle instruction does not complete) ------
   -- -------------------------------------------------------------------------------------------
-  multi_cycle_monitor: process(rstn_i, clk_i)
+  multi_cycle_monitor: process(clk_i)
   begin
-    if (rstn_i = '0') then
-      monitor_cnt <= (others => '0');
-    elsif rising_edge(clk_i) then
+    if rising_edge(clk_i) then
       if (exec.state = S_ALU_WAIT) then
         monitor_cnt <= std_ulogic_vector(unsigned(monitor_cnt) + 1);
       else
         monitor_cnt <= (others => '0');
       end if;
     end if;
-  end process multi_cycle_monitor;
+  end process;
 
 
   -- Illegal Operation Check ----------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  trap.instr_il <= '1' when ((exec.state = S_EXECUTE) or (exec.state = S_ALU_WAIT)) and -- check execution states
-                            ((monitor_cnt(monitor_cnt'left) = '1') or (illegal_cmd = '1')) else '0'; -- timeout or illegal
+  instr_il <= '1' when ((exec.state = S_EXECUTE) or (exec.state = S_ALU_WAIT)) and -- check execution states
+                       ((monitor_cnt(alu_cp_tmo_c) = '1') or (illegal_cmd = '1')) else '0'; -- timeout or illegal
 
 
   -- ****************************************************************************************************************************
@@ -759,39 +817,39 @@ begin
   trap_buffer: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      trap.irq_pnd <= (others => '0');
-      trap.irq_buf <= (others => '0');
-      trap.exc_buf <= (others => '0');
+      irq_pnd <= (others => '0');
+      irq_buf <= (others => '0');
+      exc_buf <= (others => '0');
     elsif rising_edge(clk_i) then
       -- interrupt pending: synchronize requests --
-      trap.irq_pnd <= '0' & irq_fast_i & irq_machine_i;
+      irq_pnd <= debug_ctrl.trig_halt & irq_fast_i & irq_machine_i;
       -- interrupt buffer: local feedback to ensure requests stay active until trap environment has started --
-      trap.irq_buf(irq_db_halt_c) <= debug_ctrl.trig_halt                          or (trap.env_pend and trap.irq_buf(irq_db_halt_c));
-      trap.irq_buf(irq_msi_irq_c) <= (trap.irq_pnd(irq_msi_irq_c) and csr.mie_msi) or (trap.env_pend and trap.irq_buf(irq_msi_irq_c));
-      trap.irq_buf(irq_mei_irq_c) <= (trap.irq_pnd(irq_mei_irq_c) and csr.mie_mei) or (trap.env_pend and trap.irq_buf(irq_mei_irq_c));
-      trap.irq_buf(irq_mti_irq_c) <= (trap.irq_pnd(irq_mti_irq_c) and csr.mie_mti) or (trap.env_pend and trap.irq_buf(irq_mti_irq_c));
+      irq_buf(irq_db_halt_c) <=  irq_pnd(irq_db_halt_c)                  or (env_pend and irq_buf(irq_db_halt_c));
+      irq_buf(irq_msi_irq_c) <= (irq_pnd(irq_msi_irq_c) and csr.mie_msi) or (env_pend and irq_buf(irq_msi_irq_c));
+      irq_buf(irq_mei_irq_c) <= (irq_pnd(irq_mei_irq_c) and csr.mie_mei) or (env_pend and irq_buf(irq_mei_irq_c));
+      irq_buf(irq_mti_irq_c) <= (irq_pnd(irq_mti_irq_c) and csr.mie_mti) or (env_pend and irq_buf(irq_mti_irq_c));
       for i in 0 to 15 loop
-        trap.irq_buf(irq_firq_0_c+i) <= (trap.irq_pnd(irq_firq_0_c+i) and csr.mie_firq(i)) or (trap.env_pend and trap.irq_buf(irq_firq_0_c+i));
+        irq_buf(irq_firq_0_c+i) <= (irq_pnd(irq_firq_0_c+i) and csr.mie_firq(i)) or (env_pend and irq_buf(irq_firq_0_c+i));
       end loop;
       -- exception buffer: accumulate exception requests; clear all requests at once when trap environment starts --
-      trap.exc_buf(exc_iaccess_c) <= (trap.exc_buf(exc_iaccess_c) or trap.instr_be)         and (not trap.env_enter);
-      trap.exc_buf(exc_illegal_c) <= (trap.exc_buf(exc_illegal_c) or trap.instr_il)         and (not trap.env_enter);
-      trap.exc_buf(exc_ialign_c)  <= (trap.exc_buf(exc_ialign_c)  or trap.instr_ma)         and (not trap.env_enter);
-      trap.exc_buf(exc_ecall_c)   <= (trap.exc_buf(exc_ecall_c)   or trap.ecall)            and (not trap.env_enter);
-      trap.exc_buf(exc_ebreak_c)  <= (trap.exc_buf(exc_ebreak_c)  or ebreak_trig)           and (not trap.env_enter);
-      trap.exc_buf(exc_salign_c)  <= (trap.exc_buf(exc_salign_c)  or lsu_err_i(2))          and (not trap.env_enter);
-      trap.exc_buf(exc_lalign_c)  <= (trap.exc_buf(exc_lalign_c)  or lsu_err_i(0))          and (not trap.env_enter);
-      trap.exc_buf(exc_saccess_c) <= (trap.exc_buf(exc_saccess_c) or lsu_err_i(3))          and (not trap.env_enter);
-      trap.exc_buf(exc_laccess_c) <= (trap.exc_buf(exc_laccess_c) or lsu_err_i(1))          and (not trap.env_enter);
-      trap.exc_buf(exc_db_brkp_c) <= (trap.exc_buf(exc_db_brkp_c) or debug_ctrl.trig_break) and (not trap.env_enter);
-      trap.exc_buf(exc_db_trig_c) <= (trap.exc_buf(exc_db_trig_c) or debug_ctrl.trig_hw)    and (not trap.env_enter);
-      trap.exc_buf(exc_db_step_c) <= (trap.exc_buf(exc_db_step_c) or debug_ctrl.trig_step)  and (not trap.env_enter);
+      exc_buf(exc_iaccess_c) <= (exc_buf(exc_iaccess_c) or instr_be)              and (not env_enter);
+      exc_buf(exc_illegal_c) <= (exc_buf(exc_illegal_c) or instr_il)              and (not env_enter);
+      exc_buf(exc_ialign_c)  <= (exc_buf(exc_ialign_c)  or instr_ma)              and (not env_enter);
+      exc_buf(exc_ecall_c)   <= (exc_buf(exc_ecall_c)   or ecall)                 and (not env_enter);
+      exc_buf(exc_ebreak_c)  <= (exc_buf(exc_ebreak_c)  or ebreak_trig)           and (not env_enter);
+      exc_buf(exc_salign_c)  <= (exc_buf(exc_salign_c)  or lsu_err_i(2))          and (not env_enter);
+      exc_buf(exc_lalign_c)  <= (exc_buf(exc_lalign_c)  or lsu_err_i(0))          and (not env_enter);
+      exc_buf(exc_saccess_c) <= (exc_buf(exc_saccess_c) or lsu_err_i(3))          and (not env_enter);
+      exc_buf(exc_laccess_c) <= (exc_buf(exc_laccess_c) or lsu_err_i(1))          and (not env_enter);
+      exc_buf(exc_db_brkp_c) <= (exc_buf(exc_db_brkp_c) or debug_ctrl.trig_break) and (not env_enter);
+      exc_buf(exc_db_trig_c) <= (exc_buf(exc_db_trig_c) or debug_ctrl.trig_hw)    and (not env_enter);
+      exc_buf(exc_db_step_c) <= (exc_buf(exc_db_step_c) or debug_ctrl.trig_step)  and (not env_enter);
     end if;
-  end process trap_buffer;
+  end process;
 
   -- environment break exception trigger --
-  ebreak_trig <= (trap.ebreak and (    csr.prv_level) and (not csr.dcsr_ebreakm) and (not debug_ctrl.run)) or -- M-mode trap on M-ebreak
-                 (trap.ebreak and (not csr.prv_level) and (not csr.dcsr_ebreaku) and (not debug_ctrl.run));   -- M-mode trap on U-ebreak
+  ebreak_trig <= (ebreak and (    csr.prv_level) and (not csr.dcsr_ebreakm) and (not debug_ctrl.run)) or -- M-mode trap on M-ebreak
+                 (ebreak and (not csr.prv_level) and (not csr.dcsr_ebreaku) and (not debug_ctrl.run));   -- M-mode trap on U-ebreak
 
 
   -- Trap Triggers --------------------------------------------------------------------------
@@ -799,75 +857,75 @@ begin
   trap_pending: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      trap.env_pend <= '0';
+      env_pend <= '0';
     elsif rising_edge(clk_i) then
-      if (trap.env_enter = '1') then -- start of trap environment acknowledged by execute engine
-        trap.env_pend <= '0';
-      elsif (trap.exc_fire = '1') or (or_reduce_f(trap.irq_fire) = '1') then -- trap trigger
-        trap.env_pend <= '1';
+      if (env_enter = '1') then -- start of trap environment acknowledged by execute engine
+        env_pend <= '0';
+      elsif (exc_fire = '1') or (or_reduce_f(irq_fire) = '1') then -- trap trigger
+        env_pend <= '1';
       end if;
     end if;
-  end process trap_pending;
+  end process;
 
   -- any sync. exception? --
-  trap.exc_fire <= or_reduce_f(trap.exc_buf); -- cannot be masked
+  exc_fire <= or_reduce_f(exc_buf); -- cannot be masked
 
   -- any system interrupt? --
-  trap.irq_fire(0) <= '1' when
-    ((exec.state = S_EXECUTE) or (exec.state = S_SLEEP)) and -- trigger system IRQ only in S_EXECUTE state or in sleep mode
-    (or_reduce_f(trap.irq_buf(irq_firq_15_c downto irq_msi_irq_c)) = '1') and -- pending system IRQ
+  irq_fire(0) <= '1' when
+    ((exec.state = S_EXECUTE) or (exec.state = S_SLEEP)) and -- trigger system IRQ only in S_EXECUTE state or when in sleep mode
+    (or_reduce_f(irq_buf(irq_firq_15_c downto irq_msi_irq_c)) = '1') and -- pending system IRQ
     ((csr.mstatus_mie = '1') or (csr.prv_level = priv_mode_u_c)) and -- IRQ only when in M-mode and MIE=1 OR when in U-mode
     (debug_ctrl.run = '0') and (csr.dcsr_step = '0') else '0'; -- no system IRQs when in debug-mode / during single-stepping
 
-  -- debug-entry halt interrupt? allow halt also after "reset" (#879) --
-  trap.irq_fire(1) <= trap.irq_buf(irq_db_halt_c) when (exec.state = S_RESTART) or (exec.state = S_EXECUTE) or (exec.state = S_SLEEP) else '0';
+  -- debug halt request interrupt? --
+  irq_fire(1) <= irq_buf(irq_db_halt_c) when RISCV_ISA_Sdext else '0';
 
 
   -- Trap Priority Encoder ------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  trap.cause <=
+  ecause <=
     -- standard RISC-V synchronous exceptions --
-    trap_iaf_c     when (trap.exc_buf(exc_iaccess_c) = '1') else -- instruction access fault
-    trap_iil_c     when (trap.exc_buf(exc_illegal_c) = '1') else -- illegal instruction
-    trap_ima_c     when (trap.exc_buf(exc_ialign_c)  = '1') else -- instruction address misaligned
-    trap_env       when (trap.exc_buf(exc_ecall_c)   = '1') else -- environment call from U/M-mode
-    trap_brk_c     when (trap.exc_buf(exc_ebreak_c)  = '1') else -- environment breakpoint
-    trap_sma_c     when (trap.exc_buf(exc_salign_c)  = '1') else -- store address misaligned
-    trap_lma_c     when (trap.exc_buf(exc_lalign_c)  = '1') else -- load address misaligned
-    trap_saf_c     when (trap.exc_buf(exc_saccess_c) = '1') else -- store access fault
-    trap_laf_c     when (trap.exc_buf(exc_laccess_c) = '1') else -- load access fault
+    trap_iaf_c     when (exc_buf(exc_iaccess_c) = '1') else -- instruction access fault
+    trap_iil_c     when (exc_buf(exc_illegal_c) = '1') else -- illegal instruction
+    trap_ima_c     when (exc_buf(exc_ialign_c)  = '1') else -- instruction address misaligned
+    trap_env       when (exc_buf(exc_ecall_c)   = '1') else -- environment call from U/M-mode
+    trap_brk_c     when (exc_buf(exc_ebreak_c)  = '1') else -- environment breakpoint
+    trap_sma_c     when (exc_buf(exc_salign_c)  = '1') else -- store address misaligned
+    trap_lma_c     when (exc_buf(exc_lalign_c)  = '1') else -- load address misaligned
+    trap_saf_c     when (exc_buf(exc_saccess_c) = '1') else -- store access fault
+    trap_laf_c     when (exc_buf(exc_laccess_c) = '1') else -- load access fault
     -- standard RISC-V debug-mode traps --
-    trap_db_halt_c when (trap.irq_buf(irq_db_halt_c) = '1') else -- external halt request
-    trap_db_trig_c when (trap.exc_buf(exc_db_trig_c) = '1') else -- hardware trigger
-    trap_db_brkp_c when (trap.exc_buf(exc_db_brkp_c) = '1') else -- breakpoint
-    trap_db_step_c when (trap.exc_buf(exc_db_step_c) = '1') else -- single stepping
+    trap_db_halt_c when (irq_buf(irq_db_halt_c) = '1') and RISCV_ISA_Sdext  else -- external halt request
+    trap_db_trig_c when (exc_buf(exc_db_trig_c) = '1') and RISCV_ISA_Sdtrig else -- hardware trigger
+    trap_db_brkp_c when (exc_buf(exc_db_brkp_c) = '1') and RISCV_ISA_Sdext  else -- breakpoint
+    trap_db_step_c when (exc_buf(exc_db_step_c) = '1') and RISCV_ISA_Sdext  else -- single stepping
     -- NEORV32-specific fast interrupts --
-    trap_firq0_c   when (trap.irq_buf(irq_firq_0_c)  = '1') else -- fast interrupt channel 0
-    trap_firq1_c   when (trap.irq_buf(irq_firq_1_c)  = '1') else -- fast interrupt channel 1
-    trap_firq2_c   when (trap.irq_buf(irq_firq_2_c)  = '1') else -- fast interrupt channel 2
-    trap_firq3_c   when (trap.irq_buf(irq_firq_3_c)  = '1') else -- fast interrupt channel 3
-    trap_firq4_c   when (trap.irq_buf(irq_firq_4_c)  = '1') else -- fast interrupt channel 4
-    trap_firq5_c   when (trap.irq_buf(irq_firq_5_c)  = '1') else -- fast interrupt channel 5
-    trap_firq6_c   when (trap.irq_buf(irq_firq_6_c)  = '1') else -- fast interrupt channel 6
-    trap_firq7_c   when (trap.irq_buf(irq_firq_7_c)  = '1') else -- fast interrupt channel 7
-    trap_firq8_c   when (trap.irq_buf(irq_firq_8_c)  = '1') else -- fast interrupt channel 8
-    trap_firq9_c   when (trap.irq_buf(irq_firq_9_c)  = '1') else -- fast interrupt channel 9
-    trap_firq10_c  when (trap.irq_buf(irq_firq_10_c) = '1') else -- fast interrupt channel 10
-    trap_firq11_c  when (trap.irq_buf(irq_firq_11_c) = '1') else -- fast interrupt channel 11
-    trap_firq12_c  when (trap.irq_buf(irq_firq_12_c) = '1') else -- fast interrupt channel 12
-    trap_firq13_c  when (trap.irq_buf(irq_firq_13_c) = '1') else -- fast interrupt channel 13
-    trap_firq14_c  when (trap.irq_buf(irq_firq_14_c) = '1') else -- fast interrupt channel 14
-    trap_firq15_c  when (trap.irq_buf(irq_firq_15_c) = '1') else -- fast interrupt channel 15
+    trap_firq0_c   when (irq_buf(irq_firq_0_c)  = '1') else -- fast interrupt channel 0
+    trap_firq1_c   when (irq_buf(irq_firq_1_c)  = '1') else -- fast interrupt channel 1
+    trap_firq2_c   when (irq_buf(irq_firq_2_c)  = '1') else -- fast interrupt channel 2
+    trap_firq3_c   when (irq_buf(irq_firq_3_c)  = '1') else -- fast interrupt channel 3
+    trap_firq4_c   when (irq_buf(irq_firq_4_c)  = '1') else -- fast interrupt channel 4
+    trap_firq5_c   when (irq_buf(irq_firq_5_c)  = '1') else -- fast interrupt channel 5
+    trap_firq6_c   when (irq_buf(irq_firq_6_c)  = '1') else -- fast interrupt channel 6
+    trap_firq7_c   when (irq_buf(irq_firq_7_c)  = '1') else -- fast interrupt channel 7
+    trap_firq8_c   when (irq_buf(irq_firq_8_c)  = '1') else -- fast interrupt channel 8
+    trap_firq9_c   when (irq_buf(irq_firq_9_c)  = '1') else -- fast interrupt channel 9
+    trap_firq10_c  when (irq_buf(irq_firq_10_c) = '1') else -- fast interrupt channel 10
+    trap_firq11_c  when (irq_buf(irq_firq_11_c) = '1') else -- fast interrupt channel 11
+    trap_firq12_c  when (irq_buf(irq_firq_12_c) = '1') else -- fast interrupt channel 12
+    trap_firq13_c  when (irq_buf(irq_firq_13_c) = '1') else -- fast interrupt channel 13
+    trap_firq14_c  when (irq_buf(irq_firq_14_c) = '1') else -- fast interrupt channel 14
+    trap_firq15_c  when (irq_buf(irq_firq_15_c) = '1') else -- fast interrupt channel 15
     -- standard RISC-V interrupts --
-    trap_mei_c     when (trap.irq_buf(irq_mei_irq_c) = '1') else -- machine external interrupt (MEI)
-    trap_msi_c     when (trap.irq_buf(irq_msi_irq_c) = '1') else -- machine software interrupt (MSI)
-    trap_mti_c;  --when (trap.irq_buf(irq_mti_irq_c) = '1') else -- machine timer interrupt (MTI)
+    trap_mei_c     when (irq_buf(irq_mei_irq_c) = '1') else -- machine external interrupt (MEI)
+    trap_msi_c     when (irq_buf(irq_msi_irq_c) = '1') else -- machine software interrupt (MSI)
+    trap_mti_c;  --when (irq_buf(irq_mti_irq_c) = '1') else -- machine timer interrupt (MTI)
 
   -- environment call helper --
   trap_env <= trap_env_c(6 downto 2) & csr.prv_level & csr.prv_level;
 
   -- exception program counter: async. interrupt or sync. exception? --
-  trap.pc <= exec.pc2 when (trap.cause(trap.cause'left) = '1') else exec.pc;
+  epc <= exec.pc2 when (ecause(6) = '1') else exec.pc;
 
 
   -- Debug-Mode Control ---------------------------------------------------------------------
@@ -881,20 +939,20 @@ begin
       if (rstn_i = '0') then
         debug_ctrl.run <= '0';
       elsif rising_edge(clk_i) then
-        if (debug_ctrl.run = '0') and (trap.env_enter = '1') and (trap.cause(5) = '1') then -- entry event
+        if (debug_ctrl.run = '0') and (env_enter = '1') and (ecause(5) = '1') then -- entry event
           debug_ctrl.run <= '1';
-        elsif (trap.env_exit = '1') then -- exit event
+        elsif (env_exit = '1') then -- exit event
           debug_ctrl.run <= '0';
         end if;
       end if;
-    end process debug_control;
+    end process;
 
     -- debug mode entry triggers --
     debug_ctrl.trig_halt  <= irq_dbg_i and (not debug_ctrl.run); -- external halt request (if not halted already)
     debug_ctrl.trig_step  <= (csr.dcsr_step and (not debug_ctrl.run)) when (exec.state = S_EXECUTE) else '0'; -- single-step mode
     debug_ctrl.trig_hw    <= hwtrig_i and (not debug_ctrl.run); -- enter debug-mode by HW trigger module
-    debug_ctrl.trig_break <= trap.ebreak and (debug_ctrl.run or ((    csr.prv_level) and csr.dcsr_ebreakm) or -- debug on M-ebreak
-                                                                ((not csr.prv_level) and csr.dcsr_ebreaku));  -- debug on U-ebreak
+    debug_ctrl.trig_break <= ebreak and (debug_ctrl.run or ((    csr.prv_level) and csr.dcsr_ebreakm) or -- debug on M-ebreak
+                                                           ((not csr.prv_level) and csr.dcsr_ebreaku));  -- debug on U-ebreak
 
   end generate;
 
@@ -947,7 +1005,7 @@ begin
       when "11"   => csr_wdata <= csr_rdata and (not opb_v); -- clear
       when others => csr_wdata <= opb_v; -- write
     end case;
-  end process csr_alu;
+  end process;
 
 
   -- CSR Write Access -----------------------------------------------------------------------
@@ -965,12 +1023,11 @@ begin
       csr.mie_mei      <= '0';
       csr.mie_mti      <= '0';
       csr.mie_firq     <= (others => '0');
-      csr.mtvec        <= (others => '0');
-      csr.mscratch     <= (others => '0');
       csr.mepc         <= (others => '0');
       csr.mcause       <= (others => '0');
+      csr.mtvec        <= (others => '0');
       csr.mtval        <= (others => '0');
-      csr.mtinst       <= (others => '0');
+      csr.mscratch     <= (others => '0');
       csr.mcounteren   <= (others => '0');
       csr.dcsr_ebreakm <= '0';
       csr.dcsr_ebreaku <= '0';
@@ -981,42 +1038,52 @@ begin
       csr.dscratch0    <= (others => '0');
     elsif rising_edge(clk_i) then
 
-      -- ********************************************************************************
+      -- --------------------------------------------------------------------
       -- Software CSR access
-      -- ********************************************************************************
+      -- --------------------------------------------------------------------
       if (ctrl.csr_we = '1') then
         case ctrl.csr_addr is
 
-          when csr_mstatus_c => -- machine status register
+          when csr_mstatus_c => -- machine status register (low word)
             csr.mstatus_mie  <= csr_wdata(3);
             csr.mstatus_mpie <= csr_wdata(7);
-            csr.mstatus_mpp  <= or_reduce_f(csr_wdata(12 downto 11)); -- everything != U will fall back to M
+            csr.mstatus_mpp  <= and_reduce_f(csr_wdata(12 downto 11)); -- everything != M will fall back to U
             csr.mstatus_mprv <= csr_wdata(17);
             csr.mstatus_tw   <= csr_wdata(21);
 
-          when csr_mie_c => -- machine interrupt enable register
+          when csr_mie_c => -- machine interrupt enable
             csr.mie_msi  <= csr_wdata(3);
             csr.mie_mti  <= csr_wdata(7);
             csr.mie_mei  <= csr_wdata(11);
             csr.mie_firq <= csr_wdata(31 downto 16);
 
-          when csr_mtvec_c => -- machine trap-handler base address
-            csr.mtvec <= csr_wdata(31 downto 2) & '0' & csr_wdata(0); -- base + mode (vectored/direct)
+          when csr_mtvec_c => -- machine trap-handler base + mode
+            if (csr_wdata(1 downto 0) = "01") then -- vectored mode
+              csr.mtvec <= csr_wdata(31 downto 7) & "00000" & "01"; -- enforce alignment
+            else -- direct mode (fallback for reserved modes)
+              csr.mtvec <= csr_wdata(31 downto 2) & "00";
+            end if;
 
           when csr_mcounteren_c => -- machine counter access enable
-            csr.mcounteren <= csr_wdata(2 downto 0);
+            csr.mcounteren <= csr_wdata;
 
-          when csr_mscratch_c => -- machine scratch register
+          when csr_mscratch_c => -- machine scratch
             csr.mscratch <= csr_wdata;
 
           when csr_mepc_c => -- machine exception program counter
             csr.mepc <= csr_wdata(31 downto 1) & '0';
 
-          when csr_dcsr_c => -- debug mode control and status register
+          when csr_mcause_c => -- machine trap cause
+            csr.mcause <= csr_wdata(31) & csr_wdata(4 downto 0);
+
+          when csr_mtval_c => -- machine trap value
+            csr.mtval <= csr_wdata;
+
+          when csr_dcsr_c => -- debug mode control and status
             csr.dcsr_step    <= csr_wdata(2);
             csr.dcsr_ebreaku <= csr_wdata(12);
             csr.dcsr_ebreakm <= csr_wdata(15);
-            csr.dcsr_prv     <= or_reduce_f(csr_wdata(1 downto 0)); -- everything != U will fall back to M
+            csr.dcsr_prv     <= and_reduce_f(csr_wdata(1 downto 0)); -- everything != M will fall back to U
 
           when csr_dpc_c => -- debug mode program counter
             csr.dpc <= csr_wdata(31 downto 1) & '0';
@@ -1025,43 +1092,51 @@ begin
             csr.dscratch0 <= csr_wdata;
 
           when others => -- undefined or implemented somewhere else
-            NULL;
+            null;
 
         end case;
 
-      -- ********************************************************************************
+      -- --------------------------------------------------------------------
       -- Hardware CSR access: trap enter
-      -- ********************************************************************************
-      elsif (trap.env_enter = '1') then
-        if (debug_ctrl.run = '0') then -- no CSE update when in debug-mode
-          if RISCV_ISA_Sdext and (trap.cause(5) = '1') then -- trap to debug-mode
+      -- --------------------------------------------------------------------
+      elsif (env_enter = '1') then
+        if (debug_ctrl.run = '0') then -- no CSR update when in debug-mode
+          if RISCV_ISA_Sdext and (ecause(5) = '1') then -- trap to debug-mode
             csr.prv_level  <= priv_mode_m_c;
-            csr.dcsr_cause <= trap.cause(2 downto 0);
+            csr.dcsr_cause <= ecause(2 downto 0);
             csr.dcsr_prv   <= csr.prv_level;
-            csr.dpc        <= trap.pc(31 downto 1) & '0';
+            csr.dpc        <= epc(31 downto 1) & '0';
           else -- trap to machine-mode
             csr.prv_level    <= priv_mode_m_c;
             csr.mstatus_mpp  <= csr.prv_level;
             csr.mstatus_mie  <= '0';
             csr.mstatus_mpie <= csr.mstatus_mie;
-            csr.mcause       <= trap.cause(6) & trap.cause(4 downto 0);
-            csr.mepc         <= trap.pc(31 downto 1) & '0';
-            if (trap.cause(6) = '0') and (trap.cause(2) = '1') then -- load/store misaligned/access fault
-              csr.mtval <= lsu_mar_i; -- faulting data access address
-            else -- everything else including all interrupts
+            csr.mcause       <= ecause(6) & ecause(4 downto 0);
+            csr.mepc         <= epc(31 downto 1) & '0';
+            if (ecause(6) = '0') then -- sync. exception
+              if (ecause(2) = '1') then -- load/store misaligned/access fault
+                csr.mtval <= lsu_mar_i;
+              elsif (ecause(1 downto 0) = "10") then -- illegal instruction
+                if RISCV_ISA_C and (exec.ci = '1') then
+                  csr.mtval <= x"0000" & exec.irc;
+                else
+                  csr.mtval <= exec.ir;
+                end if;
+              elsif (not RISCV_ISA_C) and (ecause(1 downto 0) = "00") then -- instruction address misaligned
+                csr.mtval <= exec.pc2;
+              else -- everything else
+                csr.mtval <= (others => '0');
+              end if;
+            else -- interrupt
               csr.mtval <= (others => '0');
-            end if;
-            csr.mtinst <= exec.ir; -- transformed trapping instruction
-            if (exec.ci = '1') and RISCV_ISA_C then
-              csr.mtinst(1) <= '0'; -- RISC-V priv. spec: clear bit 1 if compressed instruction
             end if;
           end if;
         end if;
 
-      -- ********************************************************************************
+      -- --------------------------------------------------------------------
       -- Hardware CSR access: trap exit
-      -- ********************************************************************************
-      elsif (trap.env_exit = '1') then
+      -- --------------------------------------------------------------------
+      elsif (env_exit = '1') then
         if RISCV_ISA_Sdext and (debug_ctrl.run = '1') then -- return from debug-mode
           csr.prv_level <= csr.dcsr_prv;
           if (csr.dcsr_prv /= priv_mode_m_c) then
@@ -1078,14 +1153,16 @@ begin
         end if;
       end if;
 
-      -- ********************************************************************************
+      -- --------------------------------------------------------------------
       -- Override: terminate unavailable registers and bits
-      -- ********************************************************************************
-      -- undefined --
-      csr.mcounteren(1) <= '0';
+      -- --------------------------------------------------------------------
       -- no base counters --
       if not RISCV_ISA_Zicntr then
-        csr.mcounteren <= (others => '0');
+        csr.mcounteren(2 downto 0) <= (others => '0');
+      end if;
+      -- no HPM counters --
+      if not RISCV_ISA_Zihpm then
+        csr.mcounteren(31 downto 3) <= (others => '0');
       end if;
       -- no user mode --
       if not RISCV_ISA_U then
@@ -1114,16 +1191,14 @@ begin
       end if;
 
     end if;
-  end process csr_write_access;
+  end process;
 
 
   -- CSR Read Access ------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  csr_read_access: process(rstn_i, clk_i)
+  csr_read_access: process(clk_i)
   begin
-    if (rstn_i = '0') then
-      csr_rdata <= (others => '0');
-    elsif rising_edge(clk_i) then
+    if rising_edge(clk_i) then
       csr_rdata <= (others => '0'); -- output all-zero if there is no CSR read operation
       if (ctrl.csr_re = '1') then
         case ctrl.csr_addr is
@@ -1160,8 +1235,8 @@ begin
             csr_rdata <= csr.mtvec;
 
           when csr_mcounteren_c => -- machine counter enable register
-            if RISCV_ISA_U and RISCV_ISA_Zicntr then
-              csr_rdata(2 downto 0) <= csr.mcounteren;
+            if RISCV_ISA_U and (RISCV_ISA_Zicntr or RISCV_ISA_Zihpm) then
+              csr_rdata <= csr.mcounteren;
             end if;
 
           -- --------------------------------------------------------------------
@@ -1181,13 +1256,10 @@ begin
             csr_rdata <= csr.mtval;
 
           when csr_mip_c => -- machine interrupt pending
-            csr_rdata(3)  <= trap.irq_pnd(irq_msi_irq_c);
-            csr_rdata(7)  <= trap.irq_pnd(irq_mti_irq_c);
-            csr_rdata(11) <= trap.irq_pnd(irq_mei_irq_c);
-            csr_rdata(31 downto 16) <= trap.irq_pnd(irq_firq_15_c downto irq_firq_0_c);
-
-          when csr_mtinst_c => -- machine trap instruction
-            csr_rdata <= csr.mtinst;
+            csr_rdata(3)  <= irq_pnd(irq_msi_irq_c);
+            csr_rdata(7)  <= irq_pnd(irq_mti_irq_c);
+            csr_rdata(11) <= irq_pnd(irq_mei_irq_c);
+            csr_rdata(31 downto 16) <= irq_pnd(irq_firq_15_c downto irq_firq_0_c);
 
           -- --------------------------------------------------------------------
           -- machine information
@@ -1207,7 +1279,7 @@ begin
           -- --------------------------------------------------------------------
           -- NEORV32-specific
           -- --------------------------------------------------------------------
-          when csr_mxisa_c => -- machine extended ISA extensions information
+          when csr_mxisa_c => -- machine extended ISA extensions information, low-word
             csr_rdata(0)  <= '1';                                   -- Zicsr: CSR access (always enabled)
             csr_rdata(1)  <= '1';                                   -- Zifencei: instruction stream sync. (always enabled)
             csr_rdata(2)  <= bool_to_ulogic_f(RISCV_ISA_Zmmul);     -- Zmmul: mul/div
@@ -1241,6 +1313,10 @@ begin
             csr_rdata(30) <= bool_to_ulogic_f(RISCV_ISA_Zimop);     -- Zimop: may-be-operations
             csr_rdata(31) <= bool_to_ulogic_f(RISCV_ISA_Smcntrpmf); -- Smcntrpmf: counter privilege-mode filtering
 
+          when csr_mxisah_c => -- machine extended ISA extensions information, high-word
+            csr_rdata(0) <= bool_to_ulogic_f(RISCV_ISA_Zbc);   -- Zbc: carry-less multiplication
+            csr_rdata(1) <= bool_to_ulogic_f(RISCV_ISA_Zcmop); -- Zcmop: compressed may-be-operations
+
           -- --------------------------------------------------------------------
           -- undefined/unavailable or implemented externally
           -- --------------------------------------------------------------------
@@ -1250,9 +1326,9 @@ begin
         end case;
       end if;
     end if;
-  end process csr_read_access;
+  end process;
 
   -- CSR read data output (to register file mux) --
   csr_rdata_o <= csr_rdata;
 
-end neorv32_cpu_control_rtl;
+end architecture;

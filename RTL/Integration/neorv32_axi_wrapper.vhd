@@ -64,17 +64,8 @@ architecture rtl of neorv32_axi_wrapper is
   -- Internal GPIO and XBUS signals
   signal con_gpio_in  : std_ulogic_vector(31 downto 0);
   signal con_gpio_out : std_ulogic_vector(31 downto 0);
-  signal xbus_adr     : std_ulogic_vector(31 downto 0);
-  signal xbus_dat_c2b : std_ulogic_vector(31 downto 0);
-  signal xbus_dat_b2c : std_ulogic_vector(31 downto 0);
-  signal xbus_cti     : std_ulogic_vector(2 downto 0);
-  signal xbus_tag     : std_ulogic_vector(2 downto 0);
-  signal xbus_sel     : std_ulogic_vector(3 downto 0);
-  signal xbus_we      : std_ulogic;
-  signal xbus_stb     : std_ulogic;
-  signal xbus_cyc     : std_ulogic;
-  signal xbus_ack     : std_ulogic;
-  signal xbus_err     : std_ulogic;
+  signal xbus_req     : xbus_req_t;
+  signal xbus_rsp     : xbus_rsp_t;
 
 begin
 
@@ -83,69 +74,99 @@ begin
   gpio_o      <= con_gpio_out(7 downto 0);
 
   -- -------------------------------------------------------------------------------------------
-  -- NeoRV32 CPU Instantiation
-  -- Using your exact parameters. Unmapped inputs will use the default := 'L' from your entity.
+  -- NEORV32 CPU Complex Instantiation
+  -- Configured for 9.218750 MHz system clock, full RISC-V scalar/bitmanip/Zfinx extensions,
+  -- 8 KB I-Cache + 8 KB Write-Back D-Cache with 64-byte AXI4 bursts, and uncached MMIO
+  -- boundary at 0x1000_0000 (eFPGA Manager, Slot CSRs, and internal IO).
+  -- Zaamo/Zalrsc remain disabled on single-core AXI4 XBUS because xbus2axi4_bridge does not
+  -- lock external AXI4 slaves; single-core software atomics stay coherent inside D-Cache.
   -- -------------------------------------------------------------------------------------------
   neorv32_inst: entity neorv32.neorv32_top
   generic map (
-    CLOCK_FREQUENCY  => 10_000_000, 
-    BOOT_MODE_SELECT => 0,
-    RISCV_ISA_C      => true,
-    RISCV_ISA_M      => true,
-    RISCV_ISA_Zicntr => true,
-    IMEM_EN          => false,
-    DMEM_EN          => false,
-    XBUS_EN          => true,
-    XBUS_TIMEOUT     => 255,
-    IO_GPIO_NUM      => 8,
-    IO_CLINT_EN      => true,
-    IO_UART0_EN      => true
+    -- General & Boot --
+    CLOCK_FREQUENCY   => 9_218_750,
+    BOOT_MODE_SELECT  => 0,
+
+    -- RISC-V ISA Extensions --
+    RISCV_ISA_C       => true,
+    RISCV_ISA_Zcb     => true,
+    RISCV_ISA_M       => true,
+    RISCV_ISA_U       => true,
+    RISCV_ISA_Zba     => true,
+    RISCV_ISA_Zbb     => true,
+    RISCV_ISA_Zbs     => true,
+    RISCV_ISA_Zicond  => true,
+    RISCV_ISA_Zfinx   => true,
+    RISCV_ISA_Zicntr  => true,
+    RISCV_ISA_Zihpm   => true,
+
+    -- Execution & Performance Tuning --
+    CPU_FAST_MUL_EN   => true,
+    CPU_FAST_SHIFT_EN => true,
+    HPM_NUM_CNTS      => 4,
+    HPM_CNT_WIDTH     => 64,
+
+    -- Memories, Caches & External Bus --
+    IMEM_EN           => false,
+    DMEM_EN           => false,
+    ICACHE_EN         => true,
+    ICACHE_NUM_BLOCKS => 128,
+    DCACHE_EN         => true,
+    DCACHE_NUM_BLOCKS => 128,
+    CACHE_BLOCK_SIZE  => 64,
+    CACHE_BURSTS_EN   => true,
+    CACHE_UC_BASE     => x"10000000",
+    XBUS_EN           => true,
+    XBUS_TIMEOUT      => 2048,
+
+    -- Peripherals --
+    IO_GPIO_NUM       => 8,
+    IO_CLINT_EN       => true,
+    IO_UART0_EN       => true,
+    IO_UART0_RX_FIFO  => 1024,
+    IO_UART0_TX_FIFO  => 1024,
+    IO_DMA_EN         => true,
+    IO_DMA_DSC_FIFO   => 16,
+    IO_GPTMR_NUM      => 4,
+    IO_WDT_EN         => true
   )
   port map (
     clk_i       => clk_i,
     rstn_i      => rstn_i,
-    
+
     gpio_o      => con_gpio_out,
     gpio_i      => con_gpio_in,
     uart0_txd_o => uart0_txd_o,
     uart0_rxd_i => uart0_rxd_i,
-    
-    xbus_cyc_o  => xbus_cyc,
-    xbus_stb_o  => xbus_stb,
-    xbus_we_o   => xbus_we,
-    xbus_sel_o  => xbus_sel,
-    xbus_adr_o  => xbus_adr,
-    xbus_dat_o  => xbus_dat_c2b,
-    xbus_cti_o  => xbus_cti,
-    xbus_tag_o  => xbus_tag,
-    xbus_dat_i  => xbus_dat_b2c,
-    xbus_ack_i  => xbus_ack,
-    xbus_err_i  => xbus_err
+
+    xbus_cyc_o  => xbus_req.cyc,
+    xbus_stb_o  => xbus_req.stb,
+    xbus_we_o   => xbus_req.we,
+    xbus_sel_o  => xbus_req.sel,
+    xbus_adr_o  => xbus_req.addr,
+    xbus_dat_o  => xbus_req.data,
+    xbus_cti_o  => xbus_req.cti,
+    xbus_tag_o  => xbus_req.tag,
+    xbus_dat_i  => xbus_rsp.data,
+    xbus_ack_i  => xbus_rsp.ack,
+    xbus_err_i  => xbus_rsp.err
   );
 
   -- -------------------------------------------------------------------------------------------
-  -- XBUS to AXI4-Full Bridge
+  -- XBUS to AXI4-Full Bridge (16-beat / 64-byte bursts matching cache line size)
   -- -------------------------------------------------------------------------------------------
   axi_bridge_inst: entity work.xbus2axi4_bridge
   generic map (
     BURST_EN  => true,
-    BURST_LEN => 4
+    BURST_LEN => 64
   )
   port map (
     clk           => clk_i,
     resetn        => rstn_i,
-    
-    xbus_adr_i    => xbus_adr,
-    xbus_dat_i    => xbus_dat_c2b,
-    xbus_cti_i    => xbus_cti,      -- Wired directly to CPU
-    xbus_tag_i    => xbus_tag,      -- Wired directly to CPU
-    xbus_we_i     => xbus_we,
-    xbus_sel_i    => xbus_sel,
-    xbus_stb_i    => xbus_stb,
-    xbus_ack_o    => xbus_ack,
-    xbus_err_o    => xbus_err,
-    xbus_dat_o    => xbus_dat_b2c,
-    
+
+    xbus_req_i    => xbus_req,
+    xbus_rsp_o    => xbus_rsp,
+
     m_axi_awaddr  => m_axi_awaddr,
     m_axi_awlen   => m_axi_awlen,
     m_axi_awsize  => m_axi_awsize,

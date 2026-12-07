@@ -6,7 +6,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2025 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -34,7 +34,7 @@ entity neorv32_cpu_hwtrig is
     -- trigger firing --
     hit_o  : out std_ulogic -- high until debug-mode is entered
   );
-end neorv32_cpu_hwtrig;
+end entity;
 
 architecture neorv32_cpu_hwtrig_rtl of neorv32_cpu_hwtrig is
 
@@ -42,10 +42,10 @@ architecture neorv32_cpu_hwtrig_rtl of neorv32_cpu_hwtrig is
   constant log2_num_triggers_c : natural := index_size_f(NUM_TRIGGERS);
 
   -- match control CSRs: tdata1[tselect] and tdata2[tselect] --
-  type tdata2_t is array (0 to NUM_TRIGGERS-1) of std_ulogic_vector(31 downto 0);
+  type tdata2_t is array (NUM_TRIGGERS-1 downto 0) of std_ulogic_vector(31 downto 0);
   signal tdata2 : tdata2_t;
   signal tdata1, tdata1_rb, tdata2_rb, tinfo_rb : std_ulogic_vector(31 downto 0);
-  signal tdata1_exec, tdata1_store, tdata1_load, tdata1_hit : std_ulogic_vector(NUM_TRIGGERS-1 downto 0);
+  signal tdata1_ex, tdata1_st, tdata1_ld, tdata1_hit : std_ulogic_vector(NUM_TRIGGERS-1 downto 0);
 
   -- trigger select --
   signal tselect     : std_ulogic_vector(log2_num_triggers_c downto 0); -- +1 to detect invalid selection
@@ -65,11 +65,11 @@ begin
   csr_write: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      tselect      <= (others => '0');
-      tdata1_exec  <= (others => '0');
-      tdata1_store <= (others => '0');
-      tdata1_load  <= (others => '0');
-      tdata2       <= (others => (others => '0'));
+      tselect   <= (others => '0');
+      tdata1_ex <= (others => '0');
+      tdata1_st <= (others => '0');
+      tdata1_ld <= (others => '0');
+      tdata2    <= (others => (others => '0'));
     elsif rising_edge(clk_i) then
       if (ctrl_i.csr_we = '1') and (csr_en = '1')  then
         -- tselect --
@@ -82,9 +82,9 @@ begin
             if (sel(i) = '1') and (sel_invalid = '0') then
               -- match control --
               if (ctrl_i.csr_addr(2 downto 0) = csr_tdata1_c(2 downto 0)) then
-                tdata1_exec(i)  <= ctrl_i.csr_wdata(2);
-                tdata1_store(i) <= ctrl_i.csr_wdata(1);
-                tdata1_load(i)  <= ctrl_i.csr_wdata(0);
+                tdata1_ex(i) <= ctrl_i.csr_wdata(2);
+                tdata1_st(i) <= ctrl_i.csr_wdata(1);
+                tdata1_ld(i) <= ctrl_i.csr_wdata(0);
               end if;
               -- address compare --
               if (ctrl_i.csr_addr(2 downto 0) = csr_tdata2_c(2 downto 0)) then
@@ -95,7 +95,7 @@ begin
         end loop;
       end if;
     end if;
-  end process csr_write;
+  end process;
 
   -- valid trigger module CSR access? --
   csr_en <= '1' when (ctrl_i.csr_addr(11 downto 3) = csr_tselect_c(11 downto 3)) else '0';
@@ -122,7 +122,7 @@ begin
         when others => csr_o <= (others => '0');
       end case;
     end if;
-  end process csr_read;
+  end process;
 
   -- match control (mcontrol6 @ tdata1 selected by tselect) read-back --
   tdata1(31 downto 28) <= x"6"; -- type: address match trigger (mcontrol6)
@@ -142,9 +142,9 @@ begin
   tdata1(5)            <= '0'; -- uncertainen: trigger satisfies the configured conditions
   tdata1(4)            <= '0'; -- s: supervisor-mode not supported
   tdata1(3)            <= bool_to_ulogic_f(RISCV_ISA_U); -- u: trigger always enabled when in user-mode (if implemented)
-  tdata1(2)            <= or_reduce_f(tdata1_exec  and sel); -- execute: enable trigger on instruction address match
-  tdata1(1)            <= or_reduce_f(tdata1_store and sel); -- store: enable trigger on store address match
-  tdata1(0)            <= or_reduce_f(tdata1_load  and sel); -- load: enable trigger on load address match
+  tdata1(2)            <= or_reduce_f(tdata1_ex and sel); -- execute: enable trigger on instruction address match
+  tdata1(1)            <= or_reduce_f(tdata1_st and sel); -- store: enable trigger on store address match
+  tdata1(0)            <= or_reduce_f(tdata1_ld and sel); -- load: enable trigger on load address match
   --
   tdata1_rb <= tdata1 when (sel_invalid = '0') else (others => '0'); -- all-zero if invalid trigger selection
 
@@ -159,7 +159,7 @@ begin
       end if;
     end loop;
     tdata2_rb <= res_v;
-  end process tdata2_readback;
+  end process;
 
   -- trigger info --
   tinfo_rb <= x"01000040" when (sel_invalid = '0') else x"01000001"; -- Sdtrig version 1.0, type-6 / type-0 only
@@ -182,12 +182,12 @@ begin
     elsif rising_edge(clk_i) then
       for i in 0 to NUM_TRIGGERS-1 loop
         match(i) <= (not ctrl_i.cpu_debug) and (match(i) or -- keep active until we are in debug-mode
-                    (tdata1_exec(i)  and cmp_inst(i) and ctrl_i.cnt_event(cnt_event_ir_c))    or -- execute
-                    (tdata1_store(i) and cmp_data(i) and ctrl_i.cnt_event(cnt_event_store_c)) or -- store
-                    (tdata1_load(i)  and cmp_data(i) and ctrl_i.cnt_event(cnt_event_load_c)));   -- load
+                    (tdata1_ex(i) and cmp_inst(i) and ctrl_i.cpu_exec)                     or -- execute
+                    (tdata1_st(i) and cmp_data(i) and ctrl_i.cnt_event(cnt_event_store_c)) or -- store
+                    (tdata1_ld(i) and cmp_data(i) and ctrl_i.cnt_event(cnt_event_load_c)));   -- load
       end loop;
     end if;
-  end process match_buffer;
+  end process;
 
   -- notify execution back-end if there is/was any trigger match --
   hit_o <= or_reduce_f(match);
@@ -201,14 +201,13 @@ begin
       for i in 0 to NUM_TRIGGERS-1 loop
         if (tdata1_hit(i) = '0') then
           tdata1_hit(i) <= match(i); -- any match?
-        elsif (sel(i) = '1') and (ctrl_i.csr_we = '1') and (csr_en = '1') and
+        elsif (sel(i) = '1') and (ctrl_i.csr_we = '1') and (csr_en = '1') and (ctrl_i.cpu_debug = '1') and
               (ctrl_i.csr_addr(2 downto 0) = csr_tdata1_c(2 downto 0)) and
               (ctrl_i.csr_wdata(22) = '0') then -- clear currently selected tdata1.hit0 by debugger
           tdata1_hit(i) <= '0';
         end if;
       end loop;
     end if;
-  end process tdata1_hit_sync;
+  end process;
 
-
-end neorv32_cpu_hwtrig_rtl;
+end architecture;

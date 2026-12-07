@@ -6,21 +6,20 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2026 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
 
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
 
 library neorv32;
 use neorv32.neorv32_package.all;
 
 entity neorv32_xbus is
   generic (
-    REGSTAGE_EN : boolean -- add XBUS register stages
+    REGSTAGE_EN : boolean -- enable XBUS in/out register stages
   );
   port (
     clk_i      : in  std_ulogic;                     -- global clock line
@@ -40,7 +39,7 @@ entity neorv32_xbus is
     xbus_ack_i : in  std_ulogic;                     -- transfer acknowledge
     xbus_err_i : in  std_ulogic                      -- transfer error
   );
-end neorv32_xbus;
+end entity;
 
 architecture neorv32_xbus_rtl of neorv32_xbus is
 
@@ -50,21 +49,27 @@ architecture neorv32_xbus_rtl of neorv32_xbus is
 
 begin
 
-  -- Optional Register Stage(s) -------------------------------------------------------------
+  -- Optional Register Stage ----------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  reg_stage_inst: entity neorv32.neorv32_bus_reg
-  generic map (
-    REQ_REG_EN => REGSTAGE_EN,
-    RSP_REG_EN => REGSTAGE_EN
-  )
-  port map (
-    clk_i        => clk_i,
-    rstn_i       => rstn_i,
-    host_req_i   => bus_req_i,
-    host_rsp_o   => bus_rsp_o,
-    device_req_o => bus_req,
-    device_rsp_i => bus_rsp
-  );
+  reg_stage_enabled:
+  if REGSTAGE_EN generate
+    reg_stage_inst: entity neorv32.neorv32_bus_reg
+    port map (
+      clk_i        => clk_i,
+      rstn_i       => rstn_i,
+      host_req_i   => bus_req_i,
+      host_rsp_o   => bus_rsp_o,
+      device_req_o => bus_req,
+      device_rsp_i => bus_rsp
+    );
+  end generate;
+
+  -- pass-through --
+  reg_stage_disabled:
+  if not REGSTAGE_EN generate
+    bus_req   <= bus_req_i;
+    bus_rsp_o <= bus_rsp;
+  end generate;
 
   -- Bus Arbiter ----------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -89,7 +94,7 @@ begin
         end if;
       end if;
     end if;
-  end process arbiter;
+  end process;
 
   -- XBUS Interface -------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -100,10 +105,10 @@ begin
   xbus_stb_o <= bus_req.stb;
   xbus_cyc_o <= bus_req.stb or pending;
 
-  -- cycle type identifier (for the ENTIRE access - burst-termination type is not supported!) --
-  xbus_cti_o <= "001" when (bus_req.amo   = '1') else -- constant address burst
-                "010" when (bus_req.burst = '1') else -- incrementing address burst
-                "000"; -- single access
+  -- cycle type identifier (for the ENTIRE access - Wishbone-burst-termination type is not supported!) --
+  xbus_cti_o <= "001" when (bus_req.lock = '1') and (bus_req.amo   = '1') else -- constant address burst
+                "010" when (bus_req.lock = '1') and (bus_req.burst = '1') else -- incrementing address burst
+                "000"; -- single access / end-of-burst
 
   -- access meta data (compatible to AXI4 "xPROT") --
   xbus_tag_o(2) <= bus_req.meta(0); -- 0 = data access, 1 = instruction fetch
@@ -111,8 +116,8 @@ begin
   xbus_tag_o(0) <= bus_req.meta(1); -- 0 = unprivileged access, 1 = privileged access
 
   -- response gating --
-  bus_rsp.data <= xbus_dat_i when (pending = '1') else (others => '0');
+  bus_rsp.data <= xbus_dat_i when (pending = '1') else (others => '0'); -- output gating
   bus_rsp.ack  <= pending and (xbus_err_i or xbus_ack_i);
   bus_rsp.err  <= pending and xbus_err_i;
 
-end neorv32_xbus_rtl;
+end architecture;

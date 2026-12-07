@@ -3,7 +3,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2026 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -20,7 +20,7 @@ package neorv32_package is
 
   -- Architecture Constants -----------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  constant hw_version_c  : std_ulogic_vector(31 downto 0) := x"01120809"; -- hardware version
+  constant hw_version_c  : std_ulogic_vector(31 downto 0) := x"01130700"; -- hardware version
   constant int_bus_tmo_c : natural := 16; -- internal bus timeout window; has to be a power of two
   constant alu_cp_tmo_c  : natural := 9;  -- log2 of max ALU co-processor execution cycles
 
@@ -38,44 +38,43 @@ package neorv32_package is
 -- SoC Peripheral/IO Address Space Layout
 -- **********************************************************************************************************
 
-  constant mem_uncached_begin_c : std_ulogic_vector(31 downto 0) := x"f0000000"; -- 256MB page
-  constant mem_io_dev_size_c    : natural := 64*1024; -- size of a single IO device (bytes)
-  constant mem_io_base_c        : std_ulogic_vector(31 downto 0) := x"ffe00000";
-  constant mem_io_size_c        : natural := 32 * mem_io_dev_size_c;
+  constant mem_io_dev_size_c : natural := 64*1024; -- size of a single IO device (bytes)
+  constant mem_io_base_c     : std_ulogic_vector(31 downto 0) := x"ffe00000";
+  constant mem_io_size_c     : natural := 32 * mem_io_dev_size_c;
 
   -- IO Address Map (base address must be aligned to the region's size) --
-  constant base_io_bootrom_c : std_ulogic_vector(31 downto 0) := x"ffe00000";
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe10000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe20000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe30000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe40000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe50000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe60000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe70000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe80000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffe90000"; -- reserved
-  constant base_io_twd_c     : std_ulogic_vector(31 downto 0) := x"ffea0000";
-  constant base_io_cfs_c     : std_ulogic_vector(31 downto 0) := x"ffeb0000";
-  constant base_io_slink_c   : std_ulogic_vector(31 downto 0) := x"ffec0000";
-  constant base_io_dma_c     : std_ulogic_vector(31 downto 0) := x"ffed0000";
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffee0000"; -- reserved
---constant base_io_???_c     : std_ulogic_vector(31 downto 0) := x"ffef0000"; -- reserved
-  constant base_io_pwm_c     : std_ulogic_vector(31 downto 0) := x"fff00000";
-  constant base_io_gptmr_c   : std_ulogic_vector(31 downto 0) := x"fff10000";
-  constant base_io_onewire_c : std_ulogic_vector(31 downto 0) := x"fff20000";
-  constant base_io_tracer_c  : std_ulogic_vector(31 downto 0) := x"fff30000";
-  constant base_io_clint_c   : std_ulogic_vector(31 downto 0) := x"fff40000";
-  constant base_io_uart0_c   : std_ulogic_vector(31 downto 0) := x"fff50000";
-  constant base_io_uart1_c   : std_ulogic_vector(31 downto 0) := x"fff60000";
-  constant base_io_sdi_c     : std_ulogic_vector(31 downto 0) := x"fff70000";
-  constant base_io_spi_c     : std_ulogic_vector(31 downto 0) := x"fff80000";
-  constant base_io_twi_c     : std_ulogic_vector(31 downto 0) := x"fff90000";
-  constant base_io_trng_c    : std_ulogic_vector(31 downto 0) := x"fffa0000";
-  constant base_io_wdt_c     : std_ulogic_vector(31 downto 0) := x"fffb0000";
-  constant base_io_gpio_c    : std_ulogic_vector(31 downto 0) := x"fffc0000";
-  constant base_io_neoled_c  : std_ulogic_vector(31 downto 0) := x"fffd0000";
-  constant base_io_sysinfo_c : std_ulogic_vector(31 downto 0) := x"fffe0000";
-  constant base_io_ocd_c     : std_ulogic_vector(31 downto 0) := x"ffff0000";
+  constant base_io_bootrom_c  : std_ulogic_vector(31 downto 0) := x"ffe00000";
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe10000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe20000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe30000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe40000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe50000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe60000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe70000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe80000"; -- reserved
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffe90000"; -- reserved
+  constant base_io_twd_c      : std_ulogic_vector(31 downto 0) := x"ffea0000";
+  constant base_io_cfs_c      : std_ulogic_vector(31 downto 0) := x"ffeb0000";
+  constant base_io_slink_c    : std_ulogic_vector(31 downto 0) := x"ffec0000";
+  constant base_io_dma_c      : std_ulogic_vector(31 downto 0) := x"ffed0000";
+--constant base_io_???_c      : std_ulogic_vector(31 downto 0) := x"ffee0000"; -- reserved
+  constant base_io_smc_c      : std_ulogic_vector(31 downto 0) := x"ffef0000";
+  constant base_io_pwm_c      : std_ulogic_vector(31 downto 0) := x"fff00000";
+  constant base_io_gptmr_c    : std_ulogic_vector(31 downto 0) := x"fff10000";
+  constant base_io_onewire_c  : std_ulogic_vector(31 downto 0) := x"fff20000";
+  constant base_io_tracebuf_c : std_ulogic_vector(31 downto 0) := x"fff30000";
+  constant base_io_clint_c    : std_ulogic_vector(31 downto 0) := x"fff40000";
+  constant base_io_uart0_c    : std_ulogic_vector(31 downto 0) := x"fff50000";
+  constant base_io_uart1_c    : std_ulogic_vector(31 downto 0) := x"fff60000";
+  constant base_io_sdi_c      : std_ulogic_vector(31 downto 0) := x"fff70000";
+  constant base_io_spi_c      : std_ulogic_vector(31 downto 0) := x"fff80000";
+  constant base_io_twi_c      : std_ulogic_vector(31 downto 0) := x"fff90000";
+  constant base_io_trng_c     : std_ulogic_vector(31 downto 0) := x"fffa0000";
+  constant base_io_wdt_c      : std_ulogic_vector(31 downto 0) := x"fffb0000";
+  constant base_io_gpio_c     : std_ulogic_vector(31 downto 0) := x"fffc0000";
+  constant base_io_neoled_c   : std_ulogic_vector(31 downto 0) := x"fffd0000";
+  constant base_io_sysinfo_c  : std_ulogic_vector(31 downto 0) := x"fffe0000";
+  constant base_io_ocd_c      : std_ulogic_vector(31 downto 0) := x"ffff0000";
 
   -- On-Chip Debugger - debug module entry points (code ROM) --
   constant dm_exc_entry_c  : std_ulogic_vector(31 downto 0) := x"ffffff00"; -- = base_io_ocd_c + code_rom_base + 0
@@ -100,18 +99,16 @@ package neorv32_package is
   -- -------------------------------------------------------------------------------------------
   -- bus request --
   type bus_req_t is record
-    meta  : std_ulogic_vector(4 downto 0); -- access meta data: core_ID[2], debug[1], priv[1], instr/data[1]
+    meta  : std_ulogic_vector(4 downto 0);  -- access meta data: core_ID[2], debug[1], priv[1], instr/data[1]
     addr  : std_ulogic_vector(31 downto 0); -- access address
     data  : std_ulogic_vector(31 downto 0); -- write data
-    ben   : std_ulogic_vector(3 downto 0); -- byte enable
-    stb   : std_ulogic; -- request strobe, single-shot
-    rw    : std_ulogic; -- 0 = read, 1 = write
-    amo   : std_ulogic; -- set if atomic memory operation
-    amoop : std_ulogic_vector(3 downto 0); -- type of atomic memory operation
-    burst : std_ulogic; -- set if part of burst access
-    lock  : std_ulogic; -- set if exclusive access request
-    -- out-of-band signals --
-    fence : std_ulogic; -- set if fence(.i) operation, single-shot
+    ben   : std_ulogic_vector(3 downto 0);  -- byte enable
+    stb   : std_ulogic;                     -- request strobe, single-shot
+    rw    : std_ulogic;                     -- 0 = read, 1 = write
+    amo   : std_ulogic;                     -- set if atomic memory operation
+    amoop : std_ulogic_vector(3 downto 0);  -- type of atomic memory operation
+    burst : std_ulogic;                     -- set if part of burst access
+    lock  : std_ulogic;                     -- set if exclusive access request
   end record;
 
   -- bus request termination --
@@ -125,14 +122,13 @@ package neorv32_package is
     amo   => '0',
     amoop => (others => '0'),
     burst => '0',
-    lock  => '0',
-    fence => '0'
+    lock  => '0'
   );
 
   -- bus response --
   type bus_rsp_t is record
-    ack  : std_ulogic; -- set if access acknowledge, single-shot
-    err  : std_ulogic; -- set if access error, valid if ack = 1
+    ack  : std_ulogic;                     -- set if access acknowledge, single-shot
+    err  : std_ulogic;                     -- set if access error, valid if ack = 1
     data : std_ulogic_vector(31 downto 0); -- read data, valid if ack = 1
   end record;
 
@@ -182,12 +178,12 @@ package neorv32_package is
   type xbus_req_t is record
     addr : std_ulogic_vector(31 downto 0); -- access address
     data : std_ulogic_vector(31 downto 0); -- write data
-    cti  : std_ulogic_vector(2 downto 0); -- cycle type
-    tag  : std_ulogic_vector(2 downto 0); -- access tag
-    we   : std_ulogic; -- read/write
-    sel  : std_ulogic_vector(3 downto 0); -- byte enable
-    stb  : std_ulogic; -- strobe
-    cyc  : std_ulogic; -- valid cycle
+    cti  : std_ulogic_vector(2 downto 0);  -- cycle type
+    tag  : std_ulogic_vector(2 downto 0);  -- access tag
+    we   : std_ulogic;                     -- read/write
+    sel  : std_ulogic_vector(3 downto 0);  -- byte enable
+    stb  : std_ulogic;                     -- strobe
+    cyc  : std_ulogic;                     -- valid cycle
   end record;
 
   -- request termination --
@@ -205,8 +201,8 @@ package neorv32_package is
   -- response --
   type xbus_rsp_t is record
     data : std_ulogic_vector(31 downto 0); -- read data, valid if ack=1
-    ack  : std_ulogic; -- access acknowledge
-    err  : std_ulogic; -- access error
+    ack  : std_ulogic;                     -- access acknowledge
+    err  : std_ulogic;                     -- access error
   end record;
 
   -- response termination --
@@ -221,23 +217,24 @@ package neorv32_package is
   type trace_port_t is record
     valid     : std_ulogic; -- all other signals are valid when set
     -- instruction metadata --
-    order     : std_ulogic_vector(31 downto 0); -- instruction index
+    order     : std_ulogic_vector(63 downto 0); -- instruction index
     insn      : std_ulogic_vector(31 downto 0); -- instruction word
-    trap      : std_ulogic; -- set if the current instruction causes a sync exception
-    halt      : std_ulogic; -- set if last instruction before halting
-    intr      : std_ulogic; -- set if executing the first instruction of a trap handler
-    mode      : std_ulogic_vector(1 downto 0); -- 00 = user mode, 11 = machine mode
-    ixl       : std_ulogic_vector(1 downto 0); -- XLEN; 01 = 32-bit
-    debug     : std_ulogic; -- set if instruction is executed in debug-mode
-    compr     : std_ulogic; -- set if instruction is a decompressed instruction
-    delta     : std_ulogic; -- set if instruction is target of a control-flow transfer
+    trap      : std_ulogic;                     -- set if the current instruction causes a sync exception
+    halt      : std_ulogic;                     -- set if last instruction before halting
+    intr      : std_ulogic;                     -- set if executing the first instruction of a trap handler
+    mode      : std_ulogic_vector(1 downto 0);  -- 00 = user mode, 11 = machine mode
+    ixl       : std_ulogic_vector(1 downto 0);  -- XLEN; 01 = 32-bit
+    debug     : std_ulogic;                     -- set if instruction is executed in debug-mode
+    compr     : std_ulogic;                     -- set if instruction is a decompressed instruction
+    delta     : std_ulogic;                     -- set if instruction is target of a control-flow transfer
+    cmd32     : std_ulogic_vector(31 downto 0); -- 32-bit (decompressed) instruction word
     -- integer register --
     rs1_addr  : std_ulogic_vector(4 downto 0);  -- rs1 address
     rs2_addr  : std_ulogic_vector(4 downto 0);  -- rs2 address
     rs1_rdata : std_ulogic_vector(31 downto 0); -- rs1 read data
     rs2_rdata : std_ulogic_vector(31 downto 0); -- rs2 read data
     rd_addr   : std_ulogic_vector(4 downto 0);  -- rd address
-    rd_rdata  : std_ulogic_vector(31 downto 0); -- rd write data
+    rd_wdata  : std_ulogic_vector(31 downto 0); -- rd write data
     -- program counter --
     pc_rdata  : std_ulogic_vector(31 downto 0); -- current instruction address
     pc_wdata  : std_ulogic_vector(31 downto 0); -- next instruction address
@@ -266,12 +263,13 @@ package neorv32_package is
     debug     => '0',
     compr     => '0',
     delta     => '0',
+    cmd32     => (others => '0'),
     rs1_addr  => (others => '0'),
     rs2_addr  => (others => '0'),
     rs1_rdata => (others => '0'),
     rs2_rdata => (others => '0'),
     rd_addr   => (others => '0'),
-    rd_rdata  => (others => '0'),
+    rd_wdata  => (others => '0'),
     pc_rdata  => (others => '0'),
     pc_wdata  => (others => '0'),
     csr_addr  => (others => '0'),
@@ -329,11 +327,12 @@ package neorv32_package is
   constant opcode_system_c : std_ulogic_vector(6 downto 0) := "1110011"; -- environment/CSR access
   -- floating point operations --
   constant opcode_fpu_c    : std_ulogic_vector(6 downto 0) := "1010011"; -- dual/single operand instruction
-  -- official custom RISC-V opcodes - free for custom instructions --
+  -- official custom opcodes - free for custom instructions --
   constant opcode_cust0_c  : std_ulogic_vector(6 downto 0) := "0001011"; -- custom-0 (NEORV32 CFU)
   constant opcode_cust1_c  : std_ulogic_vector(6 downto 0) := "0101011"; -- custom-1 (NEORV32 CFU)
-  constant opcode_cust2_c  : std_ulogic_vector(6 downto 0) := "1011011"; -- custom-2 (reserved)
-  constant opcode_cust3_c  : std_ulogic_vector(6 downto 0) := "1111011"; -- custom-3 (reserved)
+  -- extended opcodes --
+  constant opcode_op32_c   : std_ulogic_vector(6 downto 0) := "0111011"; -- OP-32 (NEORV32 CFU)
+  constant opcode_op32i_c  : std_ulogic_vector(6 downto 0) := "0011011"; -- OP-IMM-32 (NEORV32 CFU)
 
   -- RISC-V Funct3 --------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -410,8 +409,8 @@ package neorv32_package is
   -- special values (single-precision) --
   constant fp_single_qnan_c     : std_ulogic_vector(31 downto 0) := x"7fc00000"; -- quiet NaN
   constant fp_single_snan_c     : std_ulogic_vector(31 downto 0) := x"7fa00000"; -- signaling NaN
-  constant fp_single_pos_max_c  : std_ulogic_vector(31 downto 0) := x"7f7FFFFF"; -- positive max
-  constant fp_single_neg_max_c  : std_ulogic_vector(31 downto 0) := x"Ff7FFFFF"; -- negative max
+  constant fp_single_pos_max_c  : std_ulogic_vector(31 downto 0) := x"7f7fffff"; -- positive max
+  constant fp_single_neg_max_c  : std_ulogic_vector(31 downto 0) := x"ff7fffff"; -- negative max
   constant fp_single_pos_inf_c  : std_ulogic_vector(31 downto 0) := x"7f800000"; -- positive infinity
   constant fp_single_neg_inf_c  : std_ulogic_vector(31 downto 0) := x"ff800000"; -- negative infinity
   constant fp_single_pos_zero_c : std_ulogic_vector(31 downto 0) := x"00000000"; -- positive zero
@@ -450,13 +449,28 @@ package neorv32_package is
   constant csr_mhpmevent13_c    : std_ulogic_vector(11 downto 0) := x"32d";
   constant csr_mhpmevent14_c    : std_ulogic_vector(11 downto 0) := x"32e";
   constant csr_mhpmevent15_c    : std_ulogic_vector(11 downto 0) := x"32f";
+  constant csr_mhpmevent16_c    : std_ulogic_vector(11 downto 0) := x"330";
+  constant csr_mhpmevent17_c    : std_ulogic_vector(11 downto 0) := x"331";
+  constant csr_mhpmevent18_c    : std_ulogic_vector(11 downto 0) := x"332";
+  constant csr_mhpmevent19_c    : std_ulogic_vector(11 downto 0) := x"333";
+  constant csr_mhpmevent20_c    : std_ulogic_vector(11 downto 0) := x"334";
+  constant csr_mhpmevent21_c    : std_ulogic_vector(11 downto 0) := x"335";
+  constant csr_mhpmevent22_c    : std_ulogic_vector(11 downto 0) := x"336";
+  constant csr_mhpmevent23_c    : std_ulogic_vector(11 downto 0) := x"337";
+  constant csr_mhpmevent24_c    : std_ulogic_vector(11 downto 0) := x"338";
+  constant csr_mhpmevent25_c    : std_ulogic_vector(11 downto 0) := x"339";
+  constant csr_mhpmevent26_c    : std_ulogic_vector(11 downto 0) := x"33a";
+  constant csr_mhpmevent27_c    : std_ulogic_vector(11 downto 0) := x"33b";
+  constant csr_mhpmevent28_c    : std_ulogic_vector(11 downto 0) := x"33c";
+  constant csr_mhpmevent29_c    : std_ulogic_vector(11 downto 0) := x"33d";
+  constant csr_mhpmevent30_c    : std_ulogic_vector(11 downto 0) := x"33e";
+  constant csr_mhpmevent31_c    : std_ulogic_vector(11 downto 0) := x"33f";
   -- machine trap handling --
   constant csr_mscratch_c       : std_ulogic_vector(11 downto 0) := x"340";
   constant csr_mepc_c           : std_ulogic_vector(11 downto 0) := x"341";
   constant csr_mcause_c         : std_ulogic_vector(11 downto 0) := x"342";
   constant csr_mtval_c          : std_ulogic_vector(11 downto 0) := x"343";
   constant csr_mip_c            : std_ulogic_vector(11 downto 0) := x"344";
-  constant csr_mtinst_c         : std_ulogic_vector(11 downto 0) := x"34a";
   -- physical memory protection - configuration --
   constant csr_pmpcfg0_c        : std_ulogic_vector(11 downto 0) := x"3a0";
   constant csr_pmpcfg1_c        : std_ulogic_vector(11 downto 0) := x"3a1";
@@ -486,14 +500,14 @@ package neorv32_package is
   constant csr_tselect_c        : std_ulogic_vector(11 downto 0) := x"7a0";
   constant csr_tdata1_c         : std_ulogic_vector(11 downto 0) := x"7a1";
   constant csr_tdata2_c         : std_ulogic_vector(11 downto 0) := x"7a2";
+  constant csr_tdata3_c         : std_ulogic_vector(11 downto 0) := x"7a3";
   constant csr_tinfo_c          : std_ulogic_vector(11 downto 0) := x"7a4";
-  -- debug registers --
+  -- debug-mode registers --
   constant csr_dcsr_c           : std_ulogic_vector(11 downto 0) := x"7b0";
   constant csr_dpc_c            : std_ulogic_vector(11 downto 0) := x"7b1";
   constant csr_dscratch0_c      : std_ulogic_vector(11 downto 0) := x"7b2";
   -- machine counters/timers --
   constant csr_mcycle_c         : std_ulogic_vector(11 downto 0) := x"b00";
-  constant csr_mtime_c          : std_ulogic_vector(11 downto 0) := x"b01";
   constant csr_minstret_c       : std_ulogic_vector(11 downto 0) := x"b02";
   constant csr_mhpmcounter3_c   : std_ulogic_vector(11 downto 0) := x"b03";
   constant csr_mhpmcounter4_c   : std_ulogic_vector(11 downto 0) := x"b04";
@@ -508,8 +522,24 @@ package neorv32_package is
   constant csr_mhpmcounter13_c  : std_ulogic_vector(11 downto 0) := x"b0d";
   constant csr_mhpmcounter14_c  : std_ulogic_vector(11 downto 0) := x"b0e";
   constant csr_mhpmcounter15_c  : std_ulogic_vector(11 downto 0) := x"b0f";
+  constant csr_mhpmcounter16_c  : std_ulogic_vector(11 downto 0) := x"b10";
+  constant csr_mhpmcounter17_c  : std_ulogic_vector(11 downto 0) := x"b11";
+  constant csr_mhpmcounter18_c  : std_ulogic_vector(11 downto 0) := x"b12";
+  constant csr_mhpmcounter19_c  : std_ulogic_vector(11 downto 0) := x"b13";
+  constant csr_mhpmcounter20_c  : std_ulogic_vector(11 downto 0) := x"b14";
+  constant csr_mhpmcounter21_c  : std_ulogic_vector(11 downto 0) := x"b15";
+  constant csr_mhpmcounter22_c  : std_ulogic_vector(11 downto 0) := x"b16";
+  constant csr_mhpmcounter23_c  : std_ulogic_vector(11 downto 0) := x"b17";
+  constant csr_mhpmcounter24_c  : std_ulogic_vector(11 downto 0) := x"b18";
+  constant csr_mhpmcounter25_c  : std_ulogic_vector(11 downto 0) := x"b19";
+  constant csr_mhpmcounter26_c  : std_ulogic_vector(11 downto 0) := x"b1a";
+  constant csr_mhpmcounter27_c  : std_ulogic_vector(11 downto 0) := x"b1b";
+  constant csr_mhpmcounter28_c  : std_ulogic_vector(11 downto 0) := x"b1c";
+  constant csr_mhpmcounter29_c  : std_ulogic_vector(11 downto 0) := x"b1d";
+  constant csr_mhpmcounter30_c  : std_ulogic_vector(11 downto 0) := x"b1e";
+  constant csr_mhpmcounter31_c  : std_ulogic_vector(11 downto 0) := x"b1f";
+  -- machine counters HIGH --
   constant csr_mcycleh_c        : std_ulogic_vector(11 downto 0) := x"b80";
-  constant csr_mtimeh_c         : std_ulogic_vector(11 downto 0) := x"b81";
   constant csr_minstreth_c      : std_ulogic_vector(11 downto 0) := x"b82";
   constant csr_mhpmcounter3h_c  : std_ulogic_vector(11 downto 0) := x"b83";
   constant csr_mhpmcounter4h_c  : std_ulogic_vector(11 downto 0) := x"b84";
@@ -524,6 +554,22 @@ package neorv32_package is
   constant csr_mhpmcounter13h_c : std_ulogic_vector(11 downto 0) := x"b8d";
   constant csr_mhpmcounter14h_c : std_ulogic_vector(11 downto 0) := x"b8e";
   constant csr_mhpmcounter15h_c : std_ulogic_vector(11 downto 0) := x"b8f";
+  constant csr_mhpmcounter16h_c : std_ulogic_vector(11 downto 0) := x"b90";
+  constant csr_mhpmcounter17h_c : std_ulogic_vector(11 downto 0) := x"b91";
+  constant csr_mhpmcounter18h_c : std_ulogic_vector(11 downto 0) := x"b92";
+  constant csr_mhpmcounter19h_c : std_ulogic_vector(11 downto 0) := x"b93";
+  constant csr_mhpmcounter20h_c : std_ulogic_vector(11 downto 0) := x"b94";
+  constant csr_mhpmcounter21h_c : std_ulogic_vector(11 downto 0) := x"b95";
+  constant csr_mhpmcounter22h_c : std_ulogic_vector(11 downto 0) := x"b96";
+  constant csr_mhpmcounter23h_c : std_ulogic_vector(11 downto 0) := x"b97";
+  constant csr_mhpmcounter24h_c : std_ulogic_vector(11 downto 0) := x"b98";
+  constant csr_mhpmcounter25h_c : std_ulogic_vector(11 downto 0) := x"b99";
+  constant csr_mhpmcounter26h_c : std_ulogic_vector(11 downto 0) := x"b9a";
+  constant csr_mhpmcounter27h_c : std_ulogic_vector(11 downto 0) := x"b9b";
+  constant csr_mhpmcounter28h_c : std_ulogic_vector(11 downto 0) := x"b9c";
+  constant csr_mhpmcounter29h_c : std_ulogic_vector(11 downto 0) := x"b9d";
+  constant csr_mhpmcounter30h_c : std_ulogic_vector(11 downto 0) := x"b9e";
+  constant csr_mhpmcounter31h_c : std_ulogic_vector(11 downto 0) := x"b9f";
   -- user counters/timers --
   constant csr_cycle_c          : std_ulogic_vector(11 downto 0) := x"c00";
   constant csr_time_c           : std_ulogic_vector(11 downto 0) := x"c01";
@@ -541,6 +587,23 @@ package neorv32_package is
   constant csr_hpmcounter13_c   : std_ulogic_vector(11 downto 0) := x"c0d";
   constant csr_hpmcounter14_c   : std_ulogic_vector(11 downto 0) := x"c0e";
   constant csr_hpmcounter15_c   : std_ulogic_vector(11 downto 0) := x"c0f";
+  constant csr_hpmcounter16_c   : std_ulogic_vector(11 downto 0) := x"c10";
+  constant csr_hpmcounter17_c   : std_ulogic_vector(11 downto 0) := x"c11";
+  constant csr_hpmcounter18_c   : std_ulogic_vector(11 downto 0) := x"c12";
+  constant csr_hpmcounter19_c   : std_ulogic_vector(11 downto 0) := x"c13";
+  constant csr_hpmcounter20_c   : std_ulogic_vector(11 downto 0) := x"c14";
+  constant csr_hpmcounter21_c   : std_ulogic_vector(11 downto 0) := x"c15";
+  constant csr_hpmcounter22_c   : std_ulogic_vector(11 downto 0) := x"c16";
+  constant csr_hpmcounter23_c   : std_ulogic_vector(11 downto 0) := x"c17";
+  constant csr_hpmcounter24_c   : std_ulogic_vector(11 downto 0) := x"c18";
+  constant csr_hpmcounter25_c   : std_ulogic_vector(11 downto 0) := x"c19";
+  constant csr_hpmcounter26_c   : std_ulogic_vector(11 downto 0) := x"c1a";
+  constant csr_hpmcounter27_c   : std_ulogic_vector(11 downto 0) := x"c1b";
+  constant csr_hpmcounter28_c   : std_ulogic_vector(11 downto 0) := x"c1c";
+  constant csr_hpmcounter29_c   : std_ulogic_vector(11 downto 0) := x"c1d";
+  constant csr_hpmcounter30_c   : std_ulogic_vector(11 downto 0) := x"c1e";
+  constant csr_hpmcounter31_c   : std_ulogic_vector(11 downto 0) := x"c1f";
+  -- user counters HIGH --
   constant csr_cycleh_c         : std_ulogic_vector(11 downto 0) := x"c80";
   constant csr_timeh_c          : std_ulogic_vector(11 downto 0) := x"c81";
   constant csr_instreth_c       : std_ulogic_vector(11 downto 0) := x"c82";
@@ -557,6 +620,22 @@ package neorv32_package is
   constant csr_hpmcounter13h_c  : std_ulogic_vector(11 downto 0) := x"c8d";
   constant csr_hpmcounter14h_c  : std_ulogic_vector(11 downto 0) := x"c8e";
   constant csr_hpmcounter15h_c  : std_ulogic_vector(11 downto 0) := x"c8f";
+  constant csr_hpmcounter16h_c  : std_ulogic_vector(11 downto 0) := x"c90";
+  constant csr_hpmcounter17h_c  : std_ulogic_vector(11 downto 0) := x"c91";
+  constant csr_hpmcounter18h_c  : std_ulogic_vector(11 downto 0) := x"c92";
+  constant csr_hpmcounter19h_c  : std_ulogic_vector(11 downto 0) := x"c93";
+  constant csr_hpmcounter20h_c  : std_ulogic_vector(11 downto 0) := x"c94";
+  constant csr_hpmcounter21h_c  : std_ulogic_vector(11 downto 0) := x"c95";
+  constant csr_hpmcounter22h_c  : std_ulogic_vector(11 downto 0) := x"c96";
+  constant csr_hpmcounter23h_c  : std_ulogic_vector(11 downto 0) := x"c97";
+  constant csr_hpmcounter24h_c  : std_ulogic_vector(11 downto 0) := x"c98";
+  constant csr_hpmcounter25h_c  : std_ulogic_vector(11 downto 0) := x"c99";
+  constant csr_hpmcounter26h_c  : std_ulogic_vector(11 downto 0) := x"c9a";
+  constant csr_hpmcounter27h_c  : std_ulogic_vector(11 downto 0) := x"c9b";
+  constant csr_hpmcounter28h_c  : std_ulogic_vector(11 downto 0) := x"c9c";
+  constant csr_hpmcounter29h_c  : std_ulogic_vector(11 downto 0) := x"c9d";
+  constant csr_hpmcounter30h_c  : std_ulogic_vector(11 downto 0) := x"c9e";
+  constant csr_hpmcounter31h_c  : std_ulogic_vector(11 downto 0) := x"c9f";
   -- machine information registers --
   constant csr_mvendorid_c      : std_ulogic_vector(11 downto 0) := x"f11";
   constant csr_marchid_c        : std_ulogic_vector(11 downto 0) := x"f12";
@@ -565,7 +644,7 @@ package neorv32_package is
   constant csr_mconfigptr_c     : std_ulogic_vector(11 downto 0) := x"f15";
   -- NEORV32-specific machine registers --
   constant csr_mxisa_c          : std_ulogic_vector(11 downto 0) := x"fc0";
---constant csr_mxisah_c         : std_ulogic_vector(11 downto 0) := x"fc1"; -- to be implemented...
+  constant csr_mxisah_c         : std_ulogic_vector(11 downto 0) := x"fc1";
 
 -- **********************************************************************************************************
 -- CPU Control
@@ -575,9 +654,9 @@ package neorv32_package is
   -- -------------------------------------------------------------------------------------------
   type ctrl_bus_t is record
     -- instruction fetch --
-    if_fence     : std_ulogic;                     -- fence.i operation
     if_reset     : std_ulogic;                     -- restart instruction fetch
     if_ready     : std_ulogic;                     -- ready for next instruction
+    if_fence     : std_ulogic;                     -- instruction fence
     -- program counter --
     pc_cur       : std_ulogic_vector(31 downto 0); -- address of current instruction
     pc_nxt       : std_ulogic_vector(31 downto 0); -- address of next instruction
@@ -604,20 +683,22 @@ package neorv32_package is
     lsu_wr       : std_ulogic;                     -- write access
     lsu_mo_en    : std_ulogic;                     -- output register write enable
     lsu_mi_en    : std_ulogic;                     -- input register write enable
-    lsu_fence    : std_ulogic;                     -- fence operation
     lsu_priv     : std_ulogic;                     -- effective privilege mode for load/store
+    lsu_fence    : std_ulogic;                     -- data fence
     -- control and status registers --
     csr_we       : std_ulogic;                     -- write-enable
     csr_re       : std_ulogic;                     -- read-enable
     csr_addr     : std_ulogic_vector(11 downto 0); -- address
     csr_wdata    : std_ulogic_vector(31 downto 0); -- write data
     -- counter events --
-    cnt_event    : std_ulogic_vector(10 downto 0); -- counter increment events
+    cnt_event    : std_ulogic_vector(8 downto 0);  -- counter increment events
     -- instruction word --
     ir_funct3    : std_ulogic_vector(2 downto 0);  -- funct3 bit field
     ir_funct12   : std_ulogic_vector(11 downto 0); -- funct12 bit field
     ir_opcode    : std_ulogic_vector(6 downto 0);  -- opcode bit field
+    ir_rvc       : std_ulogic_vector(15 downto 0); -- compressed instruction word
     -- status --
+    cpu_exec     : std_ulogic;                     -- attempting to execute current instruction
     cpu_priv     : std_ulogic;                     -- effective privilege mode
     cpu_trap     : std_ulogic;                     -- set when CPU is entering trap
     cpu_sync_exc : std_ulogic;                     -- set when CPU encounters a synchronous exception
@@ -625,10 +706,10 @@ package neorv32_package is
   end record;
 
   -- control bus reset termination --
-  constant ctrl_bus_zero_c : ctrl_bus_t := (
-    if_fence     => '0',
+  constant ctrl_bus_terminate_c : ctrl_bus_t := (
     if_reset     => '0',
     if_ready     => '0',
+    if_fence     => '0',
     pc_cur       => (others => '0'),
     pc_nxt       => (others => '0'),
     pc_ret       => (others => '0'),
@@ -651,8 +732,8 @@ package neorv32_package is
     lsu_wr       => '0',
     lsu_mo_en    => '0',
     lsu_mi_en    => '0',
-    lsu_fence    => '0',
     lsu_priv     => '0',
+    lsu_fence    => '0',
     csr_we       => '0',
     csr_re       => '0',
     csr_addr     => (others => '0'),
@@ -661,6 +742,8 @@ package neorv32_package is
     ir_funct3    => (others => '0'),
     ir_funct12   => (others => '0'),
     ir_opcode    => (others => '0'),
+    ir_rvc       => (others => '0'),
+    cpu_exec     => '0',
     cpu_priv     => '0',
     cpu_trap     => '0',
     cpu_sync_exc => '0',
@@ -670,10 +753,11 @@ package neorv32_package is
   -- Instruction Fetch Interface ------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   type if_bus_t is record
-    valid  : std_ulogic;                     -- bus signals are valid
-    instr  : std_ulogic_vector(31 downto 0); -- instruction word
-    compr  : std_ulogic;                     -- instruction is decompressed
-    fault  : std_ulogic;                     -- instruction-fetch error
+    valid : std_ulogic;                     -- bus signals are valid
+    i32   : std_ulogic_vector(31 downto 0); -- (decompressed) 32-bit instruction word
+    i16   : std_ulogic_vector(15 downto 0); -- (original) 16-bit instruction word
+    compr : std_ulogic;                     -- instruction is decompressed
+    fault : std_ulogic;                     -- instruction-fetch error
   end record;
 
   -- ALU Function Codes ---------------------------------------------------------------------
@@ -687,18 +771,11 @@ package neorv32_package is
   constant alu_op_or_c   : std_ulogic_vector(2 downto 0) := "110"; -- result <= A or B
   constant alu_op_and_c  : std_ulogic_vector(2 downto 0) := "111"; -- result <= A and B
 
-  -- Register File Input Select -------------------------------------------------------------
-  -- -------------------------------------------------------------------------------------------
-  constant rf_mux_alu_c : std_ulogic_vector(1 downto 0) := "00"; -- register file <= alu result
-  constant rf_mux_mem_c : std_ulogic_vector(1 downto 0) := "01"; -- register file <= memory read data
-  constant rf_mux_csr_c : std_ulogic_vector(1 downto 0) := "10"; -- register file <= CSR read data
-  constant rf_mux_ret_c : std_ulogic_vector(1 downto 0) := "11"; -- register file <= link-PC (return address)
-
   -- Trap ID Codes --------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   -- [MSB] 1 = interrupt, 0 = sync. exception; [MSB-1] 1 = entry to debug mode, 0 = normal trapping
   -- RISC-V synchronous exceptions --
-  constant trap_ima_c     : std_ulogic_vector(6 downto 0) := "0" & "0" & "00000"; -- 0: instruction misaligned
+  constant trap_ima_c     : std_ulogic_vector(6 downto 0) := "0" & "0" & "00000"; -- 0: instruction address misaligned
   constant trap_iaf_c     : std_ulogic_vector(6 downto 0) := "0" & "0" & "00001"; -- 1: instruction access fault
   constant trap_iil_c     : std_ulogic_vector(6 downto 0) := "0" & "0" & "00010"; -- 2: illegal instruction
   constant trap_brk_c     : std_ulogic_vector(6 downto 0) := "0" & "0" & "00011"; -- 3: environment breakpoint
@@ -780,19 +857,16 @@ package neorv32_package is
 
   -- Counter Events -------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  -- RISC-V-compliant base counter events --
-  constant cnt_event_cy_c       : natural := 0;  -- active cycle
-  constant cnt_event_tm_c       : natural := 1;  -- time (unused/reserved)
-  constant cnt_event_ir_c       : natural := 2;  -- retired instruction
-  -- NEORV32-specific HPM counter events --
-  constant cnt_event_compr_c    : natural := 3;  -- executed compressed instruction
-  constant cnt_event_wait_dis_c : natural := 4;  -- instruction dispatch wait cycle
-  constant cnt_event_wait_alu_c : natural := 5;  -- multi-cycle ALU co-processor wait cycle
-  constant cnt_event_branch_c   : natural := 6;  -- executed branch instruction
-  constant cnt_event_ctrlflow_c : natural := 7;  -- control flow transfer
-  constant cnt_event_load_c     : natural := 8;  -- load operation
-  constant cnt_event_store_c    : natural := 9;  -- store operation
-  constant cnt_event_wait_lsu_c : natural := 10; -- load-store unit memory wait cycle
+  constant cnt_event_cy_c       : natural := 0; -- active cycle
+  constant cnt_event_ir_c       : natural := 1; -- retired instruction
+  constant cnt_event_ci_c       : natural := 2; -- executed compressed instruction
+  constant cnt_event_wait_dis_c : natural := 3; -- instruction dispatch wait cycle
+  constant cnt_event_wait_alu_c : natural := 4; -- multi-cycle ALU co-processor wait cycle
+  constant cnt_event_wait_lsu_c : natural := 5; -- load-store unit memory wait cycle
+  constant cnt_event_delta_c    : natural := 6; -- control flow transfer
+  constant cnt_event_load_c     : natural := 7; -- load operation
+  constant cnt_event_store_c    : natural := 8; -- store operation
+  constant cnt_event_width_c    : natural := 9; -- length of this list in bits
 
 -- **********************************************************************************************************
 -- Helper Functions
@@ -816,226 +890,366 @@ package neorv32_package is
 -- **********************************************************************************************************
 
   component neorv32_top
-    generic (
-      -- General --
-      CLOCK_FREQUENCY     : natural                        := 0;
-      TRACE_PORT_EN       : boolean                        := false;
-      DUAL_CORE_EN        : boolean                        := false;
-      -- Boot Configuration --
-      BOOT_MODE_SELECT    : natural range 0 to 2           := 0;
-      BOOT_ADDR_CUSTOM    : std_ulogic_vector(31 downto 0) := x"00000000";
-      -- On-Chip Debugger (OCD) --
-      OCD_EN              : boolean                        := false;
-      OCD_NUM_HW_TRIGGERS : natural range 0 to 16          := 0;
-      OCD_AUTHENTICATION  : boolean                        := false;
-      OCD_JEDEC_ID        : std_ulogic_vector(10 downto 0) := "00000000000";
-      -- RISC-V CPU Extensions --
-      RISCV_ISA_C         : boolean                        := false;
-      RISCV_ISA_E         : boolean                        := false;
-      RISCV_ISA_M         : boolean                        := false;
-      RISCV_ISA_U         : boolean                        := false;
-      RISCV_ISA_Zaamo     : boolean                        := false;
-      RISCV_ISA_Zalrsc    : boolean                        := false;
-      RISCV_ISA_Zba       : boolean                        := false;
-      RISCV_ISA_Zbb       : boolean                        := false;
-      RISCV_ISA_Zbkb      : boolean                        := false;
-      RISCV_ISA_Zbkc      : boolean                        := false;
-      RISCV_ISA_Zbkx      : boolean                        := false;
-      RISCV_ISA_Zbs       : boolean                        := false;
-      RISCV_ISA_Zcb       : boolean                        := false;
-      RISCV_ISA_Zfinx     : boolean                        := false;
-      RISCV_ISA_Zibi      : boolean                        := false;
-      RISCV_ISA_Zicntr    : boolean                        := false;
-      RISCV_ISA_Zicond    : boolean                        := false;
-      RISCV_ISA_Zihpm     : boolean                        := false;
-      RISCV_ISA_Zimop     : boolean                        := false;
-      RISCV_ISA_Zmmul     : boolean                        := false;
-      RISCV_ISA_Zknd      : boolean                        := false;
-      RISCV_ISA_Zkne      : boolean                        := false;
-      RISCV_ISA_Zknh      : boolean                        := false;
-      RISCV_ISA_Zksed     : boolean                        := false;
-      RISCV_ISA_Zksh      : boolean                        := false;
-      RISCV_ISA_Smcntrpmf : boolean                        := false;
-      RISCV_ISA_Xcfu      : boolean                        := false;
-      -- Tuning Options --
-      CPU_CONSTT_BR_EN    : boolean                        := false;
-      CPU_FAST_MUL_EN     : boolean                        := false;
-      CPU_FAST_SHIFT_EN   : boolean                        := false;
-      CPU_RF_ARCH_SEL     : natural range 0 to 3           := 0;
-      -- Physical Memory Protection (PMP) --
-      PMP_NUM_REGIONS     : natural range 0 to 16          := 0;
-      PMP_MIN_GRANULARITY : natural                        := 4;
-      PMP_TOR_MODE_EN     : boolean                        := false;
-      PMP_NAP_MODE_EN     : boolean                        := false;
-      -- Hardware Performance Monitors (HPM) --
-      HPM_NUM_CNTS        : natural range 0 to 13          := 0;
-      HPM_CNT_WIDTH       : natural range 0 to 64          := 40;
-      -- Internal Instruction memory (IMEM) --
-      IMEM_EN             : boolean                        := false;
-      IMEM_BASE           : std_ulogic_vector(31 downto 0) := x"00000000";
-      IMEM_SIZE           : natural                        := 16*1024;
-      IMEM_OUTREG_EN      : boolean                        := false;
-      -- Internal Data memory (DMEM) --
-      DMEM_EN             : boolean                        := false;
-      DMEM_BASE           : std_ulogic_vector(31 downto 0) := x"80000000";
-      DMEM_SIZE           : natural                        := 8*1024;
-      DMEM_OUTREG_EN      : boolean                        := false;
-      -- CPU Caches --
-      ICACHE_EN           : boolean                        := false;
-      ICACHE_NUM_BLOCKS   : natural range 1 to 4096        := 4;
-      DCACHE_EN           : boolean                        := false;
-      DCACHE_NUM_BLOCKS   : natural range 1 to 4096        := 4;
-      CACHE_BLOCK_SIZE    : natural range 4 to 1024        := 64;
-      CACHE_BURSTS_EN     : boolean                        := true;
-      -- External Bus Interface (XBUS) --
-      XBUS_EN             : boolean                        := false;
-      XBUS_TIMEOUT        : natural                        := 2048;
-      XBUS_REGSTAGE_EN    : boolean                        := false;
-      -- General-Purpose Input/Output Controller (GPIO) --
-      IO_GPIO_NUM         : natural range 0 to 64          := 0;
-      IO_GPIO_DIR_EN      : boolean                        := false;
-      -- RISC-V Core-Local Interruptor (CLINT) --
-      IO_CLINT_EN         : boolean                        := false;
-      -- Universal Asynchronous Receiver/Transmitter (UART0/UART1) --
-      IO_UART0_EN         : boolean                        := false;
-      IO_UART0_RX_FIFO    : natural range 1 to 2**15       := 1;
-      IO_UART0_TX_FIFO    : natural range 1 to 2**15       := 1;
-      IO_UART1_EN         : boolean                        := false;
-      IO_UART1_RX_FIFO    : natural range 1 to 2**15       := 1;
-      IO_UART1_TX_FIFO    : natural range 1 to 2**15       := 1;
-      -- Serial Peripheral Interface (SPI Host, SDI Device) --
-      IO_SPI_EN           : boolean                        := false;
-      IO_SPI_FIFO         : natural range 1 to 2**15       := 1;
-      IO_SDI_EN           : boolean                        := false;
-      IO_SDI_FIFO         : natural range 1 to 2**15       := 1;
-      -- Two-Wire Interface (TWI Host, TWD Device) --
-      IO_TWI_EN           : boolean                        := false;
-      IO_TWI_FIFO         : natural range 1 to 2**15       := 1;
-      IO_TWD_EN           : boolean                        := false;
-      IO_TWD_RX_FIFO      : natural range 1 to 2**15       := 1;
-      IO_TWD_TX_FIFO      : natural range 1 to 2**15       := 1;
-      -- Pulse-Width Modulation Controller (PWM) --
-      IO_PWM_NUM          : natural range 0 to 32          := 0;
-      -- Watchdog Timer (WDT) --
-      IO_WDT_EN           : boolean                        := false;
-      -- True-Random Number Generator (TRNG) --
-      IO_TRNG_EN          : boolean                        := false;
-      IO_TRNG_FIFO        : natural range 1 to 2**15       := 1;
-      IO_TRNG_NUM_RO      : natural range 1 to 255         := 3;
-      IO_TRNG_NUM_INV     : natural range 3 to 4095        := 5;
-      IO_TRNG_NUM_RBIT    : natural range 1 to 4096        := 64;
-      -- Custom Functions Subsystem (CFS) --
-      IO_CFS_EN           : boolean                        := false;
-      -- Smart LED interface (NEOLED) --
-      IO_NEOLED_EN        : boolean                        := false;
-      IO_NEOLED_TX_FIFO   : natural range 1 to 2**15       := 1;
-      -- General-Purpose Timer (GPTMR) --
-      IO_GPTMR_NUM        : natural range 0 to 16          := 0;
-      -- 1-Wire Interface (ONEWIRE) --
-      IO_ONEWIRE_EN       : boolean                        := false;
-      IO_ONEWIRE_FIFO     : natural range 1 to 2**15       := 1;
-      -- Direct Memory Access Controller (DMA) --
-      IO_DMA_EN           : boolean                        := false;
-      IO_DMA_DSC_FIFO     : natural range 4 to 512         := 4;
-      -- Stream Link Interface (SLINK) --
-      IO_SLINK_EN         : boolean                        := false;
-      IO_SLINK_RX_FIFO    : natural range 1 to 2**15       := 1;
-      IO_SLINK_TX_FIFO    : natural range 1 to 2**15       := 1;
-      -- Instruction Tracer (TRACER) --
-      IO_TRACER_EN        : boolean                        := false;
-      IO_TRACER_BUFFER    : natural range 1 to 2**15       := 1;
-      IO_TRACER_SIMLOG_EN : boolean                        := false
-    );
-    port (
-      -- Global control --
-      clk_i          : in  std_ulogic;
-      rstn_i         : in  std_ulogic;
-      rstn_ocd_o     : out std_ulogic;
-      rstn_wdt_o     : out std_ulogic;
-      -- Execution trace (available if TRACE_PORT_EN = true) --
-      trace_cpu0_o   : out trace_port_t;
-      trace_cpu1_o   : out trace_port_t;
-      -- JTAG on-chip debugger interface (available if OCD_EN = true) --
-      jtag_tck_i     : in  std_ulogic := 'L';
-      jtag_tdi_i     : in  std_ulogic := 'L';
-      jtag_tdo_o     : out std_ulogic;
-      jtag_tms_i     : in  std_ulogic := 'L';
-      -- External bus interface (available if XBUS_EN = true) --
-      xbus_adr_o     : out std_ulogic_vector(31 downto 0);
-      xbus_dat_o     : out std_ulogic_vector(31 downto 0);
-      xbus_cti_o     : out std_ulogic_vector(2 downto 0);
-      xbus_tag_o     : out std_ulogic_vector(2 downto 0);
-      xbus_we_o      : out std_ulogic;
-      xbus_sel_o     : out std_ulogic_vector(3 downto 0);
-      xbus_stb_o     : out std_ulogic;
-      xbus_cyc_o     : out std_ulogic;
-      xbus_dat_i     : in  std_ulogic_vector(31 downto 0) := (others => 'L');
-      xbus_ack_i     : in  std_ulogic := 'L';
-      xbus_err_i     : in  std_ulogic := 'L';
-      -- Stream Link Interface (available if IO_SLINK_EN = true) --
-      slink_rx_dat_i : in  std_ulogic_vector(31 downto 0) := (others => 'L');
-      slink_rx_src_i : in  std_ulogic_vector(3 downto 0) := (others => 'L');
-      slink_rx_val_i : in  std_ulogic := 'L';
-      slink_rx_lst_i : in  std_ulogic := 'L';
-      slink_rx_rdy_o : out std_ulogic;
-      slink_tx_dat_o : out std_ulogic_vector(31 downto 0);
-      slink_tx_dst_o : out std_ulogic_vector(3 downto 0);
-      slink_tx_val_o : out std_ulogic;
-      slink_tx_lst_o : out std_ulogic;
-      slink_tx_rdy_i : in  std_ulogic := 'L';
-      -- GPIO (available if IO_GPIO_NUM > 0) --
-      gpio_dir_o     : out std_ulogic_vector(31 downto 0);
-      gpio_o         : out std_ulogic_vector(31 downto 0);
-      gpio_i         : in  std_ulogic_vector(31 downto 0) := (others => 'L');
-      -- primary UART0 (available if IO_UART0_EN = true) --
-      uart0_txd_o    : out std_ulogic;
-      uart0_rxd_i    : in  std_ulogic := 'L';
-      uart0_rtsn_o   : out std_ulogic;
-      uart0_ctsn_i   : in  std_ulogic := 'L';
-      -- secondary UART1 (available if IO_UART1_EN = true) --
-      uart1_txd_o    : out std_ulogic;
-      uart1_rxd_i    : in  std_ulogic := 'L'; -- UART1 receive data
-      uart1_rtsn_o   : out std_ulogic;
-      uart1_ctsn_i   : in  std_ulogic := 'L';
-      -- SPI (available if IO_SPI_EN = true) --
-      spi_clk_o      : out std_ulogic;
-      spi_dat_o      : out std_ulogic;
-      spi_dat_i      : in  std_ulogic := 'L';
-      spi_csn_o      : out std_ulogic_vector(7 downto 0); -- SPI CS
-      -- SDI (available if IO_SDI_EN = true) --
-      sdi_clk_i      : in  std_ulogic := 'L';
-      sdi_dat_o      : out std_ulogic;
-      sdi_dat_i      : in  std_ulogic := 'L';
-      sdi_csn_i      : in  std_ulogic := 'H';
-      -- TWI (available if IO_TWI_EN = true) --
-      twi_sda_i      : in  std_ulogic := 'H';
-      twi_sda_o      : out std_ulogic;
-      twi_scl_i      : in  std_ulogic := 'H';
-      twi_scl_o      : out std_ulogic;
-      -- TWD (available if IO_TWD_EN = true) --
-      twd_sda_i      : in  std_ulogic := 'H';
-      twd_sda_o      : out std_ulogic;
-      twd_scl_i      : in  std_ulogic := 'H';
-      -- 1-Wire Interface (available if IO_ONEWIRE_EN = true) --
-      onewire_i      : in  std_ulogic := 'H';
-      onewire_o      : out std_ulogic;
-      -- PWM (available if IO_PWM_NUM > 0) --
-      pwm_o          : out std_ulogic_vector(31 downto 0);
-      -- Custom Functions Subsystem IO --
-      cfs_in_i       : in  std_ulogic_vector(255 downto 0) := (others => 'L');
-      cfs_out_o      : out std_ulogic_vector(255 downto 0);
-      -- NeoPixel-compatible smart LED interface (available if IO_NEOLED_EN = true) --
-      neoled_o       : out std_ulogic;
-      -- Machine timer system time (available if IO_CLINT_EN = true) --
-      mtime_time_o   : out std_ulogic_vector(63 downto 0);
-      -- CPU Interrupts --
-      irq_msi_i      : in  std_ulogic := 'L';
-      irq_mti_i      : in  std_ulogic := 'L';
-      irq_mei_i      : in  std_ulogic := 'L'
-    );
+  generic (
+    -- General --
+    CLOCK_FREQUENCY     : natural                        := 0;
+    DUAL_CORE_EN        : boolean                        := false;
+    TRACE_PORT_EN       : boolean                        := false;
+    TRACE_SIMLOG_EN     : boolean                        := false;
+    -- Boot Configuration --
+    BOOT_MODE_SELECT    : natural range 0 to 2           := 0;
+    BOOT_ADDR_CUSTOM    : std_ulogic_vector(31 downto 0) := x"00000000";
+    -- On-Chip Debugger (OCD) --
+    OCD_EN              : boolean                        := false;
+    OCD_NUM_HW_TRIGGERS : natural range 0 to 16          := 0;
+    OCD_AUTHENTICATION  : boolean                        := false;
+    OCD_JEDEC_ID        : std_ulogic_vector(10 downto 0) := "00000000000";
+    -- RISC-V CPU Extensions --
+    RISCV_ISA_C         : boolean                        := false;
+    RISCV_ISA_E         : boolean                        := false;
+    RISCV_ISA_M         : boolean                        := false;
+    RISCV_ISA_U         : boolean                        := false;
+    RISCV_ISA_Zaamo     : boolean                        := false;
+    RISCV_ISA_Zalrsc    : boolean                        := false;
+    RISCV_ISA_Zba       : boolean                        := false;
+    RISCV_ISA_Zbb       : boolean                        := false;
+    RISCV_ISA_Zbc       : boolean                        := false;
+    RISCV_ISA_Zbkb      : boolean                        := false;
+    RISCV_ISA_Zbkc      : boolean                        := false;
+    RISCV_ISA_Zbkx      : boolean                        := false;
+    RISCV_ISA_Zbs       : boolean                        := false;
+    RISCV_ISA_Zcb       : boolean                        := false;
+    RISCV_ISA_Zcmop     : boolean                        := false;
+    RISCV_ISA_Zfinx     : boolean                        := false;
+    RISCV_ISA_Zibi      : boolean                        := false;
+    RISCV_ISA_Zicntr    : boolean                        := false;
+    RISCV_ISA_Zicond    : boolean                        := false;
+    RISCV_ISA_Zihpm     : boolean                        := false;
+    RISCV_ISA_Zimop     : boolean                        := false;
+    RISCV_ISA_Zknd      : boolean                        := false;
+    RISCV_ISA_Zkne      : boolean                        := false;
+    RISCV_ISA_Zknh      : boolean                        := false;
+    RISCV_ISA_Zksed     : boolean                        := false;
+    RISCV_ISA_Zksh      : boolean                        := false;
+    RISCV_ISA_Zmmul     : boolean                        := false;
+    RISCV_ISA_Smcntrpmf : boolean                        := false;
+    RISCV_ISA_Xcfu      : boolean                        := false;
+    -- Tuning Options --
+    CPU_CONSTT_BR_EN    : boolean                        := false;
+    CPU_FAST_MUL_EN     : boolean                        := false;
+    CPU_FAST_MUL_REGS   : natural range 1 to 3           := 1;
+    CPU_FAST_SHIFT_EN   : boolean                        := false;
+    CPU_RF_ARCH_SEL     : natural range 0 to 3           := 0;
+    -- Physical Memory Protection (PMP) --
+    PMP_NUM_REGIONS     : natural range 0 to 16          := 0;
+    PMP_MIN_GRANULARITY : natural                        := 4;
+    PMP_TOR_MODE_EN     : boolean                        := false;
+    PMP_NAP_MODE_EN     : boolean                        := false;
+    -- Hardware Performance Monitors (HPM) --
+    HPM_NUM_CNTS        : natural range 0 to 29          := 0;
+    HPM_CNT_WIDTH       : natural range 0 to 64          := 64;
+    -- Internal Instruction memory (IMEM) --
+    IMEM_EN             : boolean                        := false;
+    IMEM_BASE           : std_ulogic_vector(31 downto 0) := x"00000000";
+    IMEM_SIZE           : natural                        := 16*1024;
+    IMEM_OUTREG_EN      : boolean                        := false;
+    -- Internal Data memory (DMEM) --
+    DMEM_EN             : boolean                        := false;
+    DMEM_BASE           : std_ulogic_vector(31 downto 0) := x"80000000";
+    DMEM_SIZE           : natural                        := 8*1024;
+    DMEM_OUTREG_EN      : boolean                        := false;
+    -- CPU Caches --
+    ICACHE_EN           : boolean                        := false;
+    ICACHE_NUM_BLOCKS   : natural range 1 to 4096        := 4;
+    DCACHE_EN           : boolean                        := false;
+    DCACHE_NUM_BLOCKS   : natural range 1 to 4096        := 4;
+    CACHE_BLOCK_SIZE    : natural range 4 to 1024        := 64;
+    CACHE_BURSTS_EN     : boolean                        := true;
+    CACHE_UC_BASE       : std_ulogic_vector(31 downto 0) := x"F0000000";
+    -- Serial Memory Controller (SMC) --
+    SMC_EN              : boolean                        := false;
+    SMC_BASE            : std_ulogic_vector(31 downto 0) := x"E0000000";
+    -- External Bus Interface (XBUS) --
+    XBUS_EN             : boolean                        := false;
+    XBUS_TIMEOUT        : natural                        := 2048;
+    XBUS_REGSTAGE_EN    : boolean                        := false;
+    -- General-Purpose Input/Output Controller (GPIO) --
+    IO_GPIO_NUM         : natural range 0 to 32          := 0;
+    IO_GPIO_DIR_EN      : boolean                        := false;
+    -- RISC-V Core-Local Interruptor (CLINT) --
+    IO_CLINT_EN         : boolean                        := false;
+    -- Universal Asynchronous Receiver/Transmitter (UART0/UART1) --
+    IO_UART0_EN         : boolean                        := false;
+    IO_UART0_RX_FIFO    : natural range 1 to 32768       := 1;
+    IO_UART0_TX_FIFO    : natural range 1 to 32768       := 1;
+    IO_UART1_EN         : boolean                        := false;
+    IO_UART1_RX_FIFO    : natural range 1 to 32768       := 1;
+    IO_UART1_TX_FIFO    : natural range 1 to 32768       := 1;
+    -- Serial Peripheral Interface (SPI Host, SDI Device) --
+    IO_SPI_EN           : boolean                        := false;
+    IO_SPI_FIFO         : natural range 1 to 32768       := 1;
+    IO_SDI_EN           : boolean                        := false;
+    IO_SDI_FIFO         : natural range 1 to 32768       := 1;
+    -- Two-Wire Interface (TWI Host, TWD Device) --
+    IO_TWI_EN           : boolean                        := false;
+    IO_TWI_FIFO         : natural range 1 to 32768       := 1;
+    IO_TWD_EN           : boolean                        := false;
+    IO_TWD_RX_FIFO      : natural range 1 to 32768       := 1;
+    IO_TWD_TX_FIFO      : natural range 1 to 32768       := 1;
+    -- Pulse-Width Modulation Controller (PWM) --
+    IO_PWM_NUM          : natural range 0 to 32          := 0;
+    -- Watchdog Timer (WDT) --
+    IO_WDT_EN           : boolean                        := false;
+    -- True-Random Number Generator (TRNG) --
+    IO_TRNG_EN          : boolean                        := false;
+    IO_TRNG_FIFO        : natural range 1 to 32768       := 1;
+    IO_TRNG_NUM_RO      : natural range 1 to 255         := 3;
+    IO_TRNG_NUM_INV     : natural range 3 to 4095        := 5;
+    IO_TRNG_NUM_RBIT    : natural range 8 to 4096        := 64;
+    -- Custom Functions Subsystem (CFS) --
+    IO_CFS_EN           : boolean                        := false;
+    -- Smart LED interface (NEOLED) --
+    IO_NEOLED_EN        : boolean                        := false;
+    IO_NEOLED_TX_FIFO   : natural range 1 to 32768       := 1;
+    -- General-Purpose Timer (GPTMR) --
+    IO_GPTMR_NUM        : natural range 0 to 16          := 0;
+    -- 1-Wire Interface (ONEWIRE) --
+    IO_ONEWIRE_EN       : boolean                        := false;
+    IO_ONEWIRE_FIFO     : natural range 1 to 32768       := 1;
+    -- Direct Memory Access Controller (DMA) --
+    IO_DMA_EN           : boolean                        := false;
+    IO_DMA_DSC_FIFO     : natural range 4 to 512         := 4;
+    -- Stream Link Interface (SLINK) --
+    IO_SLINK_EN         : boolean                        := false;
+    IO_SLINK_RX_FIFO    : natural range 1 to 32768       := 1;
+    IO_SLINK_TX_FIFO    : natural range 1 to 32768       := 1;
+    -- Execution Trace Buffer (TRACEBUF) --
+    IO_TRACEBUF_EN      : boolean                        := false;
+    IO_TRACEBUF_DEPTH   : natural range 1 to 32768       := 1
+  );
+  port (
+    -- Global control --
+    clk_i          : in  std_ulogic;
+    rstn_i         : in  std_ulogic;
+    rstn_ocd_o     : out std_ulogic;
+    rstn_wdt_o     : out std_ulogic;
+    -- Execution trace (available if TRACE_PORT_EN = true) --
+    trace_cpu0_o   : out trace_port_t;
+    trace_cpu1_o   : out trace_port_t;
+    -- JTAG on-chip debugger interface (available if OCD_EN = true) --
+    jtag_tck_i     : in  std_ulogic := 'L';
+    jtag_tdi_i     : in  std_ulogic := 'L';
+    jtag_tdo_o     : out std_ulogic;
+    jtag_tms_i     : in  std_ulogic := 'L';
+    -- Serial memory controller interface (available if SMC_EN = true) --
+    smc_ioen_o     : out std_ulogic;
+    smc_sck_o      : out std_ulogic;
+    smc_csn_o      : out std_ulogic_vector(1 downto 0);
+    smc_sdo_o      : out std_ulogic;
+    smc_sdi_i      : in  std_ulogic := 'L';
+    -- External bus interface (available if XBUS_EN = true) --
+    xbus_adr_o     : out std_ulogic_vector(31 downto 0);
+    xbus_dat_o     : out std_ulogic_vector(31 downto 0);
+    xbus_cti_o     : out std_ulogic_vector(2 downto 0);
+    xbus_tag_o     : out std_ulogic_vector(2 downto 0);
+    xbus_we_o      : out std_ulogic;
+    xbus_sel_o     : out std_ulogic_vector(3 downto 0);
+    xbus_stb_o     : out std_ulogic;
+    xbus_cyc_o     : out std_ulogic;
+    xbus_dat_i     : in  std_ulogic_vector(31 downto 0) := (others => 'L');
+    xbus_ack_i     : in  std_ulogic := 'L';
+    xbus_err_i     : in  std_ulogic := 'L';
+    -- Stream link interface (available if IO_SLINK_EN = true) --
+    slink_rx_dat_i : in  std_ulogic_vector(31 downto 0) := (others => 'L');
+    slink_rx_src_i : in  std_ulogic_vector(3 downto 0)  := (others => 'L');
+    slink_rx_val_i : in  std_ulogic := 'L';
+    slink_rx_lst_i : in  std_ulogic := 'L';
+    slink_rx_rdy_o : out std_ulogic;
+    slink_tx_dat_o : out std_ulogic_vector(31 downto 0);
+    slink_tx_dst_o : out std_ulogic_vector(3 downto 0);
+    slink_tx_val_o : out std_ulogic;
+    slink_tx_lst_o : out std_ulogic;
+    slink_tx_rdy_i : in  std_ulogic := 'L';
+    -- GPIO (available if IO_GPIO_NUM > 0) --
+    gpio_dir_o     : out std_ulogic_vector(31 downto 0);
+    gpio_o         : out std_ulogic_vector(31 downto 0);
+    gpio_i         : in  std_ulogic_vector(31 downto 0) := (others => 'L');
+    -- Primary UART0 (available if IO_UART0_EN = true) --
+    uart0_txd_o    : out std_ulogic;
+    uart0_rxd_i    : in  std_ulogic := 'L';
+    uart0_rtsn_o   : out std_ulogic;
+    uart0_ctsn_i   : in  std_ulogic := 'L';
+    -- Secondary UART1 (available if IO_UART1_EN = true) --
+    uart1_txd_o    : out std_ulogic;
+    uart1_rxd_i    : in  std_ulogic := 'L'; -- UART1 receive data
+    uart1_rtsn_o   : out std_ulogic;
+    uart1_ctsn_i   : in  std_ulogic := 'L';
+    -- SPI (available if IO_SPI_EN = true) --
+    spi_clk_o      : out std_ulogic;
+    spi_dat_o      : out std_ulogic;
+    spi_dat_i      : in  std_ulogic := 'L';
+    spi_csn_o      : out std_ulogic_vector(7 downto 0); -- SPI CS
+    -- SDI (available if IO_SDI_EN = true) --
+    sdi_clk_i      : in  std_ulogic := 'L';
+    sdi_dat_o      : out std_ulogic;
+    sdi_dat_i      : in  std_ulogic := 'L';
+    sdi_csn_i      : in  std_ulogic := 'H';
+    -- TWI (available if IO_TWI_EN = true) --
+    twi_sda_i      : in  std_ulogic := 'H';
+    twi_sda_o      : out std_ulogic;
+    twi_scl_i      : in  std_ulogic := 'H';
+    twi_scl_o      : out std_ulogic;
+    -- TWD (available if IO_TWD_EN = true) --
+    twd_sda_i      : in  std_ulogic := 'H';
+    twd_sda_o      : out std_ulogic;
+    twd_scl_i      : in  std_ulogic := 'H';
+    -- 1-Wire Interface (available if IO_ONEWIRE_EN = true) --
+    onewire_i      : in  std_ulogic := 'H';
+    onewire_o      : out std_ulogic;
+    -- PWM (available if IO_PWM_NUM > 0) --
+    pwm_o          : out std_ulogic_vector(31 downto 0);
+    -- Custom Functions Subsystem IO --
+    cfs_in_i       : in  std_ulogic_vector(255 downto 0) := (others => 'L');
+    cfs_out_o      : out std_ulogic_vector(255 downto 0);
+    -- NeoPixel-compatible smart LED interface (available if IO_NEOLED_EN = true) --
+    neoled_o       : out std_ulogic;
+    -- Machine timer system time (available if IO_CLINT_EN = true) --
+    mtime_time_o   : out std_ulogic_vector(63 downto 0);
+    -- CPU Interrupts --
+    irq_msi_i      : in  std_ulogic := 'L';
+    irq_mti_i      : in  std_ulogic := 'L';
+    irq_mei_i      : in  std_ulogic := 'L'
+  );
   end component;
 
-end neorv32_package;
+-- **********************************************************************************************************
+-- Component declarations for modules that can be replaced by external (Verilog) IP
+-- **********************************************************************************************************
+
+  -- instruction memory (IMEM) --
+  component neorv32_imem
+  generic (
+    AWIDTH  : natural;
+    INITROM : boolean;
+    OUTREG  : boolean
+  );
+  port (
+    clk_i      : in  std_ulogic;
+    req_addr_i : in  std_ulogic_vector(31 downto 0);
+    req_data_i : in  std_ulogic_vector(31 downto 0);
+    req_ben_i  : in  std_ulogic_vector(3 downto 0);
+    req_stb_i  : in  std_ulogic;
+    req_rw_i   : in  std_ulogic;
+    rsp_data_o : out std_ulogic_vector(31 downto 0);
+    rsp_ack_o  : out std_ulogic;
+    rsp_err_o  : out std_ulogic
+  );
+  end component;
+
+  -- data memory (DMEM) --
+  component neorv32_dmem
+  generic (
+    AWIDTH : natural;
+    OUTREG : boolean
+  );
+  port (
+    clk_i      : in  std_ulogic;
+    req_addr_i : in  std_ulogic_vector(31 downto 0);
+    req_data_i : in  std_ulogic_vector(31 downto 0);
+    req_ben_i  : in  std_ulogic_vector(3 downto 0);
+    req_stb_i  : in  std_ulogic;
+    req_rw_i   : in  std_ulogic;
+    rsp_data_o : out std_ulogic_vector(31 downto 0);
+    rsp_ack_o  : out std_ulogic;
+    rsp_err_o  : out std_ulogic
+  );
+  end component;
+
+  -- bootloader ROM (BOOTROM) --
+  component neorv32_bootrom
+  port (
+    clk_i      : in  std_ulogic;
+    req_addr_i : in  std_ulogic_vector(15 downto 0);
+    req_ben_i  : in  std_ulogic_vector(3 downto 0);
+    req_stb_i  : in  std_ulogic;
+    req_rw_i   : in  std_ulogic;
+    rsp_data_o : out std_ulogic_vector(31 downto 0);
+    rsp_ack_o  : out std_ulogic;
+    rsp_err_o  : out std_ulogic
+  );
+  end component;
+
+  -- cache memory (CACHERAM) --
+  component neorv32_cache_ram
+  generic (
+    TAG_WIDTH : natural;
+    IDX_WIDTH : natural;
+    OFS_WIDTH : natural
+  );
+  port (
+    clk_i     : in  std_ulogic;
+    addr_i    : in  std_ulogic_vector(31 downto 0);
+    tag_we_i  : in  std_ulogic;
+    tag_o     : out std_ulogic_vector(31 downto 0);
+    data_we_i : in  std_ulogic_vector(3 downto 0);
+    data_i    : in  std_ulogic_vector(31 downto 0);
+    data_o    : out std_ulogic_vector(31 downto 0)
+  );
+  end component;
+
+  -- custom functions subsystem (CFS) --
+  component neorv32_cfs
+  port (
+    clk_i      : in  std_ulogic;
+    rstn_i     : in  std_ulogic;
+    req_addr_i : in  std_ulogic_vector(15 downto 0);
+    req_data_i : in  std_ulogic_vector(31 downto 0);
+    req_ben_i  : in  std_ulogic_vector(3 downto 0);
+    req_stb_i  : in  std_ulogic;
+    req_rw_i   : in  std_ulogic;
+    rsp_data_o : out std_ulogic_vector(31 downto 0);
+    rsp_ack_o  : out std_ulogic;
+    irq_o      : out std_ulogic;
+    cfs_in_i   : in  std_ulogic_vector(255 downto 0);
+    cfs_out_o  : out std_ulogic_vector(255 downto 0)
+  );
+  end component;
+
+  -- CPU register file (REGFILE) --
+  component neorv32_cpu_regfile
+  generic (
+    AWIDTH  : natural range 4 to 5;
+    ARCHSEL : natural range 0 to 3
+  );
+  port (
+    clk_i      : in  std_ulogic;
+    rstn_i     : in  std_ulogic;
+    zero_i     : in  std_ulogic;
+    rd_we_i    : in  std_ulogic;
+    rd_addr_i  : in  std_ulogic_vector(4 downto 0);
+    rd_data_i  : in  std_ulogic_vector(31 downto 0);
+    rs1_addr_i : in  std_ulogic_vector(4 downto 0);
+    rs1_data_o : out std_ulogic_vector(31 downto 0);
+    rs2_addr_i : in  std_ulogic_vector(4 downto 0);
+    rs2_data_o : out std_ulogic_vector(31 downto 0)
+  );
+  end component;
+
+  -- CPU custom functions unit (CFU) --
+  component neorv32_cpu_alu_cfu
+  port (
+    clk_i    : in  std_ulogic;
+    rstn_i   : in  std_ulogic;
+    start_i  : in  std_ulogic;
+    inst_i   : in  std_ulogic_vector(31 downto 0);
+    rs1_i    : in  std_ulogic_vector(31 downto 0);
+    rs2_i    : in  std_ulogic_vector(31 downto 0);
+    result_o : out std_ulogic_vector(31 downto 0);
+    valid_o  : out std_ulogic
+  );
+  end component;
+
+end package;
 
 package body neorv32_package is
 
@@ -1052,8 +1266,8 @@ package body neorv32_package is
         return i;
       end if;
     end loop;
-    return 0;
-  end function index_size_f;
+    return 32; -- fallback
+  end function;
 
   -- Conditional select natural -------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1064,7 +1278,7 @@ package body neorv32_package is
     else
       return f;
     end if;
-  end function sel_natural_f;
+  end function;
 
   -- Conditional select std_ulogic_vector ---------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1075,7 +1289,7 @@ package body neorv32_package is
     else
       return f;
     end if;
-  end function sel_suv_f;
+  end function;
 
   -- Conditional select string --------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1086,7 +1300,7 @@ package body neorv32_package is
     else
       return f;
     end if;
-  end function sel_string_f;
+  end function;
 
   -- Convert boolean to std_ulogic ----------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1097,7 +1311,7 @@ package body neorv32_package is
     else
       return '0';
     end if;
-  end function bool_to_ulogic_f;
+  end function;
 
   -- OR all bits ----------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1109,7 +1323,7 @@ package body neorv32_package is
       v := v or d(i);
     end loop;
     return v;
-  end function or_reduce_f;
+  end function;
 
   -- AND all bits ---------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1121,7 +1335,7 @@ package body neorv32_package is
       v := v and d(i);
     end loop;
     return v;
-  end function and_reduce_f;
+  end function;
 
   -- XOR all bits ---------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1133,7 +1347,7 @@ package body neorv32_package is
       v := v xor d(i);
     end loop;
     return v;
-  end function xor_reduce_f;
+  end function;
 
   -- Convert 4-bit std_ulogic_vector to lowercase hex char ----------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1149,19 +1363,18 @@ package body neorv32_package is
     else
       return hex_v(to_integer(unsigned(d)) + 1);
     end if;
-  end function to_hexchar_f;
+  end function;
 
   -- Bit reversal ---------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   function bit_rev_f(d : std_ulogic_vector) return std_ulogic_vector is
-    variable v, r : std_ulogic_vector(d'length-1 downto 0);
+    variable r : std_ulogic_vector(d'length-1 downto 0);
   begin
-    v := d;
     for i in 0 to d'length-1 loop
-      r((d'length-1)-i) := v(i);
+      r((d'length-1)-i) := d(d'low + i);
     end loop;
     return r;
-  end function bit_rev_f;
+  end function;
 
   -- Replicate bit --------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1170,7 +1383,7 @@ package body neorv32_package is
   begin
     v := (others => d);
     return v;
-  end function replicate_f;
+  end function;
 
   -- Convert to hex string ------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -1181,6 +1394,6 @@ package body neorv32_package is
       v(i+1) := to_hexchar_f(d(d'high-i*4 downto (d'high-i*4)-3));
     end loop;
     return v;
-  end function to_hexstring_f;
+  end function;
 
-end neorv32_package;
+end package body;

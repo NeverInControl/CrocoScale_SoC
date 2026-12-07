@@ -21,6 +21,7 @@ All build automation, code generation, formal verification, and standalone IP pa
 | **Regenerate `VERILOG_MIRROR_GENERATED/` only** | `./scripts/generate_verilog_mirror.sh` *(or `-e none` for fast mode)* |
 | **Flatten a nested `.f` filelist into a single file** | `python3 scripts/flatten_filelists.py -f FILE_LISTS/soc.f -o gemini_workspace/soc_flat.f` |
 | **Strip Windows CRLF line endings from all `.f` files** | `python3 scripts/clean_filelists_crlf.py` |
+| **Sync NEORV32 CPU RTL & bootloader to a pinned commit** | `./scripts/update_neorv32.sh` *(writes `RTL/CPU/NEORV32_VERSION.md`)* |
 
 ---
 
@@ -173,3 +174,17 @@ Converts Windows CRLF (`\r\n`) to Unix LF (`\n`) across `.f` and `.flist` files.
 python3 scripts/clean_filelists_crlf.py --help
 python3 scripts/clean_filelists_crlf.py
 ```
+
+---
+
+### 11. `update_neorv32.sh` — Commit-Pinned NEORV32 RTL & Bootloader Sync
+
+Fetches an exact 40-character commit SHA of `stnolting/neorv32` in an isolated `/tmp` checkout, synchronizes `RTL/CPU/core/*.vhd` and `RTL/CPU/system_integration/xbus2axi4_bridge.vhd`, compiles the internal UART bootloader (`RTL/CPU/bootloader/neorv32_bootrom_image.vhd`) linked for CrocoScale unified AXI RAM (`0x0001FC00`), and generates `RTL/CPU/NEORV32_VERSION.md` with full commit provenance and matching documentation links.
+
+```bash
+./scripts/update_neorv32.sh --help
+./scripts/update_neorv32.sh --dry-run
+./scripts/update_neorv32.sh
+./scripts/update_neorv32.sh --commit <40-char-sha> --tag <release-tag>
+```
+

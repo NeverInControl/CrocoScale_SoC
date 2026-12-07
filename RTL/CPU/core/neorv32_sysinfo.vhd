@@ -3,7 +3,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2025 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -34,8 +34,10 @@ entity neorv32_sysinfo is
     DCACHE_NUM_BLOCKS : natural; -- d-cache: number of blocks (min 2), has to be a power of 2
     CACHE_BLOCK_SIZE  : natural; -- i-cache/d-cache: block size in bytes (min 4), has to be a power of 2
     CACHE_BURSTS_EN   : boolean; -- i-cache/d-cache: enable issuing of burst transfer for cache update
-    XBUS_EN           : boolean; -- implement external memory bus interface
-    OCD_EN            : boolean; -- implement OCD
+    CACHE_UC_BASE     : std_ulogic_vector(3 downto 0); -- start of uncached address space (256MB page)
+    SMC_EN            : boolean; -- implement serial memory controller (SMC)
+    XBUS_EN           : boolean; -- implement external memory bus interface (XBUS)
+    OCD_EN            : boolean; -- implement on-chip debugger (OCD)
     OCD_AUTH          : boolean; -- implement OCD authenticator
     IO_GPIO_EN        : boolean; -- implement general purpose IO port (GPIO)
     IO_CLINT_EN       : boolean; -- implement machine local interruptor (CLINT)
@@ -54,7 +56,7 @@ entity neorv32_sysinfo is
     IO_ONEWIRE_EN     : boolean; -- implement 1-wire interface (ONEWIRE)
     IO_DMA_EN         : boolean; -- implement direct memory access controller (DMA)
     IO_SLINK_EN       : boolean; -- implement stream link interface (SLINK)
-    IO_TRACER_EN      : boolean  -- implement execution trace buffer (TRACER)
+    IO_TRACEBUF_EN    : boolean  -- implement execution trace buffer (TRACEBUF)
   );
   port (
     clk_i     : in  std_ulogic; -- global clock line
@@ -62,7 +64,7 @@ entity neorv32_sysinfo is
     bus_req_i : in  bus_req_t;  -- bus request
     bus_rsp_o : out bus_rsp_t   -- bus response
   );
-end neorv32_sysinfo;
+end entity;
 
 architecture neorv32_sysinfo_rtl of neorv32_sysinfo is
 
@@ -79,8 +81,11 @@ architecture neorv32_sysinfo_rtl of neorv32_sysinfo is
   constant log2_c_bsize_c   : natural := index_size_f(CACHE_BLOCK_SIZE);
 
   -- system information memory --
-  type sysinfo_t is array (0 to 3) of std_ulogic_vector(31 downto 0);
+  type sysinfo_t is array (3 downto 0) of std_ulogic_vector(31 downto 0);
   signal sysinfo : sysinfo_t;
+
+  -- bus access --
+  signal ack, err : std_ulogic;
 
 begin
 
@@ -95,7 +100,7 @@ begin
         sysinfo(0) <= bus_req_i.data;
       end if;
     end if;
-  end process sysinfo_clk;
+  end process;
 
   -- SYSINFO(1): Misc -----------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
@@ -115,7 +120,7 @@ begin
   sysinfo(2)(4)  <= '1' when OCD_EN            else '0'; -- on-chip debugger implemented
   sysinfo(2)(5)  <= '1' when ICACHE_EN         else '0'; -- processor-internal instruction cache implemented
   sysinfo(2)(6)  <= '1' when DCACHE_EN         else '0'; -- processor-internal data cache implemented
-  sysinfo(2)(7)  <= '0';                                 -- reserved
+  sysinfo(2)(7)  <= '1' when SMC_EN            else '0'; -- serial memory controller implemented
   sysinfo(2)(8)  <= '0';                                 -- reserved
   sysinfo(2)(9)  <= '0';                                 -- reserved
   sysinfo(2)(10) <= '0';                                 -- reserved
@@ -135,42 +140,39 @@ begin
   sysinfo(2)(24) <= '1' when IO_SDI_EN         else '0'; -- serial data interface (SDI) implemented
   sysinfo(2)(25) <= '1' when IO_UART1_EN       else '0'; -- secondary universal asynchronous receiver/transmitter (UART1) implemented
   sysinfo(2)(26) <= '1' when IO_NEOLED_EN      else '0'; -- NeoPixel-compatible smart LED interface (NEOLED) implemented
-  sysinfo(2)(27) <= '1' when IO_TRACER_EN      else '0'; -- execution trace buffer (TRACER) implemented
+  sysinfo(2)(27) <= '1' when IO_TRACEBUF_EN    else '0'; -- execution trace buffer (TRACER) implemented
   sysinfo(2)(28) <= '1' when IO_GPTMR_EN       else '0'; -- general purpose timer (GPTMR) implemented
   sysinfo(2)(29) <= '1' when IO_SLINK_EN       else '0'; -- stream link interface (SLINK) implemented
   sysinfo(2)(30) <= '1' when IO_ONEWIRE_EN     else '0'; -- 1-wire interface (ONEWIRE) implemented
-  sysinfo(2)(31) <= '1' when is_simulation_c   else '0'; -- You ever have that feeling where you're not sure if you're awake or still dreaming? - Neo, The Matrix
+  sysinfo(2)(31) <= '1' when is_simulation_c   else '0'; -- "You ever have that feeling where you're not sure if you're awake or still dreaming?" - Neo, The Matrix
 
   -- SYSINFO(3): Cache Configuration --------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  sysinfo(3)(3 downto 0)   <= std_ulogic_vector(to_unsigned(log2_c_bsize_c, 4)) when ICACHE_EN else (others => '0'); -- i-cache: log2(block_size_in_bytes)
-  sysinfo(3)(7 downto 4)   <= std_ulogic_vector(to_unsigned(log2_ic_bnum_c, 4)) when ICACHE_EN else (others => '0'); -- i-cache: log2(number_of_block)
-  --
-  sysinfo(3)(11 downto 8)  <= std_ulogic_vector(to_unsigned(log2_c_bsize_c, 4)) when DCACHE_EN else (others => '0'); -- d-cache: log2(block_size)
-  sysinfo(3)(15 downto 12) <= std_ulogic_vector(to_unsigned(log2_dc_bnum_c, 4)) when DCACHE_EN else (others => '0'); -- d-cache: log2(num_blocks)
-  --
-  sysinfo(3)(16) <= '1' when (ICACHE_EN and CACHE_BURSTS_EN) else '0'; -- i-cache: enable burst transfers
-  sysinfo(3)(23 downto 17) <= (others => '0'); -- reserved
-  --
-  sysinfo(3)(24) <= '1' when (DCACHE_EN and CACHE_BURSTS_EN) else '0'; -- d-cache: enable burst transfers
-  sysinfo(3)(31 downto 25) <= (others => '0'); -- reserved
+  sysinfo(3)(3 downto 0)   <= std_ulogic_vector(to_unsigned(log2_c_bsize_c, 4)) when ICACHE_EN or DCACHE_EN else (others => '0'); -- I$/D$ log2(block_size)
+  sysinfo(3)(7 downto 4)   <= std_ulogic_vector(to_unsigned(log2_ic_bnum_c, 4)) when ICACHE_EN else (others => '0'); -- I$ log2(number_of_blocks)
+  sysinfo(3)(11 downto 8)  <= std_ulogic_vector(to_unsigned(log2_dc_bnum_c, 4)) when DCACHE_EN else (others => '0'); -- D$ log2(number_of_blocks)
+  sysinfo(3)(15 downto 12) <= CACHE_UC_BASE when ICACHE_EN or DCACHE_EN else (others => '0'); -- start of non-cached address space (256MB page)
+  sysinfo(3)(16)           <= '1' when CACHE_BURSTS_EN and (ICACHE_EN or DCACHE_EN) else '0'; -- burst transfers enabled
+  sysinfo(3)(31 downto 17) <= (others => '0'); -- reserved
 
   -- Bus Response ---------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  bus_response: process(rstn_i, clk_i)
+  bus_response: process(clk_i)
   begin
-    if (rstn_i = '0') then
-      bus_rsp_o <= rsp_terminate_c;
-    elsif rising_edge(clk_i) then
-      bus_rsp_o <= rsp_terminate_c; -- default
+    if rising_edge(clk_i) then
+      ack <= '0';
+      err <= '0';
       if (bus_req_i.stb = '1') then
-        bus_rsp_o.data <= sysinfo(to_integer(unsigned(bus_req_i.addr(3 downto 2))));
-        bus_rsp_o.ack  <= '1';
+        ack <= '1';
         if (bus_req_i.rw = '1') and (bus_req_i.addr(3 downto 2) /= "00") then
-          bus_rsp_o.err <= '1'; -- error if write access to any address other than zero
+          err <= '1'; -- error if write access to any address other than zero
         end if;
       end if;
     end if;
-  end process bus_response;
+  end process;
 
-end neorv32_sysinfo_rtl;
+  bus_rsp_o.ack  <= ack;
+  bus_rsp_o.err  <= err;
+  bus_rsp_o.data <= sysinfo(to_integer(unsigned(bus_req_i.addr(3 downto 2)))) when (ack = '1') else (others => '0');
+
+end architecture;

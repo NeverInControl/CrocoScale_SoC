@@ -7,7 +7,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2026 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -22,8 +22,9 @@ entity neorv32_top is
   generic (
     -- General --
     CLOCK_FREQUENCY     : natural                        := 0;             -- clock frequency of clk_i in Hz
-    TRACE_PORT_EN       : boolean                        := false;         -- enable CPU execution trace port
     DUAL_CORE_EN        : boolean                        := false;         -- enable dual-core homogeneous SMP
+    TRACE_PORT_EN       : boolean                        := false;         -- enable CPU execution trace port
+    TRACE_SIMLOG_EN     : boolean                        := false;         -- enable simulation trace logging
 
     -- Boot Configuration --
     BOOT_MODE_SELECT    : natural range 0 to 2           := 0;             -- boot configuration select (default = 0 = bootloader)
@@ -44,11 +45,13 @@ entity neorv32_top is
     RISCV_ISA_Zalrsc    : boolean                        := false;         -- atomic reservation-set operations extension
     RISCV_ISA_Zba       : boolean                        := false;         -- shifted-add bit-manipulation extension
     RISCV_ISA_Zbb       : boolean                        := false;         -- basic bit-manipulation extension
+    RISCV_ISA_Zbc       : boolean                        := false;         -- carry-less multiplication instructions
     RISCV_ISA_Zbkb      : boolean                        := false;         -- bit-manipulation instructions for cryptography
     RISCV_ISA_Zbkc      : boolean                        := false;         -- carry-less multiplication instructions
     RISCV_ISA_Zbkx      : boolean                        := false;         -- cryptography crossbar permutation extension
     RISCV_ISA_Zbs       : boolean                        := false;         -- single-bit bit-manipulation extension
     RISCV_ISA_Zcb       : boolean                        := false;         -- additional code size reduction instructions
+    RISCV_ISA_Zcmop     : boolean                        := false;         -- compressed may-be-operations
     RISCV_ISA_Zfinx     : boolean                        := false;         -- 32-bit floating-point extension
     RISCV_ISA_Zibi      : boolean                        := false;         -- branch with immediate
     RISCV_ISA_Zicntr    : boolean                        := false;         -- base counters
@@ -67,6 +70,7 @@ entity neorv32_top is
     -- Tuning Options --
     CPU_CONSTT_BR_EN    : boolean                        := false;         -- enable constant-time branches
     CPU_FAST_MUL_EN     : boolean                        := false;         -- use DSPs for M extension's multiplier
+    CPU_FAST_MUL_REGS   : natural range 1 to 3           := 1;             -- number of fast multiplier register stages (needs CPU_FAST_MUL_EN)
     CPU_FAST_SHIFT_EN   : boolean                        := false;         -- use barrel shifter for shift operations
     CPU_RF_ARCH_SEL     : natural range 0 to 3           := 0;             -- register file implementation style select
 
@@ -77,8 +81,8 @@ entity neorv32_top is
     PMP_NAP_MODE_EN     : boolean                        := false;         -- implement NAPOT/NA4 modes
 
     -- Hardware Performance Monitors (HPM) --
-    HPM_NUM_CNTS        : natural range 0 to 13          := 0;             -- number of implemented HPM counters
-    HPM_CNT_WIDTH       : natural range 0 to 64          := 40;            -- total size of HPM counters
+    HPM_NUM_CNTS        : natural range 0 to 29          := 0;             -- number of implemented HPM counters
+    HPM_CNT_WIDTH       : natural range 0 to 64          := 64;            -- total size of HPM counters
 
     -- Internal Instruction memory (IMEM) --
     IMEM_EN             : boolean                        := false;         -- implement processor-internal instruction memory
@@ -99,6 +103,11 @@ entity neorv32_top is
     DCACHE_NUM_BLOCKS   : natural range 1 to 4096        := 4;             -- d-cache: number of blocks, has to be a power of 2
     CACHE_BLOCK_SIZE    : natural range 4 to 1024        := 64;            -- i-cache/d-cache: block size in bytes, has to be a power of 2
     CACHE_BURSTS_EN     : boolean                        := true;          -- i-cache/d-cache: enable issuing of burst transfer for cache update
+    CACHE_UC_BASE       : std_ulogic_vector(31 downto 0) := x"F0000000";   -- base address of uncached address space (has to be 256MB-aligned)
+
+    -- Serial Memory Controller (SMC) --
+    SMC_EN              : boolean                        := false;         -- implement serial memory controller
+    SMC_BASE            : std_ulogic_vector(31 downto 0) := x"E0000000";   -- serial memory base address (256MB-aligned)
 
     -- External Bus Interface (XBUS) --
     XBUS_EN             : boolean                        := false;         -- implement external bus interface
@@ -114,24 +123,24 @@ entity neorv32_top is
 
     -- Universal Asynchronous Receiver/Transmitter (UART0/UART1) --
     IO_UART0_EN         : boolean                        := false;         -- implement primary universal asynchronous receiver/transmitter (UART0)
-    IO_UART0_RX_FIFO    : natural range 1 to 2**15       := 1;             -- RX FIFO depth, has to be a power of two
-    IO_UART0_TX_FIFO    : natural range 1 to 2**15       := 1;             -- TX FIFO depth, has to be a power of two
+    IO_UART0_RX_FIFO    : natural range 1 to 32768       := 1;             -- RX FIFO depth, has to be a power of two
+    IO_UART0_TX_FIFO    : natural range 1 to 32768       := 1;             -- TX FIFO depth, has to be a power of two
     IO_UART1_EN         : boolean                        := false;         -- implement secondary universal asynchronous receiver/transmitter (UART1)
-    IO_UART1_RX_FIFO    : natural range 1 to 2**15       := 1;             -- RX FIFO depth, has to be a power of two
-    IO_UART1_TX_FIFO    : natural range 1 to 2**15       := 1;             -- TX FIFO depth, has to be a power of two
+    IO_UART1_RX_FIFO    : natural range 1 to 32768       := 1;             -- RX FIFO depth, has to be a power of two
+    IO_UART1_TX_FIFO    : natural range 1 to 32768       := 1;             -- TX FIFO depth, has to be a power of two
 
     -- Serial Peripheral Interface (SPI Host, SDI Device) --
     IO_SPI_EN           : boolean                        := false;         -- implement serial peripheral interface (SPI)
-    IO_SPI_FIFO         : natural range 1 to 2**15       := 1;             -- RTX FIFO depth, has to be a power of two
+    IO_SPI_FIFO         : natural range 1 to 32768       := 1;             -- RTX FIFO depth, has to be a power of two
     IO_SDI_EN           : boolean                        := false;         -- implement serial data interface (SDI)
-    IO_SDI_FIFO         : natural range 1 to 2**15       := 1;             -- RTX FIFO depth, has to be zero or a power of two
+    IO_SDI_FIFO         : natural range 1 to 32768       := 1;             -- RTX FIFO depth, has to be zero or a power of two
 
     -- Two-Wire Interface (TWI Host, TWD Device) --
     IO_TWI_EN           : boolean                        := false;         -- implement two-wire interface (TWI)
-    IO_TWI_FIFO         : natural range 1 to 2**15       := 1;             -- RTX FIFO depth, has to be zero or a power of two
+    IO_TWI_FIFO         : natural range 1 to 32768       := 1;             -- RTX FIFO depth, has to be zero or a power of two
     IO_TWD_EN           : boolean                        := false;         -- implement two-wire device (TWD)
-    IO_TWD_RX_FIFO      : natural range 1 to 2**15       := 1;             -- TX FIFO depth, has to be zero or a power of two
-    IO_TWD_TX_FIFO      : natural range 1 to 2**15       := 1;             -- RX FIFO depth, has to be zero or a power of two
+    IO_TWD_RX_FIFO      : natural range 1 to 32768       := 1;             -- RX FIFO depth, has to be zero or a power of two
+    IO_TWD_TX_FIFO      : natural range 1 to 32768       := 1;             -- TX FIFO depth, has to be zero or a power of two
 
     -- Pulse-Width Modulation Controller (PWM) --
     IO_PWM_NUM          : natural range 0 to 32          := 0;             -- number of PWM channels to implement
@@ -141,24 +150,24 @@ entity neorv32_top is
 
     -- True-Random Number Generator (TRNG) --
     IO_TRNG_EN          : boolean                        := false;         -- implement true random number generator (TRNG)
-    IO_TRNG_FIFO        : natural range 1 to 2**15       := 1;             -- data FIFO depth, has to be a power of two
+    IO_TRNG_FIFO        : natural range 1 to 32768       := 1;             -- data FIFO depth, has to be a power of two
     IO_TRNG_NUM_RO      : natural range 1 to 255         := 3;             -- total number of ring-oscillators
     IO_TRNG_NUM_INV     : natural range 3 to 4095        := 5;             -- number of inverters in first ring-oscillator; has to be odd
-    IO_TRNG_NUM_RBIT    : natural range 1 to 4096        := 64;            -- number of raw bits to process for one output byte; has to be power of two
+    IO_TRNG_NUM_RBIT    : natural range 8 to 4096        := 64;            -- number of raw bits to process for one output byte; has to be power of two
 
-    -- True-Random Number Generator (TRNG) --
+    -- Custom Functions Subsystem (CFS) --
     IO_CFS_EN           : boolean                        := false;         -- implement custom functions subsystem (CFS)
 
     -- Smart LED interface (NEOLED) --
     IO_NEOLED_EN        : boolean                        := false;         -- implement NeoPixel-compatible smart LED interface (NEOLED)
-    IO_NEOLED_TX_FIFO   : natural range 1 to 2**15       := 1;             -- NEOLED FIFO depth, has to be a power of two
+    IO_NEOLED_TX_FIFO   : natural range 1 to 32768       := 1;             -- NEOLED FIFO depth, has to be a power of two
 
     -- General-Purpose Timer (GPTMR) --
     IO_GPTMR_NUM        : natural range 0 to 16          := 0;             -- number of GPTMR timer slices to implement (0..16)
 
     -- 1-Wire Interface (ONEWIRE) --
     IO_ONEWIRE_EN       : boolean                        := false;         -- implement 1-wire interface (ONEWIRE)
-    IO_ONEWIRE_FIFO     : natural range 1 to 2**15       := 1;             -- RTX FIFO depth, has to be zero or a power of two
+    IO_ONEWIRE_FIFO     : natural range 1 to 32768       := 1;             -- RTX FIFO depth, has to be zero or a power of two
 
     -- Direct Memory Access Controller (DMA) --
     IO_DMA_EN           : boolean                        := false;         -- implement direct memory access controller (DMA)
@@ -166,13 +175,12 @@ entity neorv32_top is
 
     -- Stream Link Interface (SLINK) --
     IO_SLINK_EN         : boolean                        := false;         -- implement stream link interface (SLINK)
-    IO_SLINK_RX_FIFO    : natural range 1 to 2**15       := 1;             -- RX FIFO depth, has to be a power of two
-    IO_SLINK_TX_FIFO    : natural range 1 to 2**15       := 1;             -- TX FIFO depth, has to be a power of two
+    IO_SLINK_RX_FIFO    : natural range 1 to 32768       := 1;             -- RX FIFO depth, has to be a power of two
+    IO_SLINK_TX_FIFO    : natural range 1 to 32768       := 1;             -- TX FIFO depth, has to be a power of two
 
-    -- Instruction Tracer (TRACER) --
-    IO_TRACER_EN        : boolean                        := false;         -- implement instruction tracer
-    IO_TRACER_BUFFER    : natural range 1 to 2**15       := 1;             -- trace buffer depth, has to be a power of two
-    IO_TRACER_SIMLOG_EN : boolean                        := false          -- write full trace log to file (simulation-only)
+    -- Execution Trace Buffer (TRACEBUF) --
+    IO_TRACEBUF_EN      : boolean                        := false;         -- implement instruction trace buffer
+    IO_TRACEBUF_DEPTH   : natural range 1 to 32768       := 1              -- trace buffer depth, has to be a power of two
   );
   port (
     -- Global control --
@@ -191,6 +199,13 @@ entity neorv32_top is
     jtag_tdo_o     : out std_ulogic;                                         -- serial data output
     jtag_tms_i     : in  std_ulogic := 'L';                                  -- mode select
 
+    -- Serial memory controller interface (available if SMC_EN = true) --
+    smc_ioen_o     : out std_ulogic;                                         -- SMC pin enable, can be used for IO multiplexing
+    smc_sck_o      : out std_ulogic;                                         -- clock
+    smc_csn_o      : out std_ulogic_vector(1 downto 0);                      -- bank/chip select, low-active
+    smc_sdo_o      : out std_ulogic;                                         -- controller data out, memory data in
+    smc_sdi_i      : in  std_ulogic := 'L';                                  -- controller data in, memory data out
+
     -- External bus interface (available if XBUS_EN = true) --
     xbus_adr_o     : out std_ulogic_vector(31 downto 0);                     -- address
     xbus_dat_o     : out std_ulogic_vector(31 downto 0);                     -- write data
@@ -204,7 +219,7 @@ entity neorv32_top is
     xbus_ack_i     : in  std_ulogic := 'L';                                  -- transfer acknowledge
     xbus_err_i     : in  std_ulogic := 'L';                                  -- transfer error
 
-    -- Stream Link Interface (available if IO_SLINK_EN = true) --
+    -- Stream link interface (available if IO_SLINK_EN = true) --
     slink_rx_dat_i : in  std_ulogic_vector(31 downto 0) := (others => 'L');  -- RX input data
     slink_rx_src_i : in  std_ulogic_vector(3 downto 0)  := (others => 'L');  -- RX source routing information
     slink_rx_val_i : in  std_ulogic := 'L';                                  -- RX valid input
@@ -221,15 +236,15 @@ entity neorv32_top is
     gpio_o         : out std_ulogic_vector(31 downto 0);                     -- parallel output
     gpio_i         : in  std_ulogic_vector(31 downto 0) := (others => 'L');  -- parallel input; interrupt-capable
 
-    -- primary UART0 (available if IO_UART0_EN = true) --
-    uart0_txd_o    : out std_ulogic;                                         -- UART0 send data
-    uart0_rxd_i    : in  std_ulogic := 'L';                                  -- UART0 receive data
+    -- Primary UART0 (available if IO_UART0_EN = true) --
+    uart0_txd_o    : out std_ulogic;                                         -- send data
+    uart0_rxd_i    : in  std_ulogic := 'L';                                  -- receive data
     uart0_rtsn_o   : out std_ulogic;                                         -- HW flow control: UART0.RX ready to receive ("RTR"), low-active, optional
     uart0_ctsn_i   : in  std_ulogic := 'L';                                  -- HW flow control: UART0.TX allowed to transmit, low-active, optional
 
-    -- secondary UART1 (available if IO_UART1_EN = true) --
-    uart1_txd_o    : out std_ulogic;                                         -- UART1 send data
-    uart1_rxd_i    : in  std_ulogic := 'L';                                  -- UART1 receive data
+    -- Secondary UART1 (available if IO_UART1_EN = true) --
+    uart1_txd_o    : out std_ulogic;                                         -- send data
+    uart1_rxd_i    : in  std_ulogic := 'L';                                  -- receive data
     uart1_rtsn_o   : out std_ulogic;                                         -- HW flow control: UART1.RX ready to receive ("RTR"), low-active, optional
     uart1_ctsn_i   : in  std_ulogic := 'L';                                  -- HW flow control: UART1.TX allowed to transmit, low-active, optional
 
@@ -278,7 +293,7 @@ entity neorv32_top is
     irq_mti_i      : in  std_ulogic := 'L';                                  -- machine timer interrupt, available if IO_CLINT_EN = false
     irq_mei_i      : in  std_ulogic := 'L'                                   -- machine external interrupt
   );
-end neorv32_top;
+end entity;
 
 architecture neorv32_top_rtl of neorv32_top is
 
@@ -304,12 +319,16 @@ architecture neorv32_top_rtl of neorv32_top is
   constant cpu_smpmp_en_c  : boolean := boolean(PMP_NUM_REGIONS > 0);
   constant ocd_auth_en_c   : boolean := OCD_EN and OCD_AUTHENTICATION;
   constant cpu_sdtrig_en_c : boolean := OCD_EN and boolean(OCD_NUM_HW_TRIGGERS > 0);
-  constant trace_en_c      : boolean := TRACE_PORT_EN or IO_TRACER_EN;
+  constant trace_port_en_c : boolean := TRACE_PORT_EN or IO_TRACEBUF_EN;
   constant vendorid_c      : std_ulogic_vector(31 downto 0) := x"00000" & '0' & OCD_JEDEC_ID;
+  constant bursts_en_c     : boolean := CACHE_BURSTS_EN and (ICACHE_EN or DCACHE_EN) and boolean(CACHE_BLOCK_SIZE >= 8);
+  constant cc_reg_en_c     : boolean := DUAL_CORE_EN and ICACHE_EN and DCACHE_EN;
 
   -- make sure physical memory sizes are a power of two --
-  constant imem_size_c : natural := 2**index_size_f(IMEM_SIZE);
-  constant dmem_size_c : natural := 2**index_size_f(DMEM_SIZE);
+  constant log2_imem_size_c : natural := index_size_f(IMEM_SIZE);
+  constant log2_dmem_size_c : natural := index_size_f(DMEM_SIZE);
+  constant imem_size_c      : natural := 2**log2_imem_size_c;
+  constant dmem_size_c      : natural := 2**log2_dmem_size_c;
 
   -- reset nets --
   signal rstn_wdt, rstn_sys, rstn_ext : std_ulogic;
@@ -326,40 +345,44 @@ architecture neorv32_top_rtl of neorv32_top is
   signal dci_haltreq : std_ulogic_vector(num_cores_c-1 downto 0);
 
   -- CPU trace interface --
-  type cpu_trace_t is array (0 to num_cores_c-1) of trace_port_t;
+  type cpu_trace_t is array (num_cores_c-1 downto 0) of trace_port_t;
   signal cpu_trace : cpu_trace_t;
 
-  -- bus: CPU core complex --
-  type core_complex_req_t is array (0 to num_cores_c-1) of bus_req_t;
-  type core_complex_rsp_t is array (0 to num_cores_c-1) of bus_rsp_t;
-  signal cpu_i_req, cpu_d_req, icache_req, dcache_req, core_req : core_complex_req_t;
-  signal cpu_i_rsp, cpu_d_rsp, icache_rsp, dcache_rsp, core_rsp : core_complex_rsp_t;
+  -- bus: core complex --
+  type core_complex_req_t is array (num_cores_c-1 downto 0) of bus_req_t;
+  type core_complex_rsp_t is array (num_cores_c-1 downto 0) of bus_rsp_t;
+  signal core_req : core_complex_req_t;
+  signal core_rsp : core_complex_rsp_t;
 
   -- bus: system --
-  signal sys1_req, sys2_req, dma_req, amo_req, sys3_req, imem_req, dmem_req, io_req, xbus_req : bus_req_t;
-  signal sys1_rsp, sys2_rsp, dma_rsp, amo_rsp, sys3_rsp, imem_rsp, dmem_rsp, io_rsp, xbus_rsp : bus_rsp_t;
+  signal sys1_req, sys2_req, dma_req, amo_req, sys3_req, imem_req, dmem_req, smc_req, io_req, xbus_req : bus_req_t;
+  signal sys1_rsp, sys2_rsp, dma_rsp, amo_rsp, sys3_rsp, imem_rsp, dmem_rsp, smc_rsp, io_rsp, xbus_rsp : bus_rsp_t;
   signal xbus_terminate : std_ulogic;
 
   -- bus: IO devices --
   type io_devices_enum_t is (
     IODEV_BOOTROM, IODEV_OCD, IODEV_SYSINFO, IODEV_NEOLED, IODEV_GPIO, IODEV_WDT, IODEV_TRNG,
     IODEV_TWI, IODEV_SPI, IODEV_SDI, IODEV_UART1, IODEV_UART0, IODEV_CLINT, IODEV_ONEWIRE,
-    IODEV_GPTMR, IODEV_PWM, IODEV_DMA, IODEV_SLINK, IODEV_CFS, IODEV_TWD, IODEV_TRACER
+    IODEV_GPTMR, IODEV_PWM, IODEV_DMA, IODEV_SLINK, IODEV_CFS, IODEV_TWD, IODEV_TRACEBUF, IODEV_SMC
   );
   type iodev_req_t is array (io_devices_enum_t) of bus_req_t;
   type iodev_rsp_t is array (io_devices_enum_t) of bus_rsp_t;
   signal iodev_req : iodev_req_t;
   signal iodev_rsp : iodev_rsp_t;
 
-  -- fast interrupts (FIRQ) --
+  -- interrupts --
   type firq_enum_t is (
     FIRQ_TWD, FIRQ_UART0, FIRQ_UART1, FIRQ_SPI, FIRQ_SDI, FIRQ_TWI, FIRQ_CFS, FIRQ_NEOLED,
-    FIRQ_GPIO, FIRQ_GPTMR, FIRQ_ONEWIRE, FIRQ_DMA, FIRQ_SLINK, FIRQ_TRNG, FIRQ_TRACER
+    FIRQ_GPIO, FIRQ_GPTMR, FIRQ_ONEWIRE, FIRQ_DMA, FIRQ_SLINK, FIRQ_TRNG, FIRQ_TRACEBUF
   );
   type firq_t is array (firq_enum_t) of std_ulogic;
   signal firq     : firq_t;
   signal cpu_firq : std_ulogic_vector(15 downto 0);
   signal mti, msi : std_ulogic_vector(num_cores_c-1 downto 0);
+
+  -- system time --
+  signal mtime    : std_ulogic_vector(63 downto 0);
+  signal mtime_lo : std_ulogic_vector(31 downto 0);
 
 begin
 
@@ -381,37 +404,38 @@ begin
 
     -- show SoC configuration --
     assert false report
-      "[NEORV32] Processor Configuration: CPU " & -- cpu core is always enabled
+      "[NEORV32] Processor Configuration: CPU " &
       sel_string_f(boolean(num_cores_c = 1), "(single-core) ",   "") &
       sel_string_f(boolean(num_cores_c = 2), "(smp-dual-core) ", "") &
-      sel_string_f(IMEM_EN,       sel_string_f(imem_as_rom_c, "IMEM-ROM ", "IMEM "), "") &
-      sel_string_f(DMEM_EN,       "DMEM ",     "") &
-      sel_string_f(bootrom_en_c,  "BOOTROM ",  "") &
-      sel_string_f(ICACHE_EN,     "I-CACHE ",  "") &
-      sel_string_f(DCACHE_EN,     "D-CACHE ",  "") &
-      sel_string_f(XBUS_EN,       "XBUS ",     "") &
-      sel_string_f(IO_CLINT_EN,   "CLINT ",    "") &
-      sel_string_f(io_gpio_en_c,  "GPIO ",     "") &
-      sel_string_f(IO_UART0_EN,   "UART0 ",    "") &
-      sel_string_f(IO_UART1_EN,   "UART1 ",    "") &
-      sel_string_f(IO_SPI_EN,     "SPI ",      "") &
-      sel_string_f(IO_SDI_EN,     "SDI ",      "") &
-      sel_string_f(IO_TWI_EN,     "TWI ",      "") &
-      sel_string_f(IO_TWD_EN,     "TWD ",      "") &
-      sel_string_f(io_pwm_en_c,   "PWM ",      "") &
-      sel_string_f(IO_WDT_EN,     "WDT ",      "") &
-      sel_string_f(IO_TRNG_EN,    "TRNG ",     "") &
-      sel_string_f(IO_CFS_EN,     "CFS ",      "") &
-      sel_string_f(IO_NEOLED_EN,  "NEOLED ",   "") &
-      sel_string_f(io_gptmr_en_c, "GPTMR ",    "") &
-      sel_string_f(IO_ONEWIRE_EN, "ONEWIRE ",  "") &
-      sel_string_f(IO_DMA_EN,     "DMA ",      "") &
-      sel_string_f(IO_SLINK_EN,   "SLINK ",    "") &
-      sel_string_f(true,          "SYSINFO ",  "") & -- always enabled
-      sel_string_f(IO_TRACER_EN,  "TRACER ",   "") &
-      sel_string_f(OCD_EN,        "OCD ",      "") &
-      sel_string_f(OCD_EN,        "OCD-AUTH ", "") &
-      sel_string_f(OCD_EN,        "OCD-HWBP ", "") &
+      sel_string_f(IMEM_EN,         sel_string_f(imem_as_rom_c, "IMEM-ROM ", "IMEM "), "") &
+      sel_string_f(DMEM_EN,         "DMEM ",     "") &
+      sel_string_f(bootrom_en_c,    "BOOTROM ",  "") &
+      sel_string_f(ICACHE_EN,       "I-CACHE ",  "") &
+      sel_string_f(DCACHE_EN,       "D-CACHE ",  "") &
+      sel_string_f(SMC_EN,          "SMC ",      "") &
+      sel_string_f(XBUS_EN,         "XBUS ",     "") &
+      sel_string_f(IO_CLINT_EN,     "CLINT ",    "") &
+      sel_string_f(io_gpio_en_c,    "GPIO ",     "") &
+      sel_string_f(IO_UART0_EN,     "UART0 ",    "") &
+      sel_string_f(IO_UART1_EN,     "UART1 ",    "") &
+      sel_string_f(IO_SPI_EN,       "SPI ",      "") &
+      sel_string_f(IO_SDI_EN,       "SDI ",      "") &
+      sel_string_f(IO_TWI_EN,       "TWI ",      "") &
+      sel_string_f(IO_TWD_EN,       "TWD ",      "") &
+      sel_string_f(io_pwm_en_c,     "PWM ",      "") &
+      sel_string_f(IO_WDT_EN,       "WDT ",      "") &
+      sel_string_f(IO_TRNG_EN,      "TRNG ",     "") &
+      sel_string_f(IO_CFS_EN,       "CFS ",      "") &
+      sel_string_f(IO_NEOLED_EN,    "NEOLED ",   "") &
+      sel_string_f(io_gptmr_en_c,   "GPTMR ",    "") &
+      sel_string_f(IO_ONEWIRE_EN,   "ONEWIRE ",  "") &
+      sel_string_f(IO_DMA_EN,       "DMA ",      "") &
+      sel_string_f(IO_SLINK_EN,     "SLINK ",    "") &
+      sel_string_f(true,            "SYSINFO ",  "") & -- always enabled
+      sel_string_f(IO_TRACEBUF_EN,  "TRACEBUF ", "") &
+      sel_string_f(OCD_EN,          "OCD ",      "") &
+      sel_string_f(ocd_auth_en_c,   "OCD-AUTH ", "") &
+      sel_string_f(cpu_sdtrig_en_c, "OCD-HWBP ", "") &
       ""
       severity note;
 
@@ -439,17 +463,25 @@ begin
     assert not (DUAL_CORE_EN and (not IO_CLINT_EN)) report
       "[NEORV32] SMP dual-core configuration requires the CLINT!" severity error;
 
-    -- custom IMEM adress --
+    -- custom IMEM address --
     assert not (IMEM_EN and (IMEM_BASE /= x"00000000")) report
       "[NEORV32] Using non-default IMEM base address. Configure SW framework accordingly." severity warning;
     assert (or_reduce_f(IMEM_BASE(index_size_f(imem_size_c)-1 downto 0)) = '0') report
       "[NEORV32] IMEM base address has to be naturally aligned to its size!" severity error;
 
-    -- custom DMEM adress --
+    -- custom DMEM address --
     assert not (DMEM_EN and (DMEM_BASE /= x"80000000")) report
       "[NEORV32] Using non-default DMEM base address. Configure SW framework accordingly." severity warning;
     assert (or_reduce_f(DMEM_BASE(index_size_f(dmem_size_c)-1 downto 0)) = '0') report
       "[NEORV32] DMEM base address has to be naturally aligned to its size!" severity error;
+
+    -- custom SMC address --
+    assert (or_reduce_f(SMC_BASE(27 downto 0)) = '0') report
+      "[NEORV32] SMC base address has to be 256MB aligned!" severity error;
+
+    -- uncached base address alignment --
+    assert (CACHE_UC_BASE(27 downto 0) = x"0000000") report
+      "[NEORV32] Base address of uncached address space has to be 256MB-aligned!" severity error;
 
   end generate;
 
@@ -461,7 +493,7 @@ begin
   if true generate
 
     -- Reset Sequencer --
-    neorv32_sys_reset_inst: entity neorv32.neorv32_sys_reset
+    sys_reset_inst: entity neorv32.neorv32_sys_reset
     port map (
       clk_i       => clk_i,
       rstn_ext_i  => rstn_i,
@@ -474,27 +506,26 @@ begin
     );
 
     -- Clock Divider / Pulse Generator --
-    neorv32_sys_clock_inst: entity neorv32.neorv32_sys_clock
+    sys_clock_inst: entity neorv32.neorv32_sys_clock
     port map (
       clk_i    => clk_i,
       rstn_i   => rstn_sys,
-      enable_i => '1',
       clk_en_o => clk_gen
     );
 
   end generate;
 
   -- **************************************************************************************************************************
-  -- Core Complex
+  -- CPU Core Complex
   -- **************************************************************************************************************************
 
-  -- fast interrupt requests (FIRQs) --
+  -- fast interrupt requests (FIRQs, descending priority) --
   cpu_firq(0)  <= '0'; -- reserved
   cpu_firq(1)  <= firq(FIRQ_CFS);
   cpu_firq(2)  <= firq(FIRQ_UART0);
   cpu_firq(3)  <= firq(FIRQ_UART1);
   cpu_firq(4)  <= firq(FIRQ_TWD);
-  cpu_firq(5)  <= firq(FIRQ_TRACER);
+  cpu_firq(5)  <= firq(FIRQ_TRACEBUF);
   cpu_firq(6)  <= firq(FIRQ_SPI);
   cpu_firq(7)  <= firq(FIRQ_TWI);
   cpu_firq(8)  <= firq(FIRQ_GPIO);
@@ -506,21 +537,19 @@ begin
   cpu_firq(14) <= firq(FIRQ_SLINK);
   cpu_firq(15) <= firq(FIRQ_TRNG);
 
-  -- CPU core(s) + optional caches + bus switch --
+  -- CPU Core Complex -----------------------------------------------------------------------
+  -- -------------------------------------------------------------------------------------------
   core_complex_gen:
   for i in 0 to num_cores_c-1 generate
-
-    -- CPU Core -------------------------------------------------------------------------------
-    -- -------------------------------------------------------------------------------------------
-    neorv32_cpu_inst: entity neorv32.neorv32_cpu
+    core_complex_inst: entity neorv32.neorv32_core_complex
     generic map (
-      -- General --
       HART_ID             => i,
       VENDOR_ID           => vendorid_c,
       BOOT_ADDR           => cpu_boot_addr_c,
       DEBUG_PARK_ADDR     => dm_park_entry_c,
       DEBUG_EXC_ADDR      => dm_exc_entry_c,
-      -- RISC-V ISA Extensions --
+      TRACE_PORT_EN       => trace_port_en_c,
+      TRACE_SIMLOG_EN     => TRACE_SIMLOG_EN,
       RISCV_ISA_C         => RISCV_ISA_C,
       RISCV_ISA_E         => RISCV_ISA_E,
       RISCV_ISA_M         => RISCV_ISA_M,
@@ -529,11 +558,13 @@ begin
       RISCV_ISA_Zalrsc    => RISCV_ISA_Zalrsc,
       RISCV_ISA_Zba       => RISCV_ISA_Zba,
       RISCV_ISA_Zbb       => RISCV_ISA_Zbb,
+      RISCV_ISA_Zbc       => RISCV_ISA_Zbc,
       RISCV_ISA_Zbkb      => RISCV_ISA_Zbkb,
       RISCV_ISA_Zbkc      => RISCV_ISA_Zbkc,
       RISCV_ISA_Zbkx      => RISCV_ISA_Zbkx,
       RISCV_ISA_Zbs       => RISCV_ISA_Zbs,
       RISCV_ISA_Zcb       => RISCV_ISA_Zcb,
+      RISCV_ISA_Zcmop     => RISCV_ISA_Zcmop,
       RISCV_ISA_Zfinx     => RISCV_ISA_Zfinx,
       RISCV_ISA_Zibi      => RISCV_ISA_Zibi,
       RISCV_ISA_Zicntr    => RISCV_ISA_Zicntr,
@@ -551,130 +582,52 @@ begin
       RISCV_ISA_Smcntrpmf => RISCV_ISA_Smcntrpmf,
       RISCV_ISA_Smpmp     => cpu_smpmp_en_c,
       RISCV_ISA_Xcfu      => RISCV_ISA_Xcfu,
-      -- Tuning Options --
-      CPU_TRACE_EN        => trace_en_c,
       CPU_CONSTT_BR_EN    => CPU_CONSTT_BR_EN,
       CPU_FAST_MUL_EN     => CPU_FAST_MUL_EN,
+      CPU_FAST_MUL_REGS   => CPU_FAST_MUL_REGS,
       CPU_FAST_SHIFT_EN   => CPU_FAST_SHIFT_EN,
       CPU_RF_ARCH_SEL     => CPU_RF_ARCH_SEL,
-      -- Physical Memory Protection (PMP) --
       PMP_NUM_REGIONS     => PMP_NUM_REGIONS,
       PMP_MIN_GRANULARITY => PMP_MIN_GRANULARITY,
       PMP_TOR_MODE_EN     => PMP_TOR_MODE_EN,
       PMP_NAP_MODE_EN     => PMP_NAP_MODE_EN,
-      -- Hardware Performance Monitors (HPM) --
       HPM_NUM_CNTS        => HPM_NUM_CNTS,
       HPM_CNT_WIDTH       => HPM_CNT_WIDTH,
-      -- Trigger Module (TM) --
-      NUM_HW_TRIGGERS     => OCD_NUM_HW_TRIGGERS
+      NUM_HW_TRIGGERS     => OCD_NUM_HW_TRIGGERS,
+      ICACHE_EN           => ICACHE_EN,
+      ICACHE_NUM_BLOCKS   => ICACHE_NUM_BLOCKS,
+      DCACHE_EN           => DCACHE_EN,
+      DCACHE_NUM_BLOCKS   => DCACHE_NUM_BLOCKS,
+      CACHE_BLOCK_SIZE    => CACHE_BLOCK_SIZE,
+      CACHE_BURSTS_EN     => bursts_en_c,
+      CACHE_UC_BASE       => CACHE_UC_BASE(31 downto 28),
+      REGSTAGE_EN         => cc_reg_en_c
     )
     port map (
-      -- global control --
-      clk_i      => clk_i,
-      rstn_i     => rstn_sys,
-      -- status --
-      trace_o    => cpu_trace(i),
-      sleep_o    => open,
-      -- interrupts --
-      msi_i      => msi(i),
-      mei_i      => irq_mei_i,
-      mti_i      => mti(i),
-      firq_i     => cpu_firq,
-      dbi_i      => dci_haltreq(i),
-      -- instruction bus interface --
-      ibus_req_o => cpu_i_req(i),
-      ibus_rsp_i => cpu_i_rsp(i),
-      -- data bus interface --
-      dbus_req_o => cpu_d_req(i),
-      dbus_rsp_i => cpu_d_rsp(i)
+      clk_i     => clk_i,
+      rstn_i    => rstn_sys,
+      mtime_i   => mtime,
+      trace_o   => cpu_trace(i),
+      sleep_o   => open,
+      msi_i     => msi(i),
+      mei_i     => irq_mei_i,
+      mti_i     => mti(i),
+      firq_i    => cpu_firq,
+      dbi_i     => dci_haltreq(i),
+      bus_req_o => core_req(i),
+      bus_rsp_i => core_rsp(i)
     );
-
-    -- CPU Instruction Cache ------------------------------------------------------------------
-    -- -------------------------------------------------------------------------------------------
-    neorv32_icache_enabled:
-    if ICACHE_EN generate
-      neorv32_icache_inst: entity neorv32.neorv32_cache
-      generic map (
-        NUM_BLOCKS => ICACHE_NUM_BLOCKS,
-        BLOCK_SIZE => CACHE_BLOCK_SIZE,
-        UC_BEGIN   => mem_uncached_begin_c(31 downto 28),
-        READ_ONLY  => true,
-        BURSTS_EN  => CACHE_BURSTS_EN
-      )
-      port map (
-        clk_i      => clk_i,
-        rstn_i     => rstn_sys,
-        host_req_i => cpu_i_req(i),
-        host_rsp_o => cpu_i_rsp(i),
-        bus_req_o  => icache_req(i),
-        bus_rsp_i  => icache_rsp(i)
-      );
-    end generate;
-
-    neorv32_icache_disabled:
-    if not ICACHE_EN generate
-      icache_req(i) <= cpu_i_req(i);
-      cpu_i_rsp(i)  <= icache_rsp(i);
-    end generate;
-
-    -- CPU Data Cache -------------------------------------------------------------------------
-    -- -------------------------------------------------------------------------------------------
-    neorv32_dcache_enabled:
-    if DCACHE_EN generate
-      neorv32_dcache_inst: entity neorv32.neorv32_cache
-      generic map (
-        NUM_BLOCKS => DCACHE_NUM_BLOCKS,
-        BLOCK_SIZE => CACHE_BLOCK_SIZE,
-        UC_BEGIN   => mem_uncached_begin_c(31 downto 28),
-        READ_ONLY  => false,
-        BURSTS_EN  => CACHE_BURSTS_EN
-      )
-      port map (
-        clk_i      => clk_i,
-        rstn_i     => rstn_sys,
-        host_req_i => cpu_d_req(i),
-        host_rsp_o => cpu_d_rsp(i),
-        bus_req_o  => dcache_req(i),
-        bus_rsp_i  => dcache_rsp(i)
-      );
-    end generate;
-
-    neorv32_dcache_disabled:
-    if not DCACHE_EN generate
-      dcache_req(i) <= cpu_d_req(i);
-      cpu_d_rsp(i)  <= dcache_rsp(i);
-    end generate;
-
-    -- Core Instruction/Data Bus Switch -------------------------------------------------------
-    -- -------------------------------------------------------------------------------------------
-    neorv32_core_bus_switch_inst: entity neorv32.neorv32_bus_switch
-    generic map (
-      ROUND_ROBIN_EN => false, -- use prioritizing arbitration
-      A_READ_ONLY    => false,
-      B_READ_ONLY    => true -- instruction fetch is read-only
-    )
-    port map (
-      clk_i   => clk_i,
-      rstn_i  => rstn_sys,
-      a_req_i => dcache_req(i), -- data accesses are prioritized
-      a_rsp_o => dcache_rsp(i),
-      b_req_i => icache_req(i),
-      b_rsp_o => icache_rsp(i),
-      x_req_o => core_req(i),
-      x_rsp_i => core_rsp(i)
-    );
-
   end generate;
 
-  -- CPU execution trace ports --
-  trace_cpu0_o <= cpu_trace(core_req'left);
-  trace_cpu1_o <= cpu_trace(core_req'right) when (num_cores_c = 2) else trace_port_terminate_c;
+  -- execution trace ports --
+  trace_cpu0_o <= cpu_trace(core_req'low)  when TRACE_PORT_EN else trace_port_terminate_c;
+  trace_cpu1_o <= cpu_trace(core_req'high) when TRACE_PORT_EN and (num_cores_c = 2) else trace_port_terminate_c;
 
   -- Core Complex Bus Arbiter ---------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   core_complex_dual:
   if num_cores_c = 2 generate
-    neorv32_complex_arbiter_inst: entity neorv32.neorv32_bus_switch
+    core_arbiter_inst: entity neorv32.neorv32_bus_switch
     generic map (
       ROUND_ROBIN_EN => true, -- fair (and lockable) scheduling
       A_READ_ONLY    => false,
@@ -683,10 +636,10 @@ begin
     port map (
       clk_i   => clk_i,
       rstn_i  => rstn_sys,
-      a_req_i => core_req(core_req'left),
-      a_rsp_o => core_rsp(core_rsp'left),
-      b_req_i => core_req(core_req'right),
-      b_rsp_o => core_rsp(core_rsp'right),
+      a_req_i => core_req(core_req'low),
+      a_rsp_o => core_rsp(core_rsp'low),
+      b_req_i => core_req(core_req'high),
+      b_rsp_o => core_rsp(core_rsp'high),
       x_req_o => sys1_req,
       x_rsp_i => sys1_rsp
     );
@@ -702,12 +655,12 @@ begin
   -- Direct Memory Access Controller (DMA) Complex
   -- **************************************************************************************************************************
 
-  neorv32_dma_complex_enabled:
+  dma_complex_enabled:
   if IO_DMA_EN generate
 
     -- DMA Controller -------------------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_dma_inst: entity neorv32.neorv32_dma
+    dma_inst: entity neorv32.neorv32_dma
     generic map (
       DSC_FIFO => IO_DMA_DSC_FIFO
     )
@@ -723,7 +676,7 @@ begin
 
     -- DMA Bus Switch -------------------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_dma_bus_switch_inst: entity neorv32.neorv32_bus_switch
+    dma_bus_switch_inst: entity neorv32.neorv32_bus_switch
     generic map (
       ROUND_ROBIN_EN => false, -- use prioritizing arbitration
       A_READ_ONLY    => false,
@@ -742,7 +695,7 @@ begin
 
   end generate;
 
-  neorv32_dma_complex_disabled:
+  dma_complex_disabled:
   if not IO_DMA_EN generate
     iodev_rsp(IODEV_DMA) <= rsp_terminate_c;
     sys2_req             <= sys1_req;
@@ -761,9 +714,9 @@ begin
 
     -- Read-Modify-Write Controller -----------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_bus_amo_rmw_enabled:
+    bus_amo_rmw_enabled:
     if RISCV_ISA_Zaamo generate
-      neorv32_bus_amo_rmw_inst: entity neorv32.neorv32_bus_amo_rmw
+      amo_rmw_inst: entity neorv32.neorv32_bus_amo_rmw
       port map (
         clk_i      => clk_i,
         rstn_i     => rstn_sys,
@@ -774,7 +727,7 @@ begin
       );
     end generate;
 
-    neorv32_bus_amo_rmw_disabled:
+    bus_amo_rmw_disabled:
     if not RISCV_ISA_Zaamo generate
       amo_req  <= sys2_req;
       sys2_rsp <= amo_rsp;
@@ -782,9 +735,9 @@ begin
 
     -- Reservation-Set Controller -------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_bus_amo_rvs_enabled:
+    bus_amo_rvs_enabled:
     if RISCV_ISA_Zalrsc generate
-      neorv32_bus_amo_rvs_inst: entity neorv32.neorv32_bus_amo_rvs
+      bus_amo_rvs_inst: entity neorv32.neorv32_bus_amo_rvs
       port map (
         clk_i      => clk_i,
         rstn_i     => rstn_sys,
@@ -795,7 +748,7 @@ begin
       );
     end generate;
 
-    neorv32_bus_amo_rvs_disabled:
+    bus_amo_rvs_disabled:
     if not RISCV_ISA_Zalrsc generate
       sys3_req <= amo_req;
       amo_rsp  <= sys3_rsp;
@@ -807,40 +760,46 @@ begin
   -- Address Region Gateway
   -- **************************************************************************************************************************
 
-  neorv32_bus_gateway_inst: entity neorv32.neorv32_bus_gateway
+  bus_gateway_inst: entity neorv32.neorv32_bus_gateway
   generic map (
-    TMO_INT => int_bus_tmo_c,
-    TMO_EXT => XBUS_TIMEOUT,
     -- port A: internal IMEM --
     A_EN    => IMEM_EN,
     A_BASE  => IMEM_BASE,
     A_SIZE  => imem_size_c,
+    A_TMO   => int_bus_tmo_c,
     -- port B: internal DMEM --
     B_EN    => DMEM_EN,
     B_BASE  => DMEM_BASE,
     B_SIZE  => dmem_size_c,
-    -- port C: IO --
-    C_EN    => true,
-    C_BASE  => mem_io_base_c,
-    C_SIZE  => mem_io_size_c,
-    -- port X (the void): XBUS --
-    X_EN    => XBUS_EN
+    B_TMO   => int_bus_tmo_c,
+    -- port C: internal serial memory controller --
+    C_EN    => SMC_EN,
+    C_BASE  => SMC_BASE,
+    C_SIZE  => 256*1024*1024, -- 256MB
+    C_TMO   => 2048, -- maximum SMC transfer duration + safety margin
+    -- port D: internal IO --
+    D_EN    => true,
+    D_BASE  => mem_io_base_c,
+    D_SIZE  => mem_io_size_c,
+    D_TMO   => int_bus_tmo_c,
+    -- port X (the void): external bus interface --
+    X_EN    => XBUS_EN,
+    X_TMO   => XBUS_TIMEOUT
   )
   port map (
-    -- global control --
     clk_i   => clk_i,
     rstn_i  => rstn_sys,
     term_o  => xbus_terminate,
-    -- host port --
     req_i   => sys3_req,
     rsp_o   => sys3_rsp,
-    -- section ports --
     a_req_o => imem_req,
     a_rsp_i => imem_rsp,
     b_req_o => dmem_req,
     b_rsp_i => dmem_rsp,
-    c_req_o => io_req,
-    c_rsp_i => io_rsp,
+    c_req_o => smc_req,
+    c_rsp_i => smc_rsp,
+    d_req_o => io_req,
+    d_rsp_i => io_rsp,
     x_req_o => xbus_req,
     x_rsp_i => xbus_rsp
   );
@@ -854,54 +813,101 @@ begin
 
     -- Processor-Internal Instruction Memory (IMEM) -------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_imem_enabled:
+    -- [NOTE] Use component instantiation here to allow easy replacement by external (Verilog) IP.
+    imem_enabled:
     if IMEM_EN generate
-      neorv32_imem_inst: entity neorv32.neorv32_imem
+      imem_inst: neorv32_imem -- component declaration in package file
       generic map (
-        MEM_SIZE => imem_size_c,
-        MEM_INIT => imem_as_rom_c,
-        OUTREG   => IMEM_OUTREG_EN
+        AWIDTH  => log2_imem_size_c,
+        INITROM => imem_as_rom_c,
+        OUTREG  => IMEM_OUTREG_EN
       )
       port map (
-        clk_i     => clk_i,
-        rstn_i    => rstn_sys,
-        bus_req_i => imem_req,
-        bus_rsp_o => imem_rsp
+        clk_i      => clk_i,
+        req_addr_i => imem_req.addr,
+        req_data_i => imem_req.data,
+        req_ben_i  => imem_req.ben,
+        req_stb_i  => imem_req.stb,
+        req_rw_i   => imem_req.rw,
+        rsp_data_o => imem_rsp.data,
+        rsp_ack_o  => imem_rsp.ack
       );
+      imem_rsp.err <= '0';
     end generate;
 
-    neorv32_imem_disabled:
+    imem_disabled:
     if not IMEM_EN generate
       imem_rsp <= rsp_terminate_c;
     end generate;
 
     -- Processor-Internal Data Memory (DMEM) --------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_dmem_enabled:
+    -- [NOTE] Use component instantiation here to allow easy replacement by external (Verilog) IP.
+    dmem_enabled:
     if DMEM_EN generate
-      neorv32_dmem_inst: entity neorv32.neorv32_dmem
+      dmem_inst: neorv32_dmem -- component declaration in package file
       generic map (
-        MEM_SIZE => dmem_size_c,
-        OUTREG   => DMEM_OUTREG_EN
+        AWIDTH => log2_dmem_size_c,
+        OUTREG => DMEM_OUTREG_EN
       )
       port map (
-        clk_i     => clk_i,
-        rstn_i    => rstn_sys,
-        bus_req_i => dmem_req,
-        bus_rsp_o => dmem_rsp
+        clk_i      => clk_i,
+        req_addr_i => dmem_req.addr,
+        req_data_i => dmem_req.data,
+        req_ben_i  => dmem_req.ben,
+        req_stb_i  => dmem_req.stb,
+        req_rw_i   => dmem_req.rw,
+        rsp_data_o => dmem_rsp.data,
+        rsp_ack_o  => dmem_rsp.ack
       );
+      dmem_rsp.err <= '0';
     end generate;
 
-    neorv32_dmem_disabled:
+    dmem_disabled:
     if not DMEM_EN generate
       dmem_rsp <= rsp_terminate_c;
     end generate;
 
+    -- Serial Memory Controller (SMC) ---------------------------------------------------------
+    -- -------------------------------------------------------------------------------------------
+    smc_enabled:
+    if SMC_EN generate
+      smc_inst: entity neorv32.neorv32_smc
+      generic map (
+        BURST_EN   => bursts_en_c,
+        BURST_SIZE => CACHE_BLOCK_SIZE,
+        MEM_BASE   => SMC_BASE
+      )
+      port map (
+        clk_i      => clk_i,
+        rstn_i     => rstn_sys,
+        ctrl_req_i => iodev_req(IODEV_SMC),
+        ctrl_rsp_o => iodev_rsp(IODEV_SMC),
+        data_req_i => smc_req,
+        data_rsp_o => smc_rsp,
+        smc_ioen_o => smc_ioen_o,
+        smc_sck_o  => smc_sck_o,
+        smc_csn_o  => smc_csn_o,
+        smc_sdo_o  => smc_sdo_o,
+        smc_sdi_i  => smc_sdi_i
+      );
+    end generate;
+
+    smc_disabled:
+    if not SMC_EN generate
+      iodev_rsp(IODEV_SMC) <= rsp_terminate_c;
+      smc_rsp              <= rsp_terminate_c;
+      smc_ioen_o           <= '0';
+      smc_sck_o            <= '0';
+      smc_csn_o            <= (others => '1');
+      smc_sdo_o            <= '0';
+    end generate;
+
     -- External Bus Interface (XBUS) ----------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_xbus_enabled:
+    xbus_enabled:
     if XBUS_EN generate
-      neorv32_xbus_inst: entity neorv32.neorv32_xbus
+      xbus_inst: entity neorv32.neorv32_xbus
       generic map (
         REGSTAGE_EN => XBUS_REGSTAGE_EN
       )
@@ -925,7 +931,7 @@ begin
       );
     end generate;
 
-    neorv32_xbus_disabled:
+    xbus_disabled:
     if not XBUS_EN generate
       xbus_rsp   <= rsp_terminate_c;
       xbus_adr_o <= (others => '0');
@@ -949,7 +955,7 @@ begin
 
     -- IO Switch ------------------------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_bus_io_switch_inst: entity neorv32.neorv32_bus_io_switch
+    bus_io_switch_inst: entity neorv32.neorv32_bus_io_switch
     generic map (
       DEV_SIZE  => mem_io_dev_size_c,
       DEV_00_EN => bootrom_en_c,      DEV_00_BASE => base_io_bootrom_c,
@@ -967,11 +973,11 @@ begin
       DEV_12_EN => IO_SLINK_EN,       DEV_12_BASE => base_io_slink_c,
       DEV_13_EN => IO_DMA_EN,         DEV_13_BASE => base_io_dma_c,
       DEV_14_EN => false,             DEV_14_BASE => (others => '0'), -- reserved
-      DEV_15_EN => false,             DEV_15_BASE => (others => '0'), -- reserved
+      DEV_15_EN => SMC_EN,            DEV_15_BASE => base_io_smc_c,
       DEV_16_EN => io_pwm_en_c,       DEV_16_BASE => base_io_pwm_c,
       DEV_17_EN => io_gptmr_en_c,     DEV_17_BASE => base_io_gptmr_c,
       DEV_18_EN => IO_ONEWIRE_EN,     DEV_18_BASE => base_io_onewire_c,
-      DEV_19_EN => IO_TRACER_EN,      DEV_19_BASE => base_io_tracer_c,
+      DEV_19_EN => IO_TRACEBUF_EN,    DEV_19_BASE => base_io_tracebuf_c,
       DEV_20_EN => IO_CLINT_EN,       DEV_20_BASE => base_io_clint_c,
       DEV_21_EN => IO_UART0_EN,       DEV_21_BASE => base_io_uart0_c,
       DEV_22_EN => IO_UART1_EN,       DEV_22_BASE => base_io_uart1_c,
@@ -982,7 +988,7 @@ begin
       DEV_27_EN => IO_WDT_EN,         DEV_27_BASE => base_io_wdt_c,
       DEV_28_EN => io_gpio_en_c,      DEV_28_BASE => base_io_gpio_c,
       DEV_29_EN => IO_NEOLED_EN,      DEV_29_BASE => base_io_neoled_c,
-      DEV_30_EN => true,              DEV_30_BASE => base_io_sysinfo_c, -- allways enabled
+      DEV_30_EN => true,              DEV_30_BASE => base_io_sysinfo_c, -- always enabled
       DEV_31_EN => OCD_EN,            DEV_31_BASE => base_io_ocd_c
     )
     port map (
@@ -990,75 +996,87 @@ begin
       rstn_i       => rstn_sys,
       main_req_i   => io_req,
       main_rsp_o   => io_rsp,
-      dev_00_req_o => iodev_req(IODEV_BOOTROM), dev_00_rsp_i => iodev_rsp(IODEV_BOOTROM),
-      dev_01_req_o => open,                     dev_01_rsp_i => rsp_terminate_c, -- reserved
-      dev_02_req_o => open,                     dev_02_rsp_i => rsp_terminate_c, -- reserved
-      dev_03_req_o => open,                     dev_03_rsp_i => rsp_terminate_c, -- reserved
-      dev_04_req_o => open,                     dev_04_rsp_i => rsp_terminate_c, -- reserved
-      dev_05_req_o => open,                     dev_05_rsp_i => rsp_terminate_c, -- reserved
-      dev_06_req_o => open,                     dev_06_rsp_i => rsp_terminate_c, -- reserved
-      dev_07_req_o => open,                     dev_07_rsp_i => rsp_terminate_c, -- reserved
-      dev_08_req_o => open,                     dev_08_rsp_i => rsp_terminate_c, -- reserved
-      dev_09_req_o => open,                     dev_09_rsp_i => rsp_terminate_c, -- reserved
-      dev_10_req_o => iodev_req(IODEV_TWD),     dev_10_rsp_i => iodev_rsp(IODEV_TWD),
-      dev_11_req_o => iodev_req(IODEV_CFS),     dev_11_rsp_i => iodev_rsp(IODEV_CFS),
-      dev_12_req_o => iodev_req(IODEV_SLINK),   dev_12_rsp_i => iodev_rsp(IODEV_SLINK),
-      dev_13_req_o => iodev_req(IODEV_DMA),     dev_13_rsp_i => iodev_rsp(IODEV_DMA),
-      dev_14_req_o => open,                     dev_14_rsp_i => rsp_terminate_c, -- reserved
-      dev_15_req_o => open,                     dev_15_rsp_i => rsp_terminate_c, -- reserved
-      dev_16_req_o => iodev_req(IODEV_PWM),     dev_16_rsp_i => iodev_rsp(IODEV_PWM),
-      dev_17_req_o => iodev_req(IODEV_GPTMR),   dev_17_rsp_i => iodev_rsp(IODEV_GPTMR),
-      dev_18_req_o => iodev_req(IODEV_ONEWIRE), dev_18_rsp_i => iodev_rsp(IODEV_ONEWIRE),
-      dev_19_req_o => iodev_req(IODEV_TRACER),  dev_19_rsp_i => iodev_rsp(IODEV_TRACER),
-      dev_20_req_o => iodev_req(IODEV_CLINT),   dev_20_rsp_i => iodev_rsp(IODEV_CLINT),
-      dev_21_req_o => iodev_req(IODEV_UART0),   dev_21_rsp_i => iodev_rsp(IODEV_UART0),
-      dev_22_req_o => iodev_req(IODEV_UART1),   dev_22_rsp_i => iodev_rsp(IODEV_UART1),
-      dev_23_req_o => iodev_req(IODEV_SDI),     dev_23_rsp_i => iodev_rsp(IODEV_SDI),
-      dev_24_req_o => iodev_req(IODEV_SPI),     dev_24_rsp_i => iodev_rsp(IODEV_SPI),
-      dev_25_req_o => iodev_req(IODEV_TWI),     dev_25_rsp_i => iodev_rsp(IODEV_TWI),
-      dev_26_req_o => iodev_req(IODEV_TRNG),    dev_26_rsp_i => iodev_rsp(IODEV_TRNG),
-      dev_27_req_o => iodev_req(IODEV_WDT),     dev_27_rsp_i => iodev_rsp(IODEV_WDT),
-      dev_28_req_o => iodev_req(IODEV_GPIO),    dev_28_rsp_i => iodev_rsp(IODEV_GPIO),
-      dev_29_req_o => iodev_req(IODEV_NEOLED),  dev_29_rsp_i => iodev_rsp(IODEV_NEOLED),
-      dev_30_req_o => iodev_req(IODEV_SYSINFO), dev_30_rsp_i => iodev_rsp(IODEV_SYSINFO),
-      dev_31_req_o => iodev_req(IODEV_OCD),     dev_31_rsp_i => iodev_rsp(IODEV_OCD)
+      dev_00_req_o => iodev_req(IODEV_BOOTROM),  dev_00_rsp_i => iodev_rsp(IODEV_BOOTROM),
+      dev_01_req_o => open,                      dev_01_rsp_i => rsp_terminate_c, -- reserved
+      dev_02_req_o => open,                      dev_02_rsp_i => rsp_terminate_c, -- reserved
+      dev_03_req_o => open,                      dev_03_rsp_i => rsp_terminate_c, -- reserved
+      dev_04_req_o => open,                      dev_04_rsp_i => rsp_terminate_c, -- reserved
+      dev_05_req_o => open,                      dev_05_rsp_i => rsp_terminate_c, -- reserved
+      dev_06_req_o => open,                      dev_06_rsp_i => rsp_terminate_c, -- reserved
+      dev_07_req_o => open,                      dev_07_rsp_i => rsp_terminate_c, -- reserved
+      dev_08_req_o => open,                      dev_08_rsp_i => rsp_terminate_c, -- reserved
+      dev_09_req_o => open,                      dev_09_rsp_i => rsp_terminate_c, -- reserved
+      dev_10_req_o => iodev_req(IODEV_TWD),      dev_10_rsp_i => iodev_rsp(IODEV_TWD),
+      dev_11_req_o => iodev_req(IODEV_CFS),      dev_11_rsp_i => iodev_rsp(IODEV_CFS),
+      dev_12_req_o => iodev_req(IODEV_SLINK),    dev_12_rsp_i => iodev_rsp(IODEV_SLINK),
+      dev_13_req_o => iodev_req(IODEV_DMA),      dev_13_rsp_i => iodev_rsp(IODEV_DMA),
+      dev_14_req_o => open,                      dev_14_rsp_i => rsp_terminate_c, -- reserved
+      dev_15_req_o => iodev_req(IODEV_SMC),      dev_15_rsp_i => iodev_rsp(IODEV_SMC),
+      dev_16_req_o => iodev_req(IODEV_PWM),      dev_16_rsp_i => iodev_rsp(IODEV_PWM),
+      dev_17_req_o => iodev_req(IODEV_GPTMR),    dev_17_rsp_i => iodev_rsp(IODEV_GPTMR),
+      dev_18_req_o => iodev_req(IODEV_ONEWIRE),  dev_18_rsp_i => iodev_rsp(IODEV_ONEWIRE),
+      dev_19_req_o => iodev_req(IODEV_TRACEBUF), dev_19_rsp_i => iodev_rsp(IODEV_TRACEBUF),
+      dev_20_req_o => iodev_req(IODEV_CLINT),    dev_20_rsp_i => iodev_rsp(IODEV_CLINT),
+      dev_21_req_o => iodev_req(IODEV_UART0),    dev_21_rsp_i => iodev_rsp(IODEV_UART0),
+      dev_22_req_o => iodev_req(IODEV_UART1),    dev_22_rsp_i => iodev_rsp(IODEV_UART1),
+      dev_23_req_o => iodev_req(IODEV_SDI),      dev_23_rsp_i => iodev_rsp(IODEV_SDI),
+      dev_24_req_o => iodev_req(IODEV_SPI),      dev_24_rsp_i => iodev_rsp(IODEV_SPI),
+      dev_25_req_o => iodev_req(IODEV_TWI),      dev_25_rsp_i => iodev_rsp(IODEV_TWI),
+      dev_26_req_o => iodev_req(IODEV_TRNG),     dev_26_rsp_i => iodev_rsp(IODEV_TRNG),
+      dev_27_req_o => iodev_req(IODEV_WDT),      dev_27_rsp_i => iodev_rsp(IODEV_WDT),
+      dev_28_req_o => iodev_req(IODEV_GPIO),     dev_28_rsp_i => iodev_rsp(IODEV_GPIO),
+      dev_29_req_o => iodev_req(IODEV_NEOLED),   dev_29_rsp_i => iodev_rsp(IODEV_NEOLED),
+      dev_30_req_o => iodev_req(IODEV_SYSINFO),  dev_30_rsp_i => iodev_rsp(IODEV_SYSINFO),
+      dev_31_req_o => iodev_req(IODEV_OCD),      dev_31_rsp_i => iodev_rsp(IODEV_OCD)
     );
 
     -- Processor-Internal Bootloader ROM (BOOTROM) --------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_bootrom_enabled:
+    -- [NOTE] Use component instantiation here to allow easy replacement by external (Verilog) IP.
+    bootrom_enabled:
     if bootrom_en_c generate
-      neorv32_boot_rom_inst: entity neorv32.neorv32_bootrom
+      boot_rom_inst: neorv32_bootrom -- component declaration in package file
       port map (
-        clk_i     => clk_i,
-        rstn_i    => rstn_sys,
-        bus_req_i => iodev_req(IODEV_BOOTROM),
-        bus_rsp_o => iodev_rsp(IODEV_BOOTROM)
+        clk_i      => clk_i,
+        req_addr_i => iodev_req(IODEV_BOOTROM).addr(15 downto 0),
+        req_ben_i  => iodev_req(IODEV_BOOTROM).ben,
+        req_stb_i  => iodev_req(IODEV_BOOTROM).stb,
+        req_rw_i   => iodev_req(IODEV_BOOTROM).rw,
+        rsp_data_o => iodev_rsp(IODEV_BOOTROM).data,
+        rsp_ack_o  => iodev_rsp(IODEV_BOOTROM).ack
       );
+      iodev_rsp(IODEV_BOOTROM).err <= '0';
     end generate;
 
-    neorv32_boot_rom_disabled:
+    boot_rom_disabled:
     if not bootrom_en_c generate
       iodev_rsp(IODEV_BOOTROM) <= rsp_terminate_c;
     end generate;
 
     -- Custom Functions Subsystem (CFS) -------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_cfs_enabled:
+    -- [NOTE] Use component instantiation here to allow easy replacement by external (Verilog) IP.
+    cfs_enabled:
     if IO_CFS_EN generate
-      neorv32_cfs_inst: entity neorv32.neorv32_cfs
+      cfs_inst: neorv32_cfs -- component declaration in package file
       port map (
-        clk_i       => clk_i,
-        rstn_i      => rstn_sys,
-        bus_req_i   => iodev_req(IODEV_CFS),
-        bus_rsp_o   => iodev_rsp(IODEV_CFS),
-        irq_o       => firq(FIRQ_CFS),
-        cfs_in_i    => cfs_in_i,
-        cfs_out_o   => cfs_out_o
+        clk_i      => clk_i,
+        rstn_i     => rstn_sys,
+        req_addr_i => iodev_req(IODEV_CFS).addr(15 downto 0),
+        req_data_i => iodev_req(IODEV_CFS).data,
+        req_ben_i  => iodev_req(IODEV_CFS).ben,
+        req_stb_i  => iodev_req(IODEV_CFS).stb,
+        req_rw_i   => iodev_req(IODEV_CFS).rw,
+        rsp_data_o => iodev_rsp(IODEV_CFS).data,
+        rsp_ack_o  => iodev_rsp(IODEV_CFS).ack,
+        irq_o      => firq(FIRQ_CFS),
+        cfs_in_i   => cfs_in_i,
+        cfs_out_o  => cfs_out_o
       );
+      iodev_rsp(IODEV_CFS).err <= '0';
     end generate;
 
-    neorv32_cfs_disabled:
+    cfs_disabled:
     if not IO_CFS_EN generate
       iodev_rsp(IODEV_CFS) <= rsp_terminate_c;
       firq(FIRQ_CFS)       <= '0';
@@ -1067,9 +1085,9 @@ begin
 
     -- Serial Data Interface (SDI) ------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_sdi_enabled:
+    sdi_enabled:
     if IO_SDI_EN generate
-      neorv32_sdi_inst: entity neorv32.neorv32_sdi
+      sdi_inst: entity neorv32.neorv32_sdi
       generic map (
         RTX_FIFO => IO_SDI_FIFO
       )
@@ -1086,7 +1104,7 @@ begin
       );
     end generate;
 
-    neorv32_sdi_disabled:
+    sdi_disabled:
     if not IO_SDI_EN generate
       iodev_rsp(IODEV_SDI) <= rsp_terminate_c;
       sdi_dat_o            <= '0';
@@ -1095,9 +1113,9 @@ begin
 
     -- General Purpose Input/Output Port (GPIO) -----------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_gpio_enabled:
+    gpio_enabled:
     if io_gpio_en_c generate
-      neorv32_gpio_inst: entity neorv32.neorv32_gpio
+      gpio_inst: entity neorv32.neorv32_gpio
       generic map (
         GPIO_NUM => IO_GPIO_NUM,
         GPIO_DIR => IO_GPIO_DIR_EN
@@ -1114,7 +1132,7 @@ begin
       );
     end generate;
 
-    neorv32_gpio_disabled:
+    gpio_disabled:
     if not io_gpio_en_c generate
       iodev_rsp(IODEV_GPIO) <= rsp_terminate_c;
       gpio_dir_o            <= (others => '0');
@@ -1124,9 +1142,9 @@ begin
 
     -- Watch Dog Timer (WDT) ------------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_wdt_enabled:
+    wdt_enabled:
     if IO_WDT_EN generate
-      neorv32_wdt_inst: entity neorv32.neorv32_wdt
+      wdt_inst: entity neorv32.neorv32_wdt
       port map (
         clk_i      => clk_i,
         rstn_ext_i => rstn_ext,
@@ -1139,7 +1157,7 @@ begin
       );
     end generate;
 
-    neorv32_wdt_disabled:
+    wdt_disabled:
     if not IO_WDT_EN generate
       iodev_rsp(IODEV_WDT) <= rsp_terminate_c;
       rstn_wdt             <= '1';
@@ -1147,9 +1165,9 @@ begin
 
     -- Core Local Interruptor (CLINT) ---------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_clint_enabled:
+    clint_enabled:
     if IO_CLINT_EN generate
-      neorv32_clint_inst: entity neorv32.neorv32_clint
+      clint_inst: entity neorv32.neorv32_clint
       generic map (
         NUM_HARTS => num_cores_c
       )
@@ -1158,25 +1176,38 @@ begin
         rstn_i    => rstn_sys,
         bus_req_i => iodev_req(IODEV_CLINT),
         bus_rsp_o => iodev_rsp(IODEV_CLINT),
-        time_o    => mtime_time_o,
+        time_o    => mtime,
         mti_o     => mti,
         msi_o     => msi
       );
+
+      -- synchronize high and low words --
+      mtime_sync: process(rstn_i, clk_i)
+      begin
+        if (rstn_i = '0') then
+          mtime_lo(31 downto 0) <= (others => '0');
+        elsif rising_edge(clk_i) then
+          mtime_lo(31 downto 0) <= mtime(31 downto 0);
+        end if;
+      end process;
+      mtime_time_o <= mtime(63 downto 32) & mtime_lo;
     end generate;
 
-    neorv32_clint_disabled:
+    clint_disabled:
     if not IO_CLINT_EN generate
       iodev_rsp(IODEV_CLINT) <= rsp_terminate_c;
+      mtime                  <= (others => '0');
+      mtime_lo               <= (others => '0');
       mtime_time_o           <= (others => '0');
-      mti                    <= (others => irq_mti_i); -- TODO: provide individual top ports for dual-core w/o internal CLINT
-      msi                    <= (others => irq_msi_i); -- TODO: provide individual top ports for dual-core w/o internal CLINT
+      mti                    <= (others => irq_mti_i); -- [TODO] individual top ports for dual-core w/o internal CLINT
+      msi                    <= (others => irq_msi_i); -- [TODO] individual top ports for dual-core w/o internal CLINT
     end generate;
 
     -- Primary Universal Asynchronous Receiver/Transmitter (UART0) ----------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_uart0_enabled:
+    uart0_enabled:
     if IO_UART0_EN generate
-      neorv32_uart0_inst: entity neorv32.neorv32_uart
+      uart0_inst: entity neorv32.neorv32_uart
       generic map (
         UART_RX_FIFO => IO_UART0_RX_FIFO,
         UART_TX_FIFO => IO_UART0_TX_FIFO
@@ -1195,7 +1226,7 @@ begin
       );
     end generate;
 
-    neorv32_uart0_disabled:
+    uart0_disabled:
     if not IO_UART0_EN generate
       iodev_rsp(IODEV_UART0) <= rsp_terminate_c;
       uart0_txd_o            <= '0';
@@ -1205,9 +1236,9 @@ begin
 
     -- Secondary Universal Asynchronous Receiver/Transmitter (UART1) --------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_uart1_enabled:
+    uart1_enabled:
     if IO_UART1_EN generate
-      neorv32_uart1_inst: entity neorv32.neorv32_uart
+      uart1_inst: entity neorv32.neorv32_uart
       generic map (
         UART_RX_FIFO => IO_UART1_RX_FIFO,
         UART_TX_FIFO => IO_UART1_TX_FIFO
@@ -1226,7 +1257,7 @@ begin
       );
     end generate;
 
-    neorv32_uart1_disabled:
+    uart1_disabled:
     if not IO_UART1_EN generate
       iodev_rsp(IODEV_UART1) <= rsp_terminate_c;
       uart1_txd_o            <= '0';
@@ -1236,9 +1267,9 @@ begin
 
     -- Serial Peripheral Interface (SPI) ------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_spi_enabled:
+    spi_enabled:
     if IO_SPI_EN generate
-      neorv32_spi_inst: entity neorv32.neorv32_spi
+      spi_inst: entity neorv32.neorv32_spi
       generic map (
         IO_SPI_FIFO => IO_SPI_FIFO
       )
@@ -1256,7 +1287,7 @@ begin
       );
     end generate;
 
-    neorv32_spi_disabled:
+    spi_disabled:
     if not IO_SPI_EN generate
       iodev_rsp(IODEV_SPI) <= rsp_terminate_c;
       spi_clk_o            <= '0';
@@ -1267,9 +1298,9 @@ begin
 
     -- Two-Wire Interface (TWI) ---------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_twi_enabled:
+    twi_enabled:
     if IO_TWI_EN generate
-      neorv32_twi_inst: entity neorv32.neorv32_twi
+      twi_inst: entity neorv32.neorv32_twi
       generic map (
         IO_TWI_FIFO => IO_TWI_FIFO
       )
@@ -1287,7 +1318,7 @@ begin
       );
     end generate;
 
-    neorv32_twi_disabled:
+    twi_disabled:
     if not IO_TWI_EN generate
       iodev_rsp(IODEV_TWI) <= rsp_terminate_c;
       twi_sda_o            <= '1';
@@ -1297,9 +1328,9 @@ begin
 
     -- Two-Wire Device (TWD) ------------------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_twd_enabled:
+    twd_enabled:
     if IO_TWD_EN generate
-      neorv32_twd_inst: entity neorv32.neorv32_twd
+      twd_inst: entity neorv32.neorv32_twd
       generic map (
         TWD_RX_FIFO => IO_TWD_RX_FIFO,
         TWD_TX_FIFO => IO_TWD_TX_FIFO
@@ -1317,7 +1348,7 @@ begin
       );
     end generate;
 
-    neorv32_twd_disabled:
+    twd_disabled:
     if not IO_TWD_EN generate
       iodev_rsp(IODEV_TWD) <= rsp_terminate_c;
       twd_sda_o            <= '1';
@@ -1326,9 +1357,9 @@ begin
 
     -- Pulse-Width Modulation Controller (PWM) ------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_pwm_enabled:
+    pwm_enabled:
     if io_pwm_en_c generate
-      neorv32_pwm_inst: entity neorv32.neorv32_pwm
+      pwm_inst: entity neorv32.neorv32_pwm
       generic map (
         NUM_CHANNELS => IO_PWM_NUM
       )
@@ -1342,7 +1373,7 @@ begin
       );
     end generate;
 
-    neorv32_pwm_disabled:
+    pwm_disabled:
     if not io_pwm_en_c generate
       iodev_rsp(IODEV_PWM) <= rsp_terminate_c;
       pwm_o                <= (others => '0');
@@ -1350,9 +1381,9 @@ begin
 
     -- True Random Number Generator (TRNG) ----------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_trng_enabled:
+    trng_enabled:
     if IO_TRNG_EN generate
-      neorv32_trng_inst: entity neorv32.neorv32_trng
+      trng_inst: entity neorv32.neorv32_trng
       generic map (
         TRNG_FIFO => IO_TRNG_FIFO,
         NUM_RO    => IO_TRNG_NUM_RO,
@@ -1368,7 +1399,7 @@ begin
       );
     end generate;
 
-    neorv32_trng_disabled:
+    trng_disabled:
     if not IO_TRNG_EN generate
       iodev_rsp(IODEV_TRNG) <= rsp_terminate_c;
       firq(FIRQ_TRNG)       <= '0';
@@ -1376,9 +1407,9 @@ begin
 
     -- Smart LED (WS2811/WS2812) Interface (NEOLED) -------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_neoled_enabled:
+    neoled_enabled:
     if IO_NEOLED_EN generate
-      neorv32_neoled_inst: entity neorv32.neorv32_neoled
+      neoled_inst: entity neorv32.neorv32_neoled
       generic map (
         FIFO_DEPTH => IO_NEOLED_TX_FIFO
       )
@@ -1393,7 +1424,7 @@ begin
       );
     end generate;
 
-    neorv32_neoled_disabled:
+    neoled_disabled:
     if not IO_NEOLED_EN generate
       iodev_rsp(IODEV_NEOLED) <= rsp_terminate_c;
       firq(FIRQ_NEOLED)       <= '0';
@@ -1402,9 +1433,9 @@ begin
 
     -- General Purpose Timer (GPTMR) ----------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_gptmr_enabled:
+    gptmr_enabled:
     if io_gptmr_en_c generate
-      neorv32_gptmr_inst: entity neorv32.neorv32_gptmr
+      gptmr_inst: entity neorv32.neorv32_gptmr
       generic map (
         NUM_SLICES => IO_GPTMR_NUM
       )
@@ -1418,7 +1449,7 @@ begin
       );
     end generate;
 
-    neorv32_gptmr_disabled:
+    gptmr_disabled:
     if not io_gptmr_en_c generate
       iodev_rsp(IODEV_GPTMR) <= rsp_terminate_c;
       firq(FIRQ_GPTMR)       <= '0';
@@ -1426,9 +1457,9 @@ begin
 
     -- 1-Wire Interface Controller (ONEWIRE) --------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_onewire_enabled:
+    onewire_enabled:
     if IO_ONEWIRE_EN generate
-      neorv32_onewire_inst: entity neorv32.neorv32_onewire
+      onewire_inst: entity neorv32.neorv32_onewire
       generic map (
         ONEWIRE_FIFO => IO_ONEWIRE_FIFO
       )
@@ -1444,7 +1475,7 @@ begin
       );
     end generate;
 
-    neorv32_onewire_disabled:
+    onewire_disabled:
     if not IO_ONEWIRE_EN generate
       iodev_rsp(IODEV_ONEWIRE) <= rsp_terminate_c;
       onewire_o                <= '1';
@@ -1453,9 +1484,9 @@ begin
 
     -- Stream Link Interface (SLINK) ----------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_slink_enabled:
+    slink_enabled:
     if IO_SLINK_EN generate
-      neorv32_slink_inst: entity neorv32.neorv32_slink
+      slink_inst: entity neorv32.neorv32_slink
       generic map (
         SLINK_RX_FIFO => IO_SLINK_RX_FIFO,
         SLINK_TX_FIFO => IO_SLINK_TX_FIFO
@@ -1479,7 +1510,7 @@ begin
       );
     end generate;
 
-    neorv32_slink_disabled:
+    slink_disabled:
     if not IO_SLINK_EN generate
       iodev_rsp(IODEV_SLINK) <= rsp_terminate_c;
       firq(FIRQ_SLINK)       <= '0';
@@ -1490,38 +1521,35 @@ begin
       slink_tx_lst_o         <= '0';
     end generate;
 
-    -- Execution Tracer (TRACER) --------------------------------------------------------------
+    -- Execution Trace Buffer (TRACEBUF) ------------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_tracer_enabled:
-    if IO_TRACER_EN generate
-      neorv32_tracer_inst: entity neorv32.neorv32_tracer
+    tracebuf_enabled:
+    if IO_TRACEBUF_EN generate
+      tracebuf_inst: entity neorv32.neorv32_tracebuf
       generic map (
-        TRACE_DEPTH   => IO_TRACER_BUFFER,
-        DUAL_CORE_EN  => DUAL_CORE_EN,
-        SIM_LOG_EN    => IO_TRACER_SIMLOG_EN,
-        SIM_LOG_FILE0 => "neorv32.tracer0.log",
-        SIM_LOG_FILE1 => "neorv32.tracer1.log"
+        DUAL_CORE_EN => DUAL_CORE_EN,
+        TRACE_DEPTH  => IO_TRACEBUF_DEPTH
       )
       port map (
         clk_i     => clk_i,
         rstn_i    => rstn_sys,
-        trace0_i  => cpu_trace(cpu_trace'left),
-        trace1_i  => cpu_trace(cpu_trace'right),
-        bus_req_i => iodev_req(IODEV_TRACER),
-        bus_rsp_o => iodev_rsp(IODEV_TRACER),
-        irq_o     => firq(FIRQ_TRACER)
+        trace0_i  => cpu_trace(cpu_trace'low),
+        trace1_i  => cpu_trace(cpu_trace'high),
+        bus_req_i => iodev_req(IODEV_TRACEBUF),
+        bus_rsp_o => iodev_rsp(IODEV_TRACEBUF),
+        irq_o     => firq(FIRQ_TRACEBUF)
       );
     end generate;
 
-    neorv32_tracer_disabled:
-    if not IO_TRACER_EN generate
-      iodev_rsp(IODEV_TRACER) <= rsp_terminate_c;
-      firq(FIRQ_TRACER)       <= '0';
+    tracebuf_disabled:
+    if not IO_TRACEBUF_EN generate
+      iodev_rsp(IODEV_TRACEBUF) <= rsp_terminate_c;
+      firq(FIRQ_TRACEBUF)       <= '0';
     end generate;
 
     -- System Configuration Information Memory (SYSINFO) --------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_sysinfo_inst: entity neorv32.neorv32_sysinfo
+    sysinfo_inst: entity neorv32.neorv32_sysinfo
     generic map (
       BUS_TMO_INT       => int_bus_tmo_c,
       BUS_TMO_EXT       => XBUS_TIMEOUT,
@@ -1539,7 +1567,9 @@ begin
       DCACHE_EN         => DCACHE_EN,
       DCACHE_NUM_BLOCKS => DCACHE_NUM_BLOCKS,
       CACHE_BLOCK_SIZE  => CACHE_BLOCK_SIZE,
-      CACHE_BURSTS_EN   => CACHE_BURSTS_EN,
+      CACHE_BURSTS_EN   => bursts_en_c,
+      CACHE_UC_BASE     => CACHE_UC_BASE(31 downto 28),
+      SMC_EN            => SMC_EN,
       XBUS_EN           => XBUS_EN,
       OCD_EN            => OCD_EN,
       OCD_AUTH          => ocd_auth_en_c,
@@ -1560,7 +1590,7 @@ begin
       IO_ONEWIRE_EN     => IO_ONEWIRE_EN,
       IO_DMA_EN         => IO_DMA_EN,
       IO_SLINK_EN       => IO_SLINK_EN,
-      IO_TRACER_EN      => IO_TRACER_EN
+      IO_TRACEBUF_EN    => IO_TRACEBUF_EN
     )
     port map (
       clk_i     => clk_i,
@@ -1575,12 +1605,12 @@ begin
   -- On-Chip Debugger Complex
   -- **************************************************************************************************************************
 
-  neorv32_ocd_enabled:
+  ocd_enabled:
   if OCD_EN generate
 
     -- On-Chip Debugger - Debug Transport Module (DTM) ----------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_debug_dtm_inst: entity neorv32.neorv32_debug_dtm
+    debug_dtm_inst: entity neorv32.neorv32_debug_dtm
     generic map (
       IDCODE_VERSION => (others => '0'), -- yet unused
       IDCODE_PARTID  => (others => '0'), -- yet unused
@@ -1599,7 +1629,7 @@ begin
 
     -- On-Chip Debugger - Debug Module (DM) ---------------------------------------------------
     -- -------------------------------------------------------------------------------------------
-    neorv32_debug_dm_inst: entity neorv32.neorv32_debug_dm
+    debug_dm_inst: entity neorv32.neorv32_debug_dm
     generic map (
       NUM_HARTS     => num_cores_c,
       AUTHENTICATOR => ocd_auth_en_c
@@ -1617,7 +1647,7 @@ begin
 
   end generate; -- /neorv32_ocd_enabled
 
-  neorv32_debug_ocd_disabled:
+  ocd_disabled:
   if not OCD_EN generate
     iodev_rsp(IODEV_OCD) <= rsp_terminate_c;
     dmi_req              <= dmi_req_terminate_c;
@@ -1627,4 +1657,4 @@ begin
     dci_haltreq          <= (others => '0');
   end generate;
 
-end neorv32_top_rtl;
+end architecture;

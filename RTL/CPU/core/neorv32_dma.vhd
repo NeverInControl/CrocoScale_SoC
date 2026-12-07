@@ -3,7 +3,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2025 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -28,7 +28,7 @@ entity neorv32_dma is
     dma_rsp_i : in  bus_rsp_t;  -- DMA response
     irq_o     : out std_ulogic  -- transfer done interrupt
   );
-end neorv32_dma;
+end entity;
 
 architecture neorv32_dma_rtl of neorv32_dma is
 
@@ -56,12 +56,6 @@ architecture neorv32_dma_rtl of neorv32_dma is
   constant ctrl_done_c   : natural := 30; -- r/-: transfer has completed
   constant ctrl_busy_c   : natural := 31; -- r/-: DMA transfer in progress
 
-  -- replicate byte 4 times --
-  function rep4_f(b : std_ulogic_vector(7 downto 0)) return std_ulogic_vector is
-  begin
-    return b & b & b & b;
-  end function rep4_f;
-
   -- one-hot encoding --
   function onehot_f(sel : std_ulogic_vector(1 downto 0)) return std_ulogic_vector is
     variable res_v : std_ulogic_vector(3 downto 0);
@@ -73,7 +67,11 @@ architecture neorv32_dma_rtl of neorv32_dma is
       when others  => res_v := "1000";
     end case;
     return res_v;
-  end function onehot_f;
+  end function;
+
+  -- host bus interface --
+  signal bus_ack, bus_rden : std_ulogic;
+  signal bus_rdata : std_ulogic_vector(31 downto 0);
 
   -- control and status register --
   type ctrl_t is record
@@ -119,44 +117,58 @@ begin
 
   -- Control and Status Register ------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  ctrl_access: process(rstn_i, clk_i)
+  bus_handshake: process(clk_i)
+  begin
+    if rising_edge(clk_i) then
+      bus_ack  <= bus_req_i.stb;
+      bus_rden <= bus_req_i.stb and (not bus_req_i.rw);
+    end if;
+  end process;
+
+  -- write access --
+  ctrl_write: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      bus_rsp_o   <= rsp_terminate_c;
       ctrl.enable <= '0';
       ctrl.start  <= '0';
       ctrl.err    <= '0';
       ctrl.done   <= '0';
     elsif rising_edge(clk_i) then
-      -- bus handshake --
-      bus_rsp_o.ack  <= bus_req_i.stb;
-      bus_rsp_o.err  <= '0';
-      bus_rsp_o.data <= (others => '0');
       -- defaults --
       ctrl.start <= '0';
       ctrl.err   <= ctrl.enable and (ctrl.err  or engine.err);
       ctrl.done  <= ctrl.enable and (ctrl.done or engine.done);
-      -- bus access --
-      if (bus_req_i.stb = '1') and (bus_req_i.addr(2) = '0') then
-        if (bus_req_i.rw = '1') then -- write access
-          ctrl.enable <= bus_req_i.data(ctrl_en_c);
-          ctrl.start  <= bus_req_i.data(ctrl_start_c);
-          if (bus_req_i.data(ctrl_start_c) = '1') or (bus_req_i.data(ctrl_ack_c) = '1') then -- write 1 to clear
-            ctrl.err  <= '0';
-            ctrl.done <= '0';
-          end if;
-        else -- read access
-          bus_rsp_o.data(ctrl_en_c)     <= ctrl.enable;
-          bus_rsp_o.data(ctrl_fifo3_c downto ctrl_fifo0_c) <= std_ulogic_vector(to_unsigned(log2_fifo_size_c, 4));
-          bus_rsp_o.data(ctrl_dempty_c) <= not fifo.avail;
-          bus_rsp_o.data(ctrl_dfull_c)  <= not fifo.free;
-          bus_rsp_o.data(ctrl_error_c)  <= ctrl.err;
-          bus_rsp_o.data(ctrl_done_c)   <= ctrl.done;
-          bus_rsp_o.data(ctrl_busy_c)   <= engine.run;
+      -- write access --
+      if (bus_req_i.stb = '1') and (bus_req_i.rw = '1') and (bus_req_i.addr(2) = '0') then
+        ctrl.enable <= bus_req_i.data(ctrl_en_c);
+        ctrl.start  <= bus_req_i.data(ctrl_start_c);
+        if (bus_req_i.data(ctrl_start_c) = '1') or (bus_req_i.data(ctrl_ack_c) = '1') then -- write 1 to clear
+          ctrl.err  <= '0';
+          ctrl.done <= '0';
         end if;
       end if;
     end if;
-  end process ctrl_access;
+  end process;
+
+  -- read access (asynchronous) --
+  ctrl_read: process(bus_rden, bus_req_i.addr, ctrl, fifo, engine)
+  begin
+    bus_rdata <= (others => '0');
+    if (bus_rden = '1') and (bus_req_i.addr(2) = '0') then -- output gating
+      bus_rdata(ctrl_en_c)                        <= ctrl.enable;
+      bus_rdata(ctrl_fifo3_c downto ctrl_fifo0_c) <= std_ulogic_vector(to_unsigned(log2_fifo_size_c, 4));
+      bus_rdata(ctrl_dempty_c)                    <= not fifo.avail;
+      bus_rdata(ctrl_dfull_c)                     <= not fifo.free;
+      bus_rdata(ctrl_error_c)                     <= ctrl.err;
+      bus_rdata(ctrl_done_c)                      <= ctrl.done;
+      bus_rdata(ctrl_busy_c)                      <= engine.run;
+    end if;
+  end process;
+
+  -- bus response --
+  bus_rsp_o.ack  <= bus_ack;
+  bus_rsp_o.err  <= '0'; -- no access errors supported
+  bus_rsp_o.data <= bus_rdata;
 
   -- transfer-done interrupt --
   irq_o <= ctrl.done;
@@ -168,13 +180,15 @@ begin
   generic map (
     AWIDTH  => log2_fifo_size_c,
     DWIDTH  => 32,
-    OUTGATE => false
+    OUTGATE => false,
+    ASYNCRD => false
   )
   port map (
     -- global control --
     clk_i   => clk_i,
     rstn_i  => rstn_i,
     clear_i => fifo.clr,
+    level_o => open,
     -- write port --
     wdata_i => bus_req_i.data,
     we_i    => fifo.we,
@@ -298,7 +312,7 @@ begin
 
       end case;
     end if;
-  end process bus_engine;
+  end process;
 
 
   -- Address Increment ----------------------------------------------------------------------
@@ -317,12 +331,13 @@ begin
       when "11"   => dst_add <= to_unsigned(4, 32); -- incrementing word
       when others => dst_add <= to_unsigned(0, 32); -- constant byte/word
     end case;
-  end process address_inc;
+  end process;
 
 
   -- Input Data Alignment -------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   src_align: process(rstn_i, clk_i)
+    variable byte_v : std_ulogic_vector(7 downto 0);
   begin
     if (rstn_i = '0') then
       data_buf <= (others => '0');
@@ -330,17 +345,22 @@ begin
       if (engine.state = S_READ_RSP) then
         if (engine.src_type(0) = '0') then -- byte
           case engine.src_addr(1 downto 0) is
-            when "00"   => data_buf <= rep4_f(dma_rsp_i.data( 7 downto  0));
-            when "01"   => data_buf <= rep4_f(dma_rsp_i.data(15 downto  8));
-            when "10"   => data_buf <= rep4_f(dma_rsp_i.data(23 downto 16));
-            when others => data_buf <= rep4_f(dma_rsp_i.data(31 downto 24));
+            when "00"   => byte_v := dma_rsp_i.data( 7 downto  0);
+            when "01"   => byte_v := dma_rsp_i.data(15 downto  8);
+            when "10"   => byte_v := dma_rsp_i.data(23 downto 16);
+            when others => byte_v := dma_rsp_i.data(31 downto 24);
           end case;
+          if (engine.dst_type(0) = '1') then -- to word
+            data_buf <= x"000000" & byte_v;
+          else -- to byte
+            data_buf <= byte_v & byte_v & byte_v & byte_v;
+          end if;
         else -- word
           data_buf <= dma_rsp_i.data;
         end if;
       end if;
     end if;
-  end process src_align;
+  end process;
 
 
   -- Bus Output Control ---------------------------------------------------------------------
@@ -388,7 +408,6 @@ begin
     if (engine.state = S_READ_REQ) or (engine.state = S_WRITE_REQ) then
       dma_req_o.stb <= '1';
     end if;
-  end process bus_control;
+  end process;
 
-
-end neorv32_dma_rtl;
+end architecture;

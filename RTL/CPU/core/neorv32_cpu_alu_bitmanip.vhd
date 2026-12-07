@@ -4,6 +4,7 @@
 -- Supported sub-extensions:                                                        --
 -- + Zba:  Address-generation instructions                                          --
 -- + Zbb:  Basic bit-manipulation instructions                                      --
+-- + Zbc:  Carry-less multiplication instructions                                   --
 -- + Zbs:  Single-bit instructions                                                  --
 -- + Zbkb: Bit-manipulation instructions for cryptography                           --
 -- + Zbkc: Carry-less multiplication instructions for cryptography                  --
@@ -12,7 +13,7 @@
 -- -------------------------------------------------------------------------------- --
 -- The NEORV32 RISC-V Processor - https://github.com/stnolting/neorv32              --
 -- Copyright (c) NEORV32 contributors.                                              --
--- Copyright (c) 2020 - 2026 Stephan Nolting. All rights reserved.                  --
+-- Copyright (c) Stephan Nolting. All rights reserved.                              --
 -- Licensed under the BSD-3-Clause license, see LICENSE for details.                --
 -- SPDX-License-Identifier: BSD-3-Clause                                            --
 -- ================================================================================ --
@@ -29,6 +30,7 @@ entity neorv32_cpu_alu_bitmanip is
     FAST_SHIFT : boolean; -- use barrel shifter for shift operations
     ZBA        : boolean; -- address-generation instructions
     ZBB        : boolean; -- basic bit-manipulation instructions
+    ZBC        : boolean; -- carry-less multiplication instructions
     ZBKC       : boolean; -- carry-less multiplication instructions for cryptography
     ZBKB       : boolean; -- bit-manipulation instructions for cryptography
     ZBKX       : boolean; -- crossbar permutation instructions for cryptography
@@ -48,7 +50,7 @@ entity neorv32_cpu_alu_bitmanip is
     res_o   : out std_ulogic_vector(31 downto 0); -- operation result
     valid_o : out std_ulogic                      -- data output valid
   );
-end neorv32_cpu_alu_bitmanip;
+end entity;
 
 architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
 
@@ -57,7 +59,7 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
     variable cnt_v : natural range 0 to input'length;
   begin
     cnt_v := 0;
-    for i in input'length-1 downto 0 loop
+    for i in input'range loop
       if (input(i) = '0') then
         cnt_v := cnt_v + 1;
       else
@@ -65,20 +67,20 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
       end if;
     end loop;
     return cnt_v;
-  end function leading_zeros_f;
+  end function;
 
   -- population count (number of set bits) --
   function popcount_f(input : std_ulogic_vector) return natural is
     variable cnt_v : natural range 0 to input'length;
   begin
     cnt_v := 0;
-    for i in 0 to input'length-1 loop
+    for i in input'range loop
       if (input(i) = '1') then
         cnt_v := cnt_v + 1;
       end if;
     end loop;
     return cnt_v;
-  end function popcount_f;
+  end function;
 
   -- byte-wise vector look-up --
   function xperm8_f(vec : std_ulogic_vector(31 downto 0); sel : std_ulogic_vector(7 downto 0)) return std_ulogic_vector is
@@ -95,7 +97,7 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
       end case;
     end if;
     return res_v;
-  end function xperm8_f;
+  end function;
 
   -- nibble-wise vector look-up --
   function xperm4_f(vec : std_ulogic_vector(31 downto 0); sel : std_ulogic_vector(3 downto 0)) return std_ulogic_vector is
@@ -116,35 +118,36 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
       end case;
     end if;
     return res_v;
-  end function xperm4_f;
+  end function;
 
   -- instruction select (one-hot) --
-  constant op_andn_c  : natural := 0;  -- logic with negate
-  constant op_orn_c   : natural := 1;  -- logic with negate
-  constant op_xnor_c  : natural := 2;  -- logic with negate
-  constant op_cz_c    : natural := 3;  -- count leading/trailing zeros
-  constant op_cpop_c  : natural := 4;  -- count population
-  constant op_max_c   : natural := 5;  -- signed/unsigned minimum/maximum
-  constant op_sext_c  : natural := 6;  -- sign extension
-  constant op_zexth_c : natural := 7;  -- zero extension
-  constant op_rot_c   : natural := 8;  -- bit-wise rotation
-  constant op_orcb_c  : natural := 9;  -- or-combine
-  constant op_rev8_c  : natural := 10; -- byte-reverse
-  constant op_shadd_c : natural := 11; -- shifted-add
-  constant op_bclr_c  : natural := 12; -- single bit clear
-  constant op_bext_c  : natural := 13; -- single bit extract
-  constant op_binv_c  : natural := 14; -- single bit invert
-  constant op_bset_c  : natural := 15; -- single bit set
-  constant op_pack_c  : natural := 16; -- pack bytes/halves
-  constant op_zip_c   : natural := 17; -- (de)interleave
-  constant op_brev8_c : natural := 18; -- byte-wise bit-reverse
-  constant op_clmul_c : natural := 19; -- carry-less multiplication
-  constant op_xperm_c : natural := 20; -- crossbar permutation
-  constant op_width_c : natural := 21;
+  constant op_andn_c   : natural := 0;  -- logic with negate
+  constant op_orn_c    : natural := 1;  -- logic with negate
+  constant op_xnor_c   : natural := 2;  -- logic with negate
+  constant op_cz_c     : natural := 3;  -- count leading/trailing zeros
+  constant op_cpop_c   : natural := 4;  -- count population
+  constant op_max_c    : natural := 5;  -- signed/unsigned minimum/maximum
+  constant op_sext_c   : natural := 6;  -- sign extension
+  constant op_zexth_c  : natural := 7;  -- zero extension
+  constant op_rot_c    : natural := 8;  -- bit-wise rotation
+  constant op_orcb_c   : natural := 9;  -- or-combine
+  constant op_rev8_c   : natural := 10; -- byte-reverse
+  constant op_shadd_c  : natural := 11; -- shifted-add
+  constant op_bclr_c   : natural := 12; -- single bit clear
+  constant op_bext_c   : natural := 13; -- single bit extract
+  constant op_binv_c   : natural := 14; -- single bit invert
+  constant op_bset_c   : natural := 15; -- single bit set
+  constant op_pack_c   : natural := 16; -- pack bytes/halves
+  constant op_zip_c    : natural := 17; -- (de)interleave
+  constant op_brev8_c  : natural := 18; -- byte-wise bit-reverse
+  constant op_clmul_c  : natural := 19; -- carry-less multiplication
+  constant op_clmulr_c : natural := 20; -- reversed carry-less multiplication
+  constant op_xperm_c  : natural := 21; -- crossbar permutation
+  constant op_width_c  : natural := 22;
 
   -- controller --
-  type ctrl_state_t is (S_IDLE, S_START, S_BUSY);
-  signal ctrl_state : ctrl_state_t;
+  type state_t is (S_IDLE, S_START, S_BUSY);
+  signal state      : state_t;
   signal valid_cmd  : std_ulogic;
   signal cmd        : std_ulogic_vector(op_width_c-1 downto 0);
   signal valid      : std_ulogic;
@@ -155,26 +158,20 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
   signal sha_reg  : std_ulogic_vector(4 downto 0);
   signal less_reg : std_ulogic;
 
-  -- serial shifter --
-  type shifter_t is record
-    start   : std_ulogic;
-    run     : std_ulogic;
-    nxt     : std_ulogic;
-    bcnt    : std_ulogic_vector(5 downto 0); -- bit counter
-    cnt     : std_ulogic_vector(5 downto 0); -- iteration counter
-    cnt_max : std_ulogic_vector(5 downto 0);
-    sreg    : std_ulogic_vector(31 downto 0);
-  end record;
-  signal shifter : shifter_t;
-
   -- serial carry-less multiplier --
-  type clmul_t is record
-    start : std_ulogic;
-    run   : std_ulogic;
-    cnt   : std_ulogic_vector(5 downto 0);
-    res   : std_ulogic_vector(63 downto 0);
-  end record;
-  signal clmul : clmul_t;
+  signal clmul_start : std_ulogic;
+  signal clmul_run   : std_ulogic;
+  signal clmul_cnt   : std_ulogic_vector(5 downto 0);
+  signal clmul_res   : std_ulogic_vector(63 downto 0);
+
+  -- serial shifter --
+  signal shifter_start   : std_ulogic;
+  signal shifter_run     : std_ulogic;
+  signal shifter_nxt     : std_ulogic;
+  signal shifter_bcnt    : std_ulogic_vector(5 downto 0); -- bit counter
+  signal shifter_cnt     : std_ulogic_vector(5 downto 0); -- iteration counter
+  signal shifter_cnt_max : std_ulogic_vector(5 downto 0);
+  signal shifter_sreg    : std_ulogic_vector(31 downto 0);
 
   -- barrel shifter --
   type bs_level_t is array (5 downto 0) of std_ulogic_vector(31 downto 0);
@@ -182,9 +179,9 @@ architecture neorv32_cpu_alu_bitmanip_rtl of neorv32_cpu_alu_bitmanip is
   signal bs_shift : std_ulogic_vector(4 downto 0);
 
   -- operation/intermediate results --
-  type res_t is array (0 to op_width_c-1) of std_ulogic_vector(31 downto 0);
-  signal res_int, res_out : res_t;
-  signal xperm4_res, xperm8_res, adder_res, one_hot_res, zip_res, unzip_res : std_ulogic_vector(31 downto 0);
+  type res_t is array (op_width_c-1 downto 0) of std_ulogic_vector(31 downto 0);
+  signal res_int, res : res_t;
+  signal xperm4_res, xperm8_res, adder_res, one_hot_res, zip_res, unzip_res, res_out : std_ulogic_vector(31 downto 0);
 
 begin
 
@@ -194,12 +191,12 @@ begin
   cmd(op_andn_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0100000") and (ctrl_i.ir_funct3 = "111") else '0'; -- ANDN
   cmd(op_orn_c)   <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0100000") and (ctrl_i.ir_funct3 = "110") else '0'; -- ORN
   cmd(op_xnor_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0100000") and (ctrl_i.ir_funct3 = "100") else '0'; -- XORN
-  cmd(op_max_c)   <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0000101") and (ctrl_i.ir_funct3(2) = '1') else '0'; -- MAX[U], MIN[U]
-  cmd(op_zexth_c) <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12 = "000010000000") and (ctrl_i.ir_funct3 = "100") else '0'; -- ZEXT.H
-  cmd(op_orcb_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "001010000111") and (ctrl_i.ir_funct3 = "101") else '0'; -- ORC.B
-  cmd(op_cz_c)    <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12(11 downto 1) = "01100000000") and (ctrl_i.ir_funct3 = "001") else '0'; -- CLZ, CTZ
-  cmd(op_cpop_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "011000000010") and (ctrl_i.ir_funct3 = "001") else '0'; -- CPOP
-  cmd(op_sext_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12(11 downto 1) = "01100000010") and (ctrl_i.ir_funct3 = "001") else '0';
+  cmd(op_max_c)   <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0000101") and (ctrl_i.ir_funct3(2) = '1') else '0'; -- MAX[U], MIN[U]
+  cmd(op_zexth_c) <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12 = "000010000000") and (ctrl_i.ir_funct3 = "100") else '0'; -- ZEXT.H
+  cmd(op_orcb_c)  <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "001010000111") and (ctrl_i.ir_funct3 = "101") else '0'; -- ORC.B
+  cmd(op_cz_c)    <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12(11 downto 1) = "01100000000") and (ctrl_i.ir_funct3 = "001") else '0'; -- CLZ, CTZ
+  cmd(op_cpop_c)  <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "011000000010") and (ctrl_i.ir_funct3 = "001") else '0'; -- CPOP
+  cmd(op_sext_c)  <= '1' when  ZBB          and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12(11 downto 1) = "01100000010") and (ctrl_i.ir_funct3 = "001") else '0';
   cmd(op_rev8_c)  <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "011010011000") and (ctrl_i.ir_funct3 = "101") else '0';
   cmd(op_rot_c)   <= '1' when (ZBB or ZBKB) and (ctrl_i.ir_funct12(11 downto 5) = "0110000") and (((ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct3 = "001")) or (ctrl_i.ir_funct3 = "101")) else '0'; -- ROL, ROR[I]
 
@@ -217,13 +214,14 @@ begin
   cmd(op_zip_c)   <= '1' when ZBKB and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "000010001111") and ((ctrl_i.ir_funct3 = "001") or (ctrl_i.ir_funct3 = "101")) else '0'; -- [UN]ZIP
   cmd(op_brev8_c) <= '1' when ZBKB and (ctrl_i.ir_opcode(5) = '0') and (ctrl_i.ir_funct12 = "011010000111") and (ctrl_i.ir_funct3 = "101") else '0'; -- BREV8
 
-  -- Zbkc - Carry-less multiplication instructions --
-  cmd(op_clmul_c) <= '1' when ZBKC and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0000101") and (ctrl_i.ir_funct3(2) = '0') and (ctrl_i.ir_funct3(0) = '1') else '0'; -- CLMUL[H]
+  -- Zbc / Zbkc - Carry-less multiplication instructions --
+  cmd(op_clmul_c)  <= '1' when (ZBC or ZBKC) and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0000101") and (ctrl_i.ir_funct3(2) = '0') and (ctrl_i.ir_funct3(0) = '1') else '0'; -- CLMUL[H]
+  cmd(op_clmulr_c) <= '1' when  ZBC          and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0000101") and (ctrl_i.ir_funct3 = "010") else '0'; -- CLMULR
 
   -- Zbkx - Crossbar permutations --
   cmd(op_xperm_c) <= '1' when ZBKX and (ctrl_i.ir_opcode(5) = '1') and (ctrl_i.ir_funct12(11 downto 5) = "0010100") and ((ctrl_i.ir_funct3 = "100") or (ctrl_i.ir_funct3 = "010")) else '0'; -- XPERM[4/8]
 
-  -- Valid Instruction? --
+  -- Valid instruction? --
   valid_cmd <= '1' when (ctrl_i.alu_cp_alu = '1') and (or_reduce_f(cmd) = '1') else '0';
 
 
@@ -232,154 +230,156 @@ begin
   controller: process(rstn_i, clk_i)
   begin
     if (rstn_i = '0') then
-      ctrl_state    <= S_IDLE;
-      rs1_reg       <= (others => '0');
-      rs2_reg       <= (others => '0');
-      sha_reg       <= (others => '0');
-      less_reg      <= '0';
-      shifter.start <= '0';
-      clmul.start   <= '0';
+      state         <= S_IDLE;
+      shifter_start <= '0';
+      clmul_start   <= '0';
       valid         <= '0';
     elsif rising_edge(clk_i) then
       -- defaults --
-      shifter.start <= '0';
-      clmul.start   <= '0';
+      shifter_start <= '0';
+      clmul_start   <= '0';
       valid         <= '0';
+      -- fsm --
+      case state is
 
-      -- operand gating / buffering --
-      if (valid_cmd = '1') then
+        -- wait for operation trigger --
+        when S_IDLE =>
+          if (valid_cmd = '1') then
+            if (not FAST_SHIFT) and ((cmd(op_cz_c) or cmd(op_cpop_c) or cmd(op_rot_c)) = '1') then -- multi-cycle shift operation
+              shifter_start <= '1';
+              state         <= S_START;
+            elsif (cmd(op_clmul_c) = '1') or (cmd(op_clmulr_c) = '1') then -- multi-cycle carry-less multiplication operation
+              clmul_start <= '1';
+              state       <= S_START;
+            else
+              valid <= '1';
+            end if;
+          end if;
+
+        -- one cycle delay to start iterative operation --
+        when S_START =>
+          state <= S_BUSY;
+
+        -- wait for multi-cycle operation to complete --
+        when S_BUSY =>
+          if ((shifter_run = '0') and (clmul_run = '0')) or (ctrl_i.cpu_trap = '1') then -- abort on trap
+            valid <= '1';
+            state <= S_IDLE;
+          end if;
+
+      end case;
+    end if;
+  end process;
+
+  -- operand gating / buffering --
+  op_buf: process(clk_i)
+  begin
+    if rising_edge(clk_i) then
+      if (ctrl_i.alu_cp_alu = '1') then
         less_reg <= less_i;
         rs1_reg  <= rs1_i;
         rs2_reg  <= rs2_i;
         sha_reg  <= shamt_i;
       end if;
-
-      -- fsm --
-      case ctrl_state is
-
-        when S_IDLE => -- wait for operation trigger
-        -- ------------------------------------------------------------
-          if (valid_cmd = '1') then
-            if (not FAST_SHIFT) and ((cmd(op_cz_c) or cmd(op_cpop_c) or cmd(op_rot_c)) = '1') then -- multi-cycle shift operation
-              shifter.start <= '1';
-              ctrl_state    <= S_START;
-            elsif (cmd(op_clmul_c) = '1') then -- multi-cycle carry-less multiplication operation
-              clmul.start <= '1';
-              ctrl_state  <= S_START;
-            else
-              valid      <= '1';
-              ctrl_state <= S_IDLE;
-            end if;
-          end if;
-
-        when S_START => -- one cycle delay to start iterative operation
-        -- ------------------------------------------------------------
-          ctrl_state <= S_BUSY;
-
-        when others => -- S_BUSY: wait for multi-cycle operation to finish
-        -- ------------------------------------------------------------
-          if ((shifter.run = '0') and (clmul.run = '0')) or (ctrl_i.cpu_trap = '1') then -- abort on trap
-            valid      <= '1';
-            ctrl_state <= S_IDLE;
-          end if;
-
-      end case;
     end if;
-  end process controller;
+  end process;
 
 
-  -- Shifter Function Core (iterative: small but slow) --------------------------------------
+  -- Serial Shifter (small but slow) --------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   serial_shifter:
   if not FAST_SHIFT generate
 
-    serial_shifter_core: process(rstn_i, clk_i)
+    serial_shifter_core: process(clk_i)
     begin
-      if (rstn_i = '0') then
-        shifter.cnt     <= (others => '0');
-        shifter.sreg    <= (others => '0');
-        shifter.cnt_max <= (others => '0');
-        shifter.bcnt    <= (others => '0');
-      elsif rising_edge(clk_i) then
-        if (shifter.start = '1') then -- trigger new shift
-          shifter.cnt  <= (others => '0');
-          shifter.sreg <= rs1_reg;
+      if rising_edge(clk_i) then
+        if (shifter_start = '1') then -- trigger new shift
+          shifter_cnt  <= (others => '0');
+          shifter_sreg <= rs1_reg;
           if (cmd(op_cpop_c) = '1') then -- population count
-            shifter.cnt_max <= std_ulogic_vector(to_unsigned(32, shifter.cnt_max'length));
+            shifter_cnt_max <= std_ulogic_vector(to_unsigned(32, 6));
           else
-            shifter.cnt_max <= '0' & shamt_i;
+            shifter_cnt_max <= '0' & shamt_i;
           end if;
-          shifter.bcnt <= (others => '0');
-        elsif (shifter.run = '1') then
+          shifter_bcnt <= (others => '0');
+        elsif (state = S_BUSY) and (shifter_run = '1') then
           if ((cmd(op_rot_c) = '1') and (ctrl_i.ir_funct3(2) = '0')) or -- rol
-             ((cmd(op_cz_c) = '1') and (ctrl_i.ir_funct12(0) = '0')) then -- ctz
-            shifter.sreg <= shifter.sreg(shifter.sreg'left-1 downto 0) & shifter.nxt; -- left-shift
+             ((cmd(op_cz_c) = '1') and (ctrl_i.ir_funct12(0) = '0')) then -- clz
+            shifter_sreg <= shifter_sreg(shifter_sreg'left-1 downto 0) & shifter_nxt; -- left-shift
           else
-            shifter.sreg <= shifter.nxt & shifter.sreg(shifter.sreg'left downto 1); -- right-shift
+            shifter_sreg <= shifter_nxt & shifter_sreg(shifter_sreg'left downto 1); -- right-shift
           end if;
-          shifter.cnt <= std_ulogic_vector(unsigned(shifter.cnt) + 1); -- iteration counter
-          if (shifter.sreg(0) = '1') then
-            shifter.bcnt <= std_ulogic_vector(unsigned(shifter.bcnt) + 1); -- set-bits counter
+          shifter_cnt <= std_ulogic_vector(unsigned(shifter_cnt) + 1); -- iteration counter
+          if (shifter_sreg(0) = '1') then
+            shifter_bcnt <= std_ulogic_vector(unsigned(shifter_bcnt) + 1); -- set-bits counter
           end if;
         end if;
       end if;
-    end process serial_shifter_core;
+    end process;
 
     -- shifted-in bit --
-    shifter.nxt <= '1' when (cmd(op_cz_c) = '1') else -- count zeros
-                   shifter.sreg(0) when (ctrl_i.ir_funct3(2) = '1') else -- right shift
-                   shifter.sreg(31); -- left shift
+    shifter_nxt <= '1' when (cmd(op_cz_c) = '1') else -- count zeros
+                   shifter_sreg(0) when (ctrl_i.ir_funct3(2) = '1') else -- right shift
+                   shifter_sreg(31); -- left shift
 
     -- run control --
-    serial_shifter_ctrl: process(cmd, ctrl_i, shifter)
+    serial_shifter_ctrl: process(cmd, ctrl_i, shifter_sreg, shifter_cnt, shifter_cnt_max)
     begin
       -- keep shifting until all bits are processed --
       if (cmd(op_cz_c) = '1') then -- count zeros
         if (ctrl_i.ir_funct12(0) = '0') then -- leading zeros
-          shifter.run <= not shifter.sreg(31);
+          shifter_run <= not shifter_sreg(31);
         else -- trailing zeros
-          shifter.run <= not shifter.sreg(0);
+          shifter_run <= not shifter_sreg(0);
         end if;
       else -- population count / rotate
-        if (shifter.cnt = shifter.cnt_max) then
-          shifter.run <= '0';
+        if (shifter_cnt = shifter_cnt_max) then
+          shifter_run <= '0';
         else
-          shifter.run <= '1';
+          shifter_run <= '1';
         end if;
       end if;
-    end process serial_shifter_ctrl;
+    end process;
 
   end generate;
 
 
-  -- Shifter Function Core (parallel: fast but large) ---------------------------------------
+  -- Parallel Shifter (fast but large) ------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   barrel_shifter:
   if FAST_SHIFT generate
 
-    -- rotator input layer: convert left-rotates to right-rotates (rotate by 32 - N positions) --
+    -- shifter input layer: convert left-rotates to right-rotates (rotate by 32-N positions) --
     bs_shift <= std_ulogic_vector(unsigned(not sha_reg) + 1) when (ctrl_i.ir_funct3(2) = '0') else sha_reg;
 
-    -- rotator mux layers: right-rotates only --
+    -- shifter mux layers: right-rotates only --
     bs_level(0) <= rs1_reg;
     barrel_shifter_core:
     for i in 0 to 4 generate
       bs_level(i+1)(31 downto 32-(2**i))    <= bs_level(i)((2**i)-1 downto 0) when (bs_shift(i) = '1') else bs_level(i)(31 downto 32-(2**i));
       bs_level(i+1)((32-(2**i))-1 downto 0) <= bs_level(i)(31 downto 2**i)    when (bs_shift(i) = '1') else bs_level(i)((32-(2**i))-1 downto 0);
     end generate;
-    shifter.sreg <= bs_level(bs_level'left); -- rol/ror[i]
+    shifter_sreg <= bs_level(bs_level'left); -- rol/ror[i]
 
     -- population count --
-    shifter.bcnt <= std_ulogic_vector(to_unsigned(popcount_f(rs1_reg), shifter.bcnt'length)); -- cpop
+    shifter_bcnt <= std_ulogic_vector(to_unsigned(popcount_f(rs1_reg), 6)); -- cpop
 
     -- count leading/trailing zeros --
-    shifter.cnt <= std_ulogic_vector(to_unsigned(leading_zeros_f(rs1_reg), shifter.cnt'length)) when (ctrl_i.ir_funct12(0) = '0') else -- clz
-                   std_ulogic_vector(to_unsigned(leading_zeros_f(bit_rev_f(rs1_reg)), shifter.cnt'length)); -- ctz
+    count_zeros: process(ctrl_i.ir_funct12, rs1_reg)
+      variable tmp_v : std_ulogic_vector(31 downto 0);
+    begin
+      if (ctrl_i.ir_funct12(0) = '0') then -- clz
+        tmp_v := rs1_reg;
+      else -- ctz
+        tmp_v := bit_rev_f(rs1_reg);
+      end if;
+      shifter_cnt <= std_ulogic_vector(to_unsigned(leading_zeros_f(tmp_v), 6));
+    end process;
 
     -- unused --
-    shifter.run     <= '0';
-    shifter.nxt     <= '0';
-    shifter.cnt_max <= (others => '0');
+    shifter_run     <= '0';
+    shifter_nxt     <= '0';
+    shifter_cnt_max <= (others => '0');
 
   end generate;
 
@@ -395,54 +395,52 @@ begin
       when others => tmp_v := rs1_reg(rs1_reg'left-3 downto 0) & "000"; -- << 3
     end case;
     adder_res <= std_ulogic_vector(unsigned(rs2_reg) + unsigned(tmp_v));
-  end process shift_adder;
+  end process;
 
 
-  -- One-Hot Generator ----------------------------------------------------------------------
+  -- One-Hot Encoder ------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   shift_one_hot: process(sha_reg)
   begin
     one_hot_res <= (others => '0');
     one_hot_res(to_integer(unsigned(sha_reg))) <= '1';
-  end process shift_one_hot;
+  end process;
 
 
   -- Carry-Less Multiplier ------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
   clmul_enable:
-  if ZBKC generate
+  if (ZBC or ZBKC) generate
 
-    clmul_core: process(rstn_i, clk_i)
+    clmul_core: process(clk_i)
     begin
-      if (rstn_i = '0') then
-        clmul.cnt <= (others => '0');
-        clmul.res <= (others => '0');
-      elsif rising_edge(clk_i) then
-        if (clmul.start = '1') then -- start new multiplication
-          clmul.cnt <= std_ulogic_vector(to_unsigned(32, clmul.cnt'length));
-          clmul.res <= replicate_f('0', 32) & rs1_reg;
-        elsif (clmul.run = '1') then -- operation in progress
-          clmul.cnt <= std_ulogic_vector(unsigned(clmul.cnt) - 1);
-          if (clmul.res(0) = '1') then
-            clmul.res(62 downto 31) <= clmul.res(63 downto 32) xor rs2_reg;
+      if rising_edge(clk_i) then
+        if (clmul_start = '1') then -- start new multiplication
+          clmul_cnt <= std_ulogic_vector(to_unsigned(32, clmul_cnt'length));
+          clmul_res <= x"00000000" & rs1_reg;
+        elsif (state = S_BUSY) and (clmul_run = '1') then -- operation in progress
+          clmul_cnt     <= std_ulogic_vector(unsigned(clmul_cnt) - 1);
+          clmul_res(63) <= '0'; -- always zero
+          if (clmul_res(0) = '1') then
+            clmul_res(62 downto 31) <= clmul_res(63 downto 32) xor rs2_reg;
           else
-            clmul.res(62 downto 31) <= clmul.res(63 downto 32);
+            clmul_res(62 downto 31) <= clmul_res(63 downto 32);
           end if;
-          clmul.res(30 downto 0) <= clmul.res(31 downto 1);
+          clmul_res(30 downto 0) <= clmul_res(31 downto 1);
         end if;
       end if;
-    end process clmul_core;
+    end process;
 
     -- operation in progress --
-    clmul.run <= '1' when (or_reduce_f(clmul.cnt) = '1') else '0';
+    clmul_run <= '1' when (or_reduce_f(clmul_cnt) = '1') else '0';
 
   end generate;
 
   clmul_disable:
-  if not ZBKC generate
-    clmul.cnt <= (others => '0');
-    clmul.res <= (others => '0');
-    clmul.run <= '0';
+  if not (ZBC or ZBKC) generate
+    clmul_cnt <= (others => '0');
+    clmul_res <= (others => '0');
+    clmul_run <= '0';
   end generate;
 
 
@@ -480,12 +478,12 @@ begin
   res_int(op_xnor_c) <= rs1_reg xor (not rs2_reg);
 
   -- count leading/trailing zeros --
-  res_int(op_cz_c)(31 downto shifter.cnt'left+1) <= (others => '0');
-  res_int(op_cz_c)(shifter.cnt'left downto 0) <= shifter.cnt;
+  res_int(op_cz_c)(31 downto shifter_cnt'left+1) <= (others => '0');
+  res_int(op_cz_c)(shifter_cnt'left downto 0) <= shifter_cnt;
 
   -- population count --
-  res_int(op_cpop_c)(31 downto shifter.bcnt'left+1) <= (others => '0');
-  res_int(op_cpop_c)(shifter.bcnt'left downto 0) <= shifter.bcnt;
+  res_int(op_cpop_c)(31 downto shifter_bcnt'left+1) <= (others => '0');
+  res_int(op_cpop_c)(shifter_bcnt'left downto 0) <= shifter_bcnt;
 
   -- min/max select --
   res_int(op_max_c) <= rs1_reg when ((less_reg xor ctrl_i.ir_funct3(1)) = '1') else rs2_reg;
@@ -500,7 +498,7 @@ begin
   res_int(op_zexth_c)(15 downto 0)  <= rs1_reg(15 downto 0);
 
   -- rotate right/left --
-  res_int(op_rot_c) <= shifter.sreg;
+  res_int(op_rot_c) <= shifter_sreg;
 
   -- or-combine.byte --
   or_combine_gen:
@@ -545,59 +543,61 @@ begin
   end generate;
 
   -- carry-less multiplication --
-  res_int(op_clmul_c) <= clmul.res(63 downto 32) when (ctrl_i.ir_funct3(1) = '1') else clmul.res(31 downto 0);
+  res_int(op_clmul_c)  <= clmul_res(63 downto 32) when (ctrl_i.ir_funct3(1) = '1') else clmul_res(31 downto 0);
+  res_int(op_clmulr_c) <= clmul_res(62 downto 31);
 
   -- crossbar permutation --
   res_int(op_xperm_c) <= xperm8_res when (ctrl_i.ir_funct3(2) = '1') else xperm4_res;
 
 
-  -- Output Select --------------------------------------------------------------------------
+  -- Output Stage ---------------------------------------------------------------------------
   -- -------------------------------------------------------------------------------------------
-  res_out(op_andn_c)  <= res_int(op_andn_c)  when (ZBB or ZBKB) and (cmd(op_andn_c)  = '1') else (others => '0');
-  res_out(op_orn_c)   <= res_int(op_orn_c)   when (ZBB or ZBKB) and (cmd(op_orn_c)   = '1') else (others => '0');
-  res_out(op_xnor_c)  <= res_int(op_xnor_c)  when (ZBB or ZBKB) and (cmd(op_xnor_c)  = '1') else (others => '0');
-  res_out(op_cz_c)    <= res_int(op_cz_c)    when (ZBB or ZBKB) and (cmd(op_cz_c)    = '1') else (others => '0');
-  res_out(op_cpop_c)  <= res_int(op_cpop_c)  when (ZBB or ZBKB) and (cmd(op_cpop_c)  = '1') else (others => '0');
-  res_out(op_max_c)   <= res_int(op_max_c)   when (ZBB or ZBKB) and (cmd(op_max_c)   = '1') else (others => '0');
-  res_out(op_sext_c)  <= res_int(op_sext_c)  when (ZBB or ZBKB) and (cmd(op_sext_c)  = '1') else (others => '0');
-  res_out(op_zexth_c) <= res_int(op_zexth_c) when (ZBB or ZBKB) and (cmd(op_zexth_c) = '1') else (others => '0');
-  res_out(op_rot_c)   <= res_int(op_rot_c)   when (ZBB or ZBKB) and (cmd(op_rot_c)   = '1') else (others => '0');
-  res_out(op_orcb_c)  <= res_int(op_orcb_c)  when (ZBB or ZBKB) and (cmd(op_orcb_c)  = '1') else (others => '0');
-  res_out(op_rev8_c)  <= res_int(op_rev8_c)  when (ZBB or ZBKB) and (cmd(op_rev8_c)  = '1') else (others => '0');
-  res_out(op_shadd_c) <= res_int(op_shadd_c) when ZBA           and (cmd(op_shadd_c) = '1') else (others => '0');
-  res_out(op_bclr_c)  <= res_int(op_bclr_c)  when ZBS           and (cmd(op_bclr_c)  = '1') else (others => '0');
-  res_out(op_bext_c)  <= res_int(op_bext_c)  when ZBS           and (cmd(op_bext_c)  = '1') else (others => '0');
-  res_out(op_binv_c)  <= res_int(op_binv_c)  when ZBS           and (cmd(op_binv_c)  = '1') else (others => '0');
-  res_out(op_bset_c)  <= res_int(op_bset_c)  when ZBS           and (cmd(op_bset_c)  = '1') else (others => '0');
-  res_out(op_pack_c)  <= res_int(op_pack_c)  when ZBKB          and (cmd(op_pack_c)  = '1') else (others => '0');
-  res_out(op_zip_c)   <= res_int(op_zip_c)   when ZBKB          and (cmd(op_zip_c)   = '1') else (others => '0');
-  res_out(op_brev8_c) <= res_int(op_brev8_c) when ZBKB          and (cmd(op_brev8_c) = '1') else (others => '0');
-  res_out(op_clmul_c) <= res_int(op_clmul_c) when ZBKC          and (cmd(op_clmul_c) = '1') else (others => '0');
-  res_out(op_xperm_c) <= res_int(op_xperm_c) when ZBKX          and (cmd(op_xperm_c) = '1') else (others => '0');
+  res(op_andn_c)   <= res_int(op_andn_c)   when (cmd(op_andn_c)   = '1') else (others => '0');
+  res(op_orn_c)    <= res_int(op_orn_c)    when (cmd(op_orn_c)    = '1') else (others => '0');
+  res(op_xnor_c)   <= res_int(op_xnor_c)   when (cmd(op_xnor_c)   = '1') else (others => '0');
+  res(op_cz_c)     <= res_int(op_cz_c)     when (cmd(op_cz_c)     = '1') else (others => '0');
+  res(op_cpop_c)   <= res_int(op_cpop_c)   when (cmd(op_cpop_c)   = '1') else (others => '0');
+  res(op_max_c)    <= res_int(op_max_c)    when (cmd(op_max_c)    = '1') else (others => '0');
+  res(op_sext_c)   <= res_int(op_sext_c)   when (cmd(op_sext_c)   = '1') else (others => '0');
+  res(op_zexth_c)  <= res_int(op_zexth_c)  when (cmd(op_zexth_c)  = '1') else (others => '0');
+  res(op_rot_c)    <= res_int(op_rot_c)    when (cmd(op_rot_c)    = '1') else (others => '0');
+  res(op_orcb_c)   <= res_int(op_orcb_c)   when (cmd(op_orcb_c)   = '1') else (others => '0');
+  res(op_rev8_c)   <= res_int(op_rev8_c)   when (cmd(op_rev8_c)   = '1') else (others => '0');
+  res(op_shadd_c)  <= res_int(op_shadd_c)  when (cmd(op_shadd_c)  = '1') else (others => '0');
+  res(op_bclr_c)   <= res_int(op_bclr_c)   when (cmd(op_bclr_c)   = '1') else (others => '0');
+  res(op_bext_c)   <= res_int(op_bext_c)   when (cmd(op_bext_c)   = '1') else (others => '0');
+  res(op_binv_c)   <= res_int(op_binv_c)   when (cmd(op_binv_c)   = '1') else (others => '0');
+  res(op_bset_c)   <= res_int(op_bset_c)   when (cmd(op_bset_c)   = '1') else (others => '0');
+  res(op_pack_c)   <= res_int(op_pack_c)   when (cmd(op_pack_c)   = '1') else (others => '0');
+  res(op_zip_c)    <= res_int(op_zip_c)    when (cmd(op_zip_c)    = '1') else (others => '0');
+  res(op_brev8_c)  <= res_int(op_brev8_c)  when (cmd(op_brev8_c)  = '1') else (others => '0');
+  res(op_clmul_c)  <= res_int(op_clmul_c)  when (cmd(op_clmul_c)  = '1') else (others => '0');
+  res(op_clmulr_c) <= res_int(op_clmulr_c) when (cmd(op_clmulr_c) = '1') else (others => '0');
+  res(op_xperm_c)  <= res_int(op_xperm_c)  when (cmd(op_xperm_c)  = '1') else (others => '0');
 
-
-  -- Output Gate ----------------------------------------------------------------------------
-  -- -------------------------------------------------------------------------------------------
-  output_gate: process(rstn_i, clk_i)
+  -- OR all --
+  res_or: process(res)
+    variable tmp_v : std_ulogic_vector(31 downto 0);
   begin
-    if (rstn_i = '0') then
-      res_o <= (others => '0');
-    elsif rising_edge(clk_i) then
+    tmp_v := (others => '0');
+    for i in 0 to op_width_c-1 loop
+      tmp_v := tmp_v or res(i);
+    end loop;
+    res_out <= tmp_v;
+  end process;
+
+  -- output gate --
+  output_gate: process(clk_i)
+  begin
+    if rising_edge(clk_i) then
       res_o <= (others => '0');
       if (valid = '1') then
-        res_o <= res_out(op_andn_c)  or res_out(op_orn_c)   or res_out(op_xnor_c)  or
-                 res_out(op_cz_c)    or res_out(op_cpop_c)  or res_out(op_max_c)   or
-                 res_out(op_sext_c)  or res_out(op_zexth_c) or res_out(op_rot_c)   or
-                 res_out(op_orcb_c)  or res_out(op_rev8_c)  or res_out(op_shadd_c) or
-                 res_out(op_bclr_c)  or res_out(op_bext_c)  or res_out(op_binv_c)  or
-                 res_out(op_bset_c)  or res_out(op_pack_c)  or res_out(op_zip_c)   or
-                 res_out(op_brev8_c) or res_out(op_clmul_c) or res_out(op_xperm_c);
+        res_o <= res_out;
       end if;
     end if;
-  end process output_gate;
+  end process;
 
   -- valid output --
   valid_o <= valid;
 
-
-end neorv32_cpu_alu_bitmanip_rtl;
+end architecture;
