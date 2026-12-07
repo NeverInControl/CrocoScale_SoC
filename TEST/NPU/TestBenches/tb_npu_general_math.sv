@@ -10,7 +10,6 @@ module tb_npu_general_math;
     parameter int WEIGHT_WIDTH     = 8;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
-    parameter bit ENABLE_LFSR      = 0;
     parameter int WEIGHT_SPLIT     = 2;
 
     localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE;
@@ -45,8 +44,7 @@ module tb_npu_general_math;
     logic swap_weights;
 
     logic [QUANT_CFG_WIDTH-1:0] quant_shift_in;
-    logic quant_shift_en, stochastic_round_en;
-    wire  [SCALE_WIDTH-1:0] lfsr_data_out;
+    logic quant_shift_en;
 
     logic psum_skew_en, compute_bank_swap;
 
@@ -127,10 +125,16 @@ module tb_npu_general_math;
         .WEIGHT_SPLIT     (WEIGHT_SPLIT)
     ) dut (
         .clk_i              (clk_i),
+        .act_clk_i          ({NUM_ACT_BANKS{clk_i}}),
         .rst_n              (rst_n),
         .array_en           (array_en),
         .psum_systolic_en   (psum_systolic_en),
         .psum_lut_en        (psum_lut_en),
+        .act_unsigned       (1'b0),
+        .weight_unsigned    (1'b0),
+        .w_int4_en          (1'b0),
+        .act_int4_en        (1'b0),
+        .psum_in_shift      (2'b00),
         .crossbar_sel       (crossbar_sel),
         .weight_shift_in    (weight_shift_in),
         .weight_shift_en    (weight_shift_en),
@@ -162,7 +166,7 @@ module tb_npu_general_math;
     task automatic inspect_gemm(
         input string test_name,
         input logic signed [31:0] actual[GEMM_M][GEMM_N],
-        input logic signed [PSUM_WIDTH-1:0] golden_flat[]
+        input logic signed [PSUM_WIDTH-1:0] golden_flat[GEMM_M * GEMM_N]
     );
         automatic int print_cnt = 0;
         automatic int const_diff = 0;
@@ -214,8 +218,8 @@ module tb_npu_general_math;
         input string test_name,
         input int H, input int W, input int C,
         input logic signed [31:0] actual[CONV_H][CONV_W][CONV_COUT],
-        input logic signed [ACTIVATION_WIDTH-1:0] golden_int8[],
-        input logic signed [PSUM_WIDTH-1:0]       golden_int32[],
+        input logic signed [ACTIVATION_WIDTH-1:0] golden_int8[CONV_H * CONV_W * CONV_COUT],
+        input logic signed [PSUM_WIDTH-1:0]       golden_int32[CONV_H * CONV_W * CONV_COUT],
         input bit is_int8
     );
         automatic int print_cnt = 0;
@@ -286,7 +290,7 @@ module tb_npu_general_math;
         quant_shift_in = '0;
     endtask
 
-    task automatic dma_clear_all_psum_banks(ref task_profile_t prof);
+    task automatic dma_clear_all_psum_banks(output longint elapsed_cycles);
         automatic longint start_c;
         start_c = global_cycle_count;
         @(negedge clk_i);
@@ -302,7 +306,7 @@ module tb_npu_general_math;
         @(negedge clk_i);
         psum_A_we        = 8'h00;
         psum_B_we        = 8'h00;
-        prof.init_cycles += (global_cycle_count - start_c);
+        elapsed_cycles   = (global_cycle_count - start_c);
     endtask
 
     task automatic dma_preload_silu_lut();
@@ -321,7 +325,7 @@ module tb_npu_general_math;
         psum_B_we = 8'h00;
     endtask
 
-    task automatic dma_load_weights_slice(input logic signed [WEIGHT_WIDTH-1:0] w[8][8], ref task_profile_t prof);
+    task automatic dma_load_weights_slice(input logic signed [WEIGHT_WIDTH-1:0] w[8][8], output longint elapsed_cycles);
         automatic longint start_c;
         automatic int s, r;
         start_c = global_cycle_count;
@@ -336,7 +340,7 @@ module tb_npu_general_math;
         weight_shift_en = '0;
         @(negedge clk_i); swap_weights = 1; 
         @(negedge clk_i); swap_weights = 0;
-        prof.weight_cycles += (global_cycle_count - start_c);
+        elapsed_cycles  = (global_cycle_count - start_c);
     endtask
 
     task automatic print_task_report(input task_profile_t p);
@@ -424,7 +428,7 @@ module tb_npu_general_math;
     endtask
 
     initial begin : main_proc
-        automatic longint t_start, s_time, c_start, d_start;
+        automatic longint t_start, s_time, c_start, d_start, dma_c;
         automatic logic swap_val, hold_zero;
         automatic logic signed [7:0] w_slice[8][8];
         automatic int num_m_tiles, num_k_passes, num_n_blocks;
@@ -505,7 +509,7 @@ module tb_npu_general_math;
 
         clk_i = 0; rst_n = 0; array_en = 0; psum_systolic_en = 0; psum_lut_en = 0; crossbar_sel = '0;
         weight_shift_in = '0; weight_shift_en = '0; swap_weights = 0;
-        quant_shift_in = '0; quant_shift_en = 0; stochastic_round_en = 0;
+        quant_shift_in = '0; quant_shift_en = 0;
         psum_skew_en = 0; compute_bank_swap = 0;
         psum_A_addr = '0; psum_A_we = '0; psum_A_wdata = '0; psum_A_read_bank_sel = '0;
         psum_B_addr = '0; psum_B_we = '0; psum_B_wdata = '0; psum_B_read_bank_sel = '0;
@@ -527,7 +531,8 @@ module tb_npu_general_math;
 
         for (m_t = 0; m_t < num_m_tiles; m_t++) begin
             for (n_t = 0; n_t < num_n_blocks; n_t++) begin
-                dma_clear_all_psum_banks(prof_gemm);
+                dma_clear_all_psum_banks(dma_c);
+                prof_gemm.init_cycles += dma_c;
 
                 for (k_t = 0; k_t < num_k_passes; k_t++) begin
                     swap_val = (num_k_passes % 2 == 0) 
@@ -568,7 +573,8 @@ module tb_npu_general_math;
                                 w_slice[r][c] = 8'sd0;
                         end
                     end
-                    dma_load_weights_slice(w_slice, prof_gemm);
+                    dma_load_weights_slice(w_slice, dma_c);
+                    prof_gemm.weight_cycles += dma_c;
 
                     // =========================================================================
                     // Systolic Array Execution
@@ -663,7 +669,8 @@ module tb_npu_general_math;
 
         for (t_idx = 0; t_idx < num_spat_tiles; t_idx++) begin
             for (cout_b = 0; cout_b < num_cout_blocks; cout_b++) begin
-                dma_clear_all_psum_banks(prof_conv1x1);
+                dma_clear_all_psum_banks(dma_c);
+                prof_conv1x1.init_cycles += dma_c;
 
                 for (cin_b = 0; cin_b < num_cin_blocks; cin_b++) begin
                     swap_val = (num_cin_blocks % 2 == 0)
@@ -704,7 +711,8 @@ module tb_npu_general_math;
                                 w_slice[r][c] = 8'sd0;
                         end
                     end
-                    dma_load_weights_slice(w_slice, prof_conv1x1);
+                    dma_load_weights_slice(w_slice, dma_c);
+                    prof_conv1x1.weight_cycles += dma_c;
 
                     // =========================================================================
                     // Systolic Array Execution
@@ -847,7 +855,8 @@ module tb_npu_general_math;
             for (tx = 0; tx < (CONV_W + 15)/16; tx++) begin
                 for (cout_b = 0; cout_b < num_cout_blocks; cout_b++) begin
                     pass_idx = 0;
-                    dma_clear_all_psum_banks(prof_conv3x3_halo);
+                    dma_clear_all_psum_banks(dma_c);
+                    prof_conv3x3_halo.init_cycles += dma_c;
 
                     for (cin_b = 0; cin_b < num_cin_blocks; cin_b++) begin
                         // =========================================================================
@@ -894,7 +903,8 @@ module tb_npu_general_math;
                                             w_slice[r][c] = 8'sd0;
                                     end
                                 end
-                                dma_load_weights_slice(w_slice, prof_conv3x3_halo);
+                                dma_load_weights_slice(w_slice, dma_c);
+                                prof_conv3x3_halo.weight_cycles += dma_c;
 
                                 // =========================================================================
                                 // Systolic Array Execution
@@ -1045,14 +1055,14 @@ module tb_npu_general_math;
             inspect_gemm("GEMM Raw Accumulators", actual_gemm, golden_gemm_flat);
 
         if (prof_conv1x1.raw_errors > 0) 
-            inspect_tensor("1x1 Conv Raw Accumulators", CONV_H, CONV_W, CONV_COUT, actual_conv1x1_raw, lut_silu_flat, golden_conv1x1_raw_flat, 0);
+            inspect_tensor("1x1 Conv Raw Accumulators", CONV_H, CONV_W, CONV_COUT, actual_conv1x1_raw, golden_conv1x1_quant_flat, golden_conv1x1_raw_flat, 0);
         if (prof_conv1x1.quant_errors > 0) 
             inspect_tensor("1x1 Conv Quantized INT8", CONV_H, CONV_W, CONV_COUT, actual_conv1x1_quant, golden_conv1x1_quant_flat, golden_conv1x1_raw_flat, 1);
         if (prof_conv1x1.lut_errors > 0) 
             inspect_tensor("1x1 Conv SiLU LUT INT8", CONV_H, CONV_W, CONV_COUT, actual_conv1x1_lut, golden_conv1x1_lut_flat, golden_conv1x1_raw_flat, 1);
 
         if (prof_conv3x3_halo.raw_errors > 0) 
-            inspect_tensor("3x3 Halo Raw Accumulators", CONV_H, CONV_W, CONV_COUT, actual_conv3x3_halo_raw, lut_silu_flat, golden_conv3x3_halo_raw_flat, 0);
+            inspect_tensor("3x3 Halo Raw Accumulators", CONV_H, CONV_W, CONV_COUT, actual_conv3x3_halo_raw, golden_conv3x3_halo_quant_flat, golden_conv3x3_halo_raw_flat, 0);
         if (prof_conv3x3_halo.quant_errors > 0) 
             inspect_tensor("3x3 Halo Quantized INT8", CONV_H, CONV_W, CONV_COUT, actual_conv3x3_halo_quant, golden_conv3x3_halo_quant_flat, golden_conv3x3_halo_raw_flat, 1);
         if (prof_conv3x3_halo.lut_errors > 0) 

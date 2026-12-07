@@ -13,7 +13,6 @@ module tb_npu_whole_net;
     parameter int WEIGHT_WIDTH     = 8;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
-    parameter bit ENABLE_LFSR      = 0;
     parameter int WEIGHT_SPLIT     = 2;
 
     localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE; // 256
@@ -41,8 +40,7 @@ module tb_npu_whole_net;
     logic [WEIGHT_SPLIT-1:0] weight_shift_en;
     logic swap_weights;
     logic [QUANT_CFG_WIDTH-1:0] quant_shift_in;
-    logic quant_shift_en, stochastic_round_en;
-    wire  [SCALE_WIDTH-1:0] lfsr_data_out;
+    logic quant_shift_en;
     logic psum_skew_en, compute_bank_swap;
 
     logic [PSUM_ADDR_WIDTH-1:0] psum_A_addr, psum_B_addr;
@@ -101,8 +99,9 @@ module tb_npu_whole_net;
         .ACT_HALO_PAD(ACT_HALO_PAD), .ACTIVATION_WIDTH(ACTIVATION_WIDTH), .WEIGHT_WIDTH(WEIGHT_WIDTH),
         .PSUM_WIDTH(PSUM_WIDTH), .SCALE_WIDTH(SCALE_WIDTH), .WEIGHT_SPLIT(WEIGHT_SPLIT)
     ) dut (
-        .clk_i(clk_i), .rst_n(rst_n), .array_en(array_en), .psum_systolic_en(psum_systolic_en),
-        .psum_lut_en(psum_lut_en), .crossbar_sel(crossbar_sel), .weight_shift_in(weight_shift_in),
+        .clk_i(clk_i), .act_clk_i({NUM_ACT_BANKS{clk_i}}), .rst_n(rst_n), .array_en(array_en), .psum_systolic_en(psum_systolic_en),
+        .psum_lut_en(psum_lut_en), .act_unsigned(1'b0), .weight_unsigned(1'b0), .w_int4_en(1'b0), .act_int4_en(1'b0), .psum_in_shift(2'b00),
+        .crossbar_sel(crossbar_sel), .weight_shift_in(weight_shift_in),
         .weight_shift_en(weight_shift_en), .swap_weights(swap_weights), .quant_shift_in(quant_shift_in),
         .quant_shift_en(quant_shift_en),
         .psum_skew_en(psum_skew_en), .compute_bank_swap(compute_bank_swap),
@@ -202,7 +201,47 @@ module tb_npu_whole_net;
         return pad_zp;
     endfunction
 
-    task automatic evaluate_layer(input int l_idx, input string name, input int cur_h, input int cur_w, input int num_ch, input int src_buf, input logic signed [7:0] golden[]);
+    function automatic logic signed [7:0] get_layer_w(input int l_idx, input int idx);
+        case (l_idx)
+            0: return w1_flat[idx];
+            1: return w2_flat[idx];
+            2: return w3_flat[idx];
+            3: return w4_flat[idx];
+            default: return w5_flat[idx];
+        endcase
+    endfunction
+
+    function automatic logic signed [31:0] get_layer_b(input int l_idx, input int idx);
+        case (l_idx)
+            0: return b1_flat[idx];
+            1: return b2_flat[idx];
+            2: return b3_flat[idx];
+            3: return b4_flat[idx];
+            default: return b5_flat[idx];
+        endcase
+    endfunction
+
+    function automatic logic [31:0] get_layer_cfg(input int l_idx, input int idx);
+        case (l_idx)
+            0: return cfg1[idx];
+            1: return cfg2[idx];
+            2: return cfg3[idx];
+            3: return cfg4[idx];
+            default: return cfg5[idx];
+        endcase
+    endfunction
+
+    function automatic logic signed [7:0] get_layer_gold(input int l_idx, input int idx);
+        case (l_idx)
+            0: return gold_l1[idx];
+            1: return gold_l2[idx];
+            2: return gold_l3[idx];
+            3: return gold_l4[idx];
+            default: return gold_l5[idx];
+        endcase
+    endfunction
+
+    task automatic evaluate_layer(input int l_idx, input string name, input int cur_h, input int cur_w, input int num_ch, input int src_buf);
         int total = cur_h * cur_w * num_ch;
         int diff, abs_d;
         profs[l_idx].name = name;
@@ -215,7 +254,7 @@ module tb_npu_whole_net;
                     int flat = (y * cur_w * num_ch) + (x * num_ch) + c;
                     logic signed [7:0] act_val;
                     act_val = (src_buf == 1) ? fmap_buf_A[y][x][c] : fmap_buf_B[y][x][c];
-                    diff = int'(act_val) - int'(golden[flat]);
+                    diff = int'(act_val) - int'(get_layer_gold(l_idx, flat));
                     abs_d = (diff < 0) ? -diff : diff;
                     if (abs_d > profs[l_idx].max_drift) profs[l_idx].max_drift = abs_d;
                     if (abs_d == 0) profs[l_idx].exact_cnt++;
@@ -231,13 +270,11 @@ module tb_npu_whole_net;
     // 3x3 Stride-1 Engine
     // =========================================================================
     task automatic execute_conv3x3(
+        input int l_idx,
         input string layer_label,
         input int src_sel, input int dst_sel,
         input int cur_h, input int cur_w,
         input int Cin_val, input int Cout_val,
-        input logic signed [7:0] w_flat[],
-        input logic signed [31:0] b_flat[],
-        input logic [31:0] cfg_flat[],
         input logic signed [7:0] in_pad_zp,
         input bit use_silu
     );
@@ -268,7 +305,7 @@ module tb_npu_whole_net;
                         for (int c = 0; c < 8; c++) begin
                             int ch_out = cout_b * 8 + c;
                             w_slice[r][c] = (r < (Cin_val * 9) && ch_out < Cout_val) ? 
-                                            w_flat[((r % 9) / 3) * 3 * Cin_val * Cout_val + ((r % 9) % 3) * Cin_val * Cout_val + (r / 9) * Cout_val + ch_out] : 8'sd0;
+                                            get_layer_w(l_idx, ((r % 9) / 3) * 3 * Cin_val * Cout_val + ((r % 9) % 3) * Cin_val * Cout_val + (r / 9) * Cout_val + ch_out) : 8'sd0;
                         end
                     end
 
@@ -284,13 +321,13 @@ module tb_npu_whole_net;
                         if (s < 8) begin
                             int ch = cout_b * 8 + s;
                             if (!init_bank_b) begin
-                                psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                 psum_A_we = (8'b1 << s); psum_B_we = 8'h00;
                             end else begin
-                                psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                 psum_B_we = (8'b1 << s); psum_A_we = 8'h00;
                             end
-                            quant_shift_en = 1'b1; quant_shift_in = (cout_b * 8 + (7 - s) < Cout_val) ? cfg_flat[cout_b * 8 + (7 - s)][QUANT_CFG_WIDTH-1:0] : '0;
+                            quant_shift_en = 1'b1; quant_shift_in = (cout_b * 8 + (7 - s) < Cout_val) ? get_layer_cfg(l_idx, cout_b * 8 + (7 - s)) : '0;
                             weight_shift_en = {WEIGHT_SPLIT{1'b1}};
                             for (int r = 0; r < 8; r++) weight_shift_in[r] = w_slice[r][7 - s];
                         end else begin
@@ -313,7 +350,7 @@ module tb_npu_whole_net;
                                     int g = (p_idx + 1) * 8 + r;
                                     int ch_out = cout_b * 8 + c;
                                     next_w_slice[r][c] = (g < (Cin_val * 9) && ch_out < Cout_val) ? 
-                                                        w_flat[((g % 9) / 3) * 3 * Cin_val * Cout_val + ((g % 9) % 3) * Cin_val * Cout_val + (g / 9) * Cout_val + ch_out] : 8'sd0;
+                                                        get_layer_w(l_idx, ((g % 9) / 3) * 3 * Cin_val * Cout_val + ((g % 9) % 3) * Cin_val * Cout_val + (g / 9) * Cout_val + ch_out) : 8'sd0;
                                 end
                             end
                         end
@@ -390,7 +427,8 @@ module tb_npu_whole_net;
                                 for (int c = 0; c < 8; c++) begin
                                     int ch = cout_b * 8 + c;
                                     if (ch < Cout_val) begin
-                                        logic signed [7:0] zp_val = $signed(cfg_flat[ch][29:22]);
+                                        logic [31:0] cfg_word = get_layer_cfg(l_idx, ch);
+                                    logic signed [7:0] zp_val = $signed(cfg_word[29:22]);
                                         logic signed [7:0] v = (out_act[c] < zp_val) ? zp_val : out_act[c];
                                         if (dst_sel == 1) fmap_buf_A[py][px][ch] = v;
                                         else              fmap_buf_B[py][px][ch] = v;
@@ -437,12 +475,10 @@ module tb_npu_whole_net;
     // 3x3 Stride-2 Downsampling Engine (Clean Accumulator Isolation)
     // =========================================================================
     task automatic execute_conv3x3_stride2(
+        input int l_idx,
         input string layer_label,
         input int src_sel, input int dst_sel,
         input int Cin_val, input int Cout_val,
-        input logic signed [7:0] w_flat[],
-        input logic signed [31:0] b_flat[],
-        input logic [31:0] cfg_flat[],
         input logic signed [7:0] in_pad_zp
     );
         int total_passes = (Cin_val * 9 + 7) / 8; // 216 / 8 = 27
@@ -471,7 +507,7 @@ module tb_npu_whole_net;
                                 int g = p_idx * 8 + r;
                                 int ch_out = cout_b * 8 + c;
                                 w_slice[r][c] = (g < (Cin_val * 9) && ch_out < Cout_val) ? 
-                                                w_flat[((g % 9) / 3) * 3 * Cin_val * Cout_val + ((g % 9) % 3) * Cin_val * Cout_val + (g / 9) * Cout_val + ch_out] : 8'sd0;
+                                                get_layer_w(l_idx, ((g % 9) / 3) * 3 * Cin_val * Cout_val + ((g % 9) % 3) * Cin_val * Cout_val + (g / 9) * Cout_val + ch_out) : 8'sd0;
                             end
                         end
 
@@ -505,13 +541,13 @@ module tb_npu_whole_net;
                             if (p_idx == 0 && m < 8) begin
                                 int ch = cout_b * 8 + m;
                                 if (!init_bank_b) begin
-                                    psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                    psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                     psum_A_we = (8'b1 << m); psum_B_we = 8'h00;
                                 end else begin
-                                    psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                    psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                     psum_B_we = (8'b1 << m); psum_A_we = 8'h00;
                                 end
-                                quant_shift_en = 1'b1; quant_shift_in = (cout_b * 8 + (7 - m) < Cout_val) ? cfg_flat[cout_b * 8 + (7 - m)][QUANT_CFG_WIDTH-1:0] : '0;
+                                quant_shift_en = 1'b1; quant_shift_in = (cout_b * 8 + (7 - m) < Cout_val) ? get_layer_cfg(l_idx, cout_b * 8 + (7 - m)) : '0;
                             end else begin
                                 psum_A_we = '0; psum_B_we = '0; quant_shift_en = '0;
                             end
@@ -568,7 +604,8 @@ module tb_npu_whole_net;
                             for (int c = 0; c < 8; c++) begin
                                 int ch = cout_b * 8 + c;
                                 if (ch < Cout_val) begin
-                                    logic signed [7:0] zp_val = $signed(cfg_flat[ch][29:22]);
+                                    logic [31:0] cfg_word = get_layer_cfg(l_idx, ch);
+                                    logic signed [7:0] zp_val = $signed(cfg_word[29:22]);
                                     logic signed [7:0] v = (out_act[c] < zp_val) ? zp_val : out_act[c];
                                     if (dst_sel == 1) fmap_buf_A[py][px][ch] = v;
                                     else              fmap_buf_B[py][px][ch] = v;
@@ -590,13 +627,11 @@ module tb_npu_whole_net;
     // 1x1 Half-Array Double-Buffered Engine
     // =========================================================================
     task automatic execute_conv1x1(
+        input int l_idx,
         input string layer_label,
         input int src_sel, input int dst_sel,
         input int cur_h, input int cur_w,
-        input int Cin_val, input int Cout_val,
-        input logic signed [7:0] w_flat[],
-        input logic signed [31:0] b_flat[],
-        input logic [31:0] cfg_flat[]
+        input int Cin_val, input int Cout_val
     );
         int total_cin_passes = (Cin_val + 3) / 4;
         int cout_blks        = (Cout_val + 7) / 8;
@@ -619,7 +654,7 @@ module tb_npu_whole_net;
                         for (int c = 0; c < 8; c++) begin
                             int c_in  = r;
                             int c_out = cout_b * 8 + c;
-                            w_slice[r][c] = (r < 4 && c_in < Cin_val && c_out < Cout_val) ? w_flat[c_in * Cout_val + c_out] : 8'sd0;
+                            w_slice[r][c] = (r < 4 && c_in < Cin_val && c_out < Cout_val) ? get_layer_w(l_idx, c_in * Cout_val + c_out) : 8'sd0;
                         end
                     end
 
@@ -636,14 +671,14 @@ module tb_npu_whole_net;
                         if (m < 8) begin
                             int ch = cout_b * 8 + m;
                             if (!init_bank_b) begin
-                                psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                psum_A_addr = '0; psum_A_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                 psum_A_we = (8'b1 << m); psum_B_we = 8'h00;
                             end else begin
-                                psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? b_flat[ch] : 32'sd0;
+                                psum_B_addr = '0; psum_B_wdata = (ch < Cout_val) ? get_layer_b(l_idx, ch) : 32'sd0;
                                 psum_B_we = (8'b1 << m); psum_A_we = 8'h00;
                             end
                             quant_shift_en = 1'b1;
-                            quant_shift_in = (cout_b * 8 + (7 - m) < Cout_val) ? cfg_flat[cout_b * 8 + (7 - m)][QUANT_CFG_WIDTH-1:0] : '0;
+                            quant_shift_in = (cout_b * 8 + (7 - m) < Cout_val) ? get_layer_cfg(l_idx, cout_b * 8 + (7 - m)) : '0;
                         end else begin
                             psum_A_we = 8'h00; psum_B_we = 8'h00; quant_shift_en = 1'b0;
                         end
@@ -674,7 +709,7 @@ module tb_npu_whole_net;
                                 for (int c = 0; c < 8; c++) begin
                                     int c_in  = next_p * 4 + r;
                                     int c_out = cout_b * 8 + c;
-                                    next_w_slice[r][c] = (r < 4 && c_in < Cin_val && c_out < Cout_val) ? w_flat[c_in * Cout_val + c_out] : 8'sd0;
+                                    next_w_slice[r][c] = (r < 4 && c_in < Cin_val && c_out < Cout_val) ? get_layer_w(l_idx, c_in * Cout_val + c_out) : 8'sd0;
                                 end
                             end
                         end
@@ -751,7 +786,8 @@ module tb_npu_whole_net;
                             for (int c = 0; c < 8; c++) begin
                                 int ch = cout_b * 8 + c;
                                 if (ch < Cout_val) begin
-                                    logic signed [7:0] zp_val = $signed(cfg_flat[ch][29:22]);
+                                    logic [31:0] cfg_word = get_layer_cfg(l_idx, ch);
+                                    logic signed [7:0] zp_val = $signed(cfg_word[29:22]);
                                     logic signed [7:0] v = (out_act[c] < zp_val) ? zp_val : out_act[c];
                                     if (dst_sel == 1) fmap_buf_A[py][px][ch] = v;
                                     else              fmap_buf_B[py][px][ch] = v;
@@ -834,7 +870,7 @@ module tb_npu_whole_net;
 
         clk_i = 0; rst_n = 0; array_en = 0; psum_systolic_en = 0; psum_lut_en = 0; crossbar_sel = '0;
         weight_shift_in = '0; weight_shift_en = '0; swap_weights = 0; quant_shift_in = '0; quant_shift_en = 0;
-        stochastic_round_en = 0; psum_skew_en = 0; compute_bank_swap = 0;
+        psum_skew_en = 0; compute_bank_swap = 0;
         psum_A_addr = '0; psum_A_we = '0; psum_A_wdata = '0; psum_A_read_bank_sel = '0;
         psum_B_addr = '0; psum_B_we = '0; psum_B_wdata = '0; psum_B_read_bank_sel = '0;
         ext_act_sram_we = '0; ext_act_sram_addr = '0; ext_act_sram_wdata = '0;
@@ -846,41 +882,41 @@ module tb_npu_whole_net;
         $display("\n>>> Launching Layer 1: 3x3 Conv (16 -> 24, 64x64, ReLU)");
         l_start = global_cycle;
         profs[0].macs = longint'(H_IN) * longint'(W_IN) * longint'(C0) * longint'(C1) * 9;
-        execute_conv3x3("Layer 1 (3x3)", 0, 1, H_IN, W_IN, C0, C1, w1_flat, b1_flat, cfg1, in_zp, 1'b0);
+        execute_conv3x3(0, "Layer 1 (3x3)", 0, 1, H_IN, W_IN, C0, C1, in_zp, 1'b0);
         profs[0].total_cycles = global_cycle - l_start;
-        evaluate_layer(0, "Layer 1 (3x3 ReLU)", H_IN, W_IN, C1, 1, gold_l1);
+        evaluate_layer(0, "Layer 1 (3x3 ReLU)", H_IN, W_IN, C1, 1);
 
         // Layer 2: 1x1 Conv (24 -> 24), Buffer A -> Buffer B (64x64)
         $display("\n>>> Launching Layer 2: 1x1 Conv (24 -> 24, 64x64, ReLU) [Half-Array Double-Buffered]");
         l_start = global_cycle;
         profs[1].macs = longint'(H_IN) * longint'(W_IN) * longint'(C1) * longint'(C2);
-        execute_conv1x1("Layer 2 (1x1)", 1, 2, H_IN, W_IN, C1, C2, w2_flat, b2_flat, cfg2);
+        execute_conv1x1(1, "Layer 2 (1x1)", 1, 2, H_IN, W_IN, C1, C2);
         profs[1].total_cycles = global_cycle - l_start;
-        evaluate_layer(1, "Layer 2 (1x1 ReLU)", H_IN, W_IN, C2, 2, gold_l2);
+        evaluate_layer(1, "Layer 2 (1x1 ReLU)", H_IN, W_IN, C2, 2);
 
         // Layer 3: 3x3 STRIDE-2 Conv (24 -> 24), Buffer B (64x64) -> Buffer A (32x32)
         $display("\n>>> Launching Layer 3: 3x3 Conv (24 -> 24, STRIDE 2: 64x64 -> 32x32, ReLU)");
         l_start = global_cycle;
         profs[2].macs = longint'(H_OUT) * longint'(W_OUT) * longint'(C2) * longint'(C3) * 9;
-        execute_conv3x3_stride2("Layer 3 (3x3 S2)", 2, 1, C2, C3, w3_flat, b3_flat, cfg3, zp_l2);
+        execute_conv3x3_stride2(2, "Layer 3 (3x3 S2)", 2, 1, C2, C3, zp_l2);
         profs[2].total_cycles = global_cycle - l_start;
-        evaluate_layer(2, "Layer 3 (3x3 S2)", H_OUT, W_OUT, C3, 1, gold_l3);
+        evaluate_layer(2, "Layer 3 (3x3 S2)", H_OUT, W_OUT, C3, 1);
 
         // Layer 4: 1x1 Conv (24 -> 16), Buffer A -> Buffer B (32x32)
         $display("\n>>> Launching Layer 4: 1x1 Conv (24 -> 16, 32x32, ReLU) [Half-Array Double-Buffered]");
         l_start = global_cycle;
         profs[3].macs = longint'(H_OUT) * longint'(W_OUT) * longint'(C3) * longint'(C4);
-        execute_conv1x1("Layer 4 (1x1)", 1, 2, H_OUT, W_OUT, C3, C4, w4_flat, b4_flat, cfg4);
+        execute_conv1x1(3, "Layer 4 (1x1)", 1, 2, H_OUT, W_OUT, C3, C4);
         profs[3].total_cycles = global_cycle - l_start;
-        evaluate_layer(3, "Layer 4 (1x1 ReLU)", H_OUT, W_OUT, C4, 2, gold_l4);
+        evaluate_layer(3, "Layer 4 (1x1 ReLU)", H_OUT, W_OUT, C4, 2);
 
         // Layer 5: 3x3 Conv (16 -> 16), Buffer B -> Buffer A (32x32), SiLU via Bank B LUT
         $display("\n>>> Launching Layer 5: 3x3 Conv (16 -> 16, 32x32, SiLU LUT)");
         l_start = global_cycle;
         profs[4].macs = longint'(H_OUT) * longint'(W_OUT) * longint'(C4) * longint'(C5) * 9;
-        execute_conv3x3("Layer 5 (3x3)", 2, 1, H_OUT, W_OUT, C4, C5, w5_flat, b5_flat, cfg5, zp_l4, 1'b1);
+        execute_conv3x3(4, "Layer 5 (3x3)", 2, 1, H_OUT, W_OUT, C4, C5, zp_l4, 1'b1);
         profs[4].total_cycles = global_cycle - l_start;
-        evaluate_layer(4, "Layer 5 (3x3 SiLU)", H_OUT, W_OUT, C5, 1, gold_l5);
+        evaluate_layer(4, "Layer 5 (3x3 SiLU)", H_OUT, W_OUT, C5, 1);
 
         // Summary Reports
         $display("\n=======================================================================================================================");

@@ -360,6 +360,11 @@ module efpga_boundary_harness #(
         .NPU_SWAP_WEIGHTS      (npu_swap_weights),
         .NPU_PSUM_SKEW_EN      (npu_psum_skew_en),
         .NPU_COMPUTE_BANK_SWAP (npu_compute_bank_swap),
+        .NPU_ACT_UNSIGNED      (),
+        .NPU_WEIGHT_UNSIGNED   (),
+        .NPU_W_INT4_EN         (),
+        .NPU_ACT_INT4_EN       (),
+        .NPU_PSUM_IN_SHIFT     (),
 
         .FAB_QUANT_SHIFT_IN    (fab_npu_quant_shift_in),
         .FAB_QUANT_SHIFT_EN    (fab_npu_quant_shift_en),
@@ -369,6 +374,11 @@ module efpga_boundary_harness #(
         .FAB_SWAP_WEIGHTS      (fab_npu_swap_weights),
         .FAB_PSUM_SKEW_EN      (fab_npu_psum_skew_en),
         .FAB_COMPUTE_BANK_SWAP (fab_npu_compute_bank_swap),
+        .FAB_ACT_UNSIGNED      (1'b0),
+        .FAB_WEIGHT_UNSIGNED   (1'b0),
+        .FAB_W_INT4_EN         (1'b0),
+        .FAB_ACT_INT4_EN       (1'b0),
+        .FAB_PSUM_IN_SHIFT     (2'b00),
 
         .UserCLK               (clk_i),
         .ConfigBits            (CFG_NPU_CTRL)

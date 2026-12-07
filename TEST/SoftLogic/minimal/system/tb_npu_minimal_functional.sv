@@ -209,6 +209,11 @@ module tb_npu_minimal_functional;
         .array_en           (npu_array_en),
         .psum_systolic_en   (npu_psum_systolic_en),
         .psum_lut_en        (npu_psum_lut_en),
+        .act_unsigned       (1'b0),
+        .weight_unsigned    (1'b0),
+        .w_int4_en          (1'b0),
+        .act_int4_en        (1'b0),
+        .psum_in_shift      (2'b00),
         .crossbar_sel       (npu_crossbar_sel),
 
         .weight_shift_in    (npu_weight_shift_in),

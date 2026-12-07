@@ -13,6 +13,9 @@ module systolic_array #(
     input  wire                                                          clk_i,
     input  wire                                                          rst_n,
     input  wire                                                          array_en,
+    input  wire                                                          act_unsigned,
+    input  wire                                                          weight_unsigned,
+    input  wire                                                          act_int4_en,
     
     // Compute Data Stream
     input  wire signed [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0]          act_in,
@@ -91,6 +94,9 @@ module systolic_array #(
                     .clk_i           (clk_i),
                     .clk_compute     (clk_compute),
                     .rst_n           (rst_n),
+                    .act_unsigned    (act_unsigned),
+                    .weight_unsigned (weight_unsigned),
+                    .act_int4_en     (act_int4_en),
                     .act_in          (act_wire[r][c]),
                     .psum_in         (psum_wire[r][c]),
                     .act_out         (act_wire[r][c+1]),

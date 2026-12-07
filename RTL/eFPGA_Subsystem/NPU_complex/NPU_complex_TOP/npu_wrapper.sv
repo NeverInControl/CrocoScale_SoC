@@ -29,6 +29,11 @@ module npu_wrapper #(
     input  wire                                                          array_en,
     input  wire                                                          psum_systolic_en,
     input  wire                                                          psum_lut_en,
+    input  wire                                                          act_unsigned,
+    input  wire                                                          weight_unsigned,
+    input  wire                                                          w_int4_en,
+    input  wire                                                          act_int4_en,
+    input  wire        [1:0]                                             psum_in_shift,
 
     input  wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]            crossbar_sel,
 
@@ -135,6 +140,11 @@ module npu_wrapper #(
         .rst_n               (rst_n),
         .array_en            (array_en),
         .psum_systolic_en    (psum_systolic_en),
+        .act_unsigned        (act_unsigned),
+        .weight_unsigned     (weight_unsigned),
+        .w_int4_en           (w_int4_en),
+        .act_int4_en         (act_int4_en),
+        .psum_in_shift       (psum_in_shift),
         .crossbar_sel        (crossbar_sel_core),
         .weight_shift_in     (weight_shift_in_core),
         .weight_shift_en     (weight_shift_en_core),

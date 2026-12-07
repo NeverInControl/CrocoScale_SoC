@@ -25,9 +25,14 @@ module compute_core_top #(
     input  wire                                                              clk_i,
     input  wire                                                              rst_n,
 
-    // Core Execution Controls
+    // Core Execution & Multi-Precision Controls
     input  wire                                                              array_en,
     input  wire                                                              psum_systolic_en,
+    input  wire                                                              act_unsigned,
+    input  wire                                                              weight_unsigned,
+    input  wire                                                              w_int4_en,
+    input  wire                                                              act_int4_en,
+    input  wire        [1:0]                                                 psum_in_shift,
 
     // Crossbar Routing
     input  wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]                crossbar_sel,
@@ -79,7 +84,7 @@ module compute_core_top #(
 );
 
     // =========================================================================
-    // 1. Crossbar Pipeline & Instance
+    // Crossbar Pipeline & Instance
     // =========================================================================
     logic [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0] crossbar_sel_pipe;
 
@@ -105,8 +110,26 @@ module compute_core_top #(
     );
 
     // =========================================================================
-    // 2. Systolic Array Core
+    // Weight Nibble Unpacker (W4A8 Mode) & Systolic Array Core
     // =========================================================================
+    localparam int NIBBLE_WIDTH = WEIGHT_WIDTH / 2;
+
+    wire        [ARRAY_HEIGHT*NIBBLE_WIDTH-1:0]      w_int4_packed;
+    wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0] array_weight_shift_in;
+
+    generate
+        for (genvar b = 0; b < (ARRAY_HEIGHT / 2); b++) begin : gen_w_int4_pack
+            assign w_int4_packed[b*WEIGHT_WIDTH +: WEIGHT_WIDTH] = weight_shift_in[b];
+        end
+        for (genvar r_w = 0; r_w < ARRAY_HEIGHT; r_w++) begin : gen_w_int4_unpack
+            wire [NIBBLE_WIDTH-1:0] nib      = w_int4_packed[r_w*NIBBLE_WIDTH +: NIBBLE_WIDTH];
+            wire                    nib_sign = (~weight_unsigned) & nib[NIBBLE_WIDTH-1];
+            assign array_weight_shift_in[r_w] = (w_int4_en & ~act_int4_en)
+                ? {{(WEIGHT_WIDTH-NIBBLE_WIDTH){nib_sign}}, nib}
+                : weight_shift_in[r_w];
+        end
+    endgenerate
+
     logic signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] array_psum_in;
     wire  signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] array_psum_out;
 
@@ -121,16 +144,19 @@ module compute_core_top #(
         .clk_i          (clk_i),
         .rst_n          (rst_n),
         .array_en       (array_en),
+        .act_unsigned   (act_unsigned),
+        .weight_unsigned(weight_unsigned),
+        .act_int4_en    (act_int4_en),
         .act_in         (xbar_out),
         .psum_in        (array_psum_in),
         .psum_out       (array_psum_out),
-        .weight_shift_in(weight_shift_in),
+        .weight_shift_in(array_weight_shift_in),
         .weight_shift_en(weight_shift_en),
         .swap_weights   (swap_weights)
     );
 
     // =========================================================================
-    // 3. Address & Bank Swap Skew Pipeline Registers
+    // Address & Bank Swap Skew Pipeline Registers
     // =========================================================================
     logic [PSUM_ADDR_WIDTH-1:0] psum_A_addr_col [ARRAY_WIDTH];
     logic [PSUM_ADDR_WIDTH-1:0] psum_B_addr_col [ARRAY_WIDTH];
@@ -184,11 +210,20 @@ module compute_core_top #(
     endgenerate
 
     // =========================================================================
-    // 4. Memory Routing Logic (Compute vs Fabric DMA Multiplexers)
+    // Memory Routing & Multi-Precision PSum Pre-Shift Multiplexers
     // =========================================================================
+    logic signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] raw_psum_in;
+
     always_comb begin : blk_mem_routing
         for (int i = 0; i < ARRAY_WIDTH; i++) begin
-            array_psum_in[i] = (!bank_swap_col[i]) ? psum_A_sram_rdata[i] : psum_B_sram_rdata[i];
+            raw_psum_in[i] = (!bank_swap_col[i]) ? psum_A_sram_rdata[i] : psum_B_sram_rdata[i];
+
+            case (psum_in_shift)
+                2'b00:   array_psum_in[i] = raw_psum_in[i];
+                2'b01:   array_psum_in[i] = {raw_psum_in[i][PSUM_WIDTH-9:0], 8'h00};
+                2'b10:   array_psum_in[i] = {{8{raw_psum_in[i][PSUM_WIDTH-1]}}, raw_psum_in[i][PSUM_WIDTH-1:8]};
+                default: array_psum_in[i] = {8'h00, raw_psum_in[i][PSUM_WIDTH-1:8]};
+            endcase
 
             if (psum_systolic_en) begin
                 if (!bank_swap_col[i]) begin
@@ -221,7 +256,7 @@ module compute_core_top #(
     end
 
     // =========================================================================
-    // 5. Quantizer Configuration Shift Chain
+    // Quantizer Configuration Shift Chain
     // =========================================================================
     quant_shift_chain #(
         .ARRAY_WIDTH     (ARRAY_WIDTH),
@@ -237,7 +272,7 @@ module compute_core_top #(
     );
 
     // =========================================================================
-    // 6. Direct Fabric Readback Outputs
+    // Direct Fabric Readback Outputs
     // =========================================================================
     assign psum_A_rdata = psum_A_sram_rdata[BANK_SEL_WIDTH'(psum_A_read_bank_sel)];
     assign psum_B_rdata = psum_B_sram_rdata[BANK_SEL_WIDTH'(psum_B_read_bank_sel)];
