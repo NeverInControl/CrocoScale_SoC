@@ -1,5 +1,5 @@
 # Sub-modules (Xilinx Virtex UltraScale+ VCU118 Vivado Emulation)
--f ../libs/axi_lib.f
+-f internal/axi_lib_vivado.f
 -f efpga_subsystem_vivado.f
 
 # SoC Clock/Reset, Core Top & VCU118 Differential Clock Wrapper

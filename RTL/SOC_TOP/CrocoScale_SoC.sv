@@ -2,7 +2,7 @@
 
 module crocoscale_soc #(
     parameter int NUM_SLOTS        = 1,          // Dynamically scales Crossbar, Bridges, and eFPGA
-    parameter int MEM_SIZE         = 128*1024,   
+    parameter int MEM_SIZE         = 24*1024*1024,
     parameter logic [31:0] HW_VERSION = 32'hFAB00001,
     parameter int AXI_ID_WIDTH     = 8
 )(

@@ -23,12 +23,33 @@ if {[llength $old_sim_files] > 0} {
 }
 
 # ------------------------------------------------------------------------------
-# 2. Clean existing design sources from sources_1 (Preserves files on disk!)
+# 2. Clean existing OOC blocksets and design sources from sources_1 (Preserves files on disk!)
 # ------------------------------------------------------------------------------
-puts "==> Step 2: Clearing current design sources from sources_1..."
+puts "==> Step 2: Clearing existing OOC blocksets and design sources from sources_1..."
+set ooc_modules [list \
+    neorv32_axi_wrapper \
+    FLUT51PSDM \
+    AXIL_S_IO_W \
+    AXI_M_IO_W \
+    EXT_PMOD \
+    NPU_ACCUM_N \
+    NPU_ACCUM_S \
+    NPU_CTRL_CFG \
+    NPU_SLICE \
+    N_term_RAM_IO \
+    SOC_DEBUG_IO \
+    S_term_RAM_IO \
+]
+foreach mod $ooc_modules {
+    if {[get_filesets -quiet $mod] ne ""} {
+        catch { delete_fileset [get_filesets $mod] }
+        puts "    Removed existing OOC blockset '$mod' for clean re-creation."
+    }
+}
+
 set old_src_files [get_files -quiet -of_objects [get_filesets sources_1]]
 if {[llength $old_src_files] > 0} {
-    remove_files $old_src_files
+    remove_files -fileset sources_1 $old_src_files
     puts "    Removed [llength $old_src_files] old design source references from sources_1."
 }
 
@@ -130,6 +151,7 @@ set sim_only_files [concat \
     [glob -nocomplain "$repo_root/SOFT_LOGIC/flex/*.sv"] \
     [glob -nocomplain "$repo_root/TEST/NPU/TestBenches/*.sv"] \
     [list \
+        [file normalize "$repo_root/RTL/AXI_LIB/axi_ram.v"] \
         [file normalize "$repo_root/TEST/SoftLogic/common/efpga_boundary_harness.sv"] \
         [file normalize "$repo_root/TEST/SoftLogic/common/load_fabric_bitstream.svh"] \
         [file normalize "$repo_root/TEST/SoftLogic/flex/eFPGA_top_flex_harness.sv"] \
@@ -150,10 +172,11 @@ foreach sf $sim_only_files {
 set_property include_dirs [list [file normalize "$repo_root/TEST/SoftLogic/common"]] [get_filesets sim_1]
 puts "    Added Soft-Logic controllers, boundary harness, and all testbenches to sim_1."
 
-# Exclude full FABulous fabric top from simulation so sim_1 resolves eFPGA_top to eFPGA_top_flex_harness.sv
+# Exclude full FABulous fabric top and UltraRAM wrapper from simulation so sim_1 resolves eFPGA_top to eFPGA_top_flex_harness.sv and axi_ram to RTL/AXI_LIB/axi_ram.v
 set fab_synth_only [list \
     [file normalize "$repo_root/FABulousProject/CrocoScale_Fabric/Fabric/eFPGA_top.v"] \
     [file normalize "$repo_root/FABulousProject/CrocoScale_Fabric/Fabric/eFPGA.v"] \
+    [file normalize "$repo_root/VIVADO/axi_ram.v"] \
 ]
 foreach ff $fab_synth_only {
     set fobj [get_files -quiet -of_objects [get_filesets sources_1] $ff]
@@ -161,35 +184,39 @@ foreach ff $fab_synth_only {
         set_property used_in_simulation false $fobj
     }
 }
-puts "    Marked real eFPGA_top.v and eFPGA.v as USED_IN_SIMULATION = 0 (synthesis/implementation only)."
+puts "    Marked real eFPGA_top.v, eFPGA.v, and VIVADO/axi_ram.v as USED_IN_SIMULATION = 0 (synthesis/implementation only)."
 
 # ------------------------------------------------------------------------------
 # 6. Configure VCU118 Target Constraints in constrs_1
 # ------------------------------------------------------------------------------
-puts "==> Step 6: Switching active constraints in constrs_1 to vcu118.xdc..."
+puts "==> Step 6: Linking VCU118 physical, timing, and eFPGA loop constraints in-place..."
 set proj_dir [get_property DIRECTORY [current_project]]
 
-set old_nexys_xdc [get_files -quiet -of_objects [get_filesets constrs_1] *nexys_video.xdc]
-if {[llength $old_nexys_xdc] > 0} {
-    set_property IS_ENABLED false $old_nexys_xdc
-    puts "    Disabled legacy nexys_video.xdc in constrs_1."
+set old_constrs_files [get_files -quiet -of_objects [get_filesets constrs_1]]
+if {[llength $old_constrs_files] > 0} {
+    remove_files -fileset constrs_1 $old_constrs_files
+    puts "    Removed [llength $old_constrs_files] old constraint references from constrs_1."
 }
 
-set vcu118_xdc [file normalize "$proj_dir/CrocoScale_SoC.srcs/constrs_1/imports/new/vcu118.xdc"]
-if {![file exists $vcu118_xdc]} {
-    set vcu118_xdc [file normalize "$repo_root/VIVADO/vcu118.xdc"]
-}
-
-if {[file exists $vcu118_xdc]} {
-    set cur_vcu_xdc [get_files -quiet -of_objects [get_filesets constrs_1] *vcu118.xdc]
-    if {[llength $cur_vcu_xdc] == 0} {
-        add_files -fileset constrs_1 -norecurse $vcu118_xdc
-        set cur_vcu_xdc [get_files -quiet -of_objects [get_filesets constrs_1] *vcu118.xdc]
+set active_xdc_files [list \
+    [file normalize "$repo_root/VIVADO/efpga_loops.xdc"] \
+    [file normalize "$repo_root/VIVADO/vcu118.xdc"] \
+]
+foreach xf $active_xdc_files {
+    if {[file exists $xf]} {
+        add_files -fileset constrs_1 -norecurse $xf
+        set_property IS_ENABLED true [get_files -of_objects [get_filesets constrs_1] $xf]
+        puts "    Linked active constraint file: $xf"
+    } else {
+        puts "    WARNING: Constraint file not found: $xf"
     }
-    set_property IS_ENABLED true $cur_vcu_xdc
-    puts "    Enabled active VCU118 constraints: $vcu118_xdc"
-} else {
-    puts "    WARNING: vcu118.xdc not found at $vcu118_xdc!"
+}
+
+set nexys_xdc [file normalize "$repo_root/VIVADO/nexys_video.xdc"]
+if {[file exists $nexys_xdc]} {
+    add_files -fileset constrs_1 -norecurse $nexys_xdc
+    set_property IS_ENABLED false [get_files -of_objects [get_filesets constrs_1] $nexys_xdc]
+    puts "    Linked Nexys Video constraint file (IS_ENABLED = false): $nexys_xdc"
 }
 
 # ------------------------------------------------------------------------------
@@ -216,16 +243,18 @@ set_property -dict [list \
 # 9. Attach DRC Crash Prevention Hook (disable_drc.tcl) & Clear Stale Checkpoints
 # ------------------------------------------------------------------------------
 puts "==> Step 9: Attaching DRC loop & stack overflow crash prevention hook..."
-set drc_hook [file normalize "$proj_dir/disable_drc.tcl"]
+set drc_hook [file normalize "$repo_root/scripts/disable_drc.tcl"]
 if {![file exists $drc_hook]} {
-    set drc_hook [file normalize "$repo_root/scripts/disable_drc.tcl"]
+    set drc_hook [file normalize "$proj_dir/disable_drc.tcl"]
 }
 
 if {[file exists $drc_hook]} {
-    set_property STEPS.OPT_DESIGN.TCL.PRE   $drc_hook [get_runs impl_1]
-    set_property STEPS.PLACE_DESIGN.TCL.PRE $drc_hook [get_runs impl_1]
-    set_property STEPS.ROUTE_DESIGN.TCL.PRE $drc_hook [get_runs impl_1]
-    puts "    Attached disable_drc.tcl to OPT_DESIGN, PLACE_DESIGN, and ROUTE_DESIGN on impl_1."
+    set_property STEPS.OPT_DESIGN.TCL.PRE                 $drc_hook [get_runs impl_1]
+    set_property STEPS.PLACE_DESIGN.TCL.PRE               $drc_hook [get_runs impl_1]
+    set_property STEPS.PHYS_OPT_DESIGN.TCL.PRE            $drc_hook [get_runs impl_1]
+    set_property STEPS.ROUTE_DESIGN.TCL.PRE               $drc_hook [get_runs impl_1]
+    set_property STEPS.POST_ROUTE_PHYS_OPT_DESIGN.TCL.PRE $drc_hook [get_runs impl_1]
+    puts "    Attached disable_drc.tcl to OPT, PLACE, PHYS_OPT, ROUTE, and POST_ROUTE_PHYS_OPT on impl_1."
 } else {
     puts "    WARNING: disable_drc.tcl not found at $drc_hook!"
 }
