@@ -8,10 +8,10 @@
 (* blackbox *)
 module psum_requant_container #(
     parameter integer PSUM_WIDTH       = 32,
-    parameter integer PSUM_WORDS       = 256,
+    parameter integer PSUM_WORDS       = 512,
     parameter integer SCALE_WIDTH      = 16,
     parameter integer ACTIVATION_WIDTH = 8,
-    parameter integer PSUM_ADDR_WIDTH  = 8,
+    parameter integer PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS),
     parameter integer PROD_WIDTH       = 48,
     parameter integer SHIFT_WIDTH      = 6,
     parameter integer QUANT_CFG_WIDTH  = 30

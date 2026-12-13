@@ -1,19 +1,20 @@
 `timescale 1ns / 1ps
 
 module npu_wrapper #(
-    parameter int ARRAY_HEIGHT     = 8,
-    parameter int ARRAY_WIDTH      = 8,
-    parameter int TILE_SIZE        = 16,
-    parameter int ACT_HALO_PAD     = 2,
-    parameter int ACTIVATION_WIDTH = 8,
-    parameter int WEIGHT_WIDTH     = 8,
-    parameter int PSUM_WIDTH       = 32,
+    parameter int ARRAY_HEIGHT      = 8,
+    parameter int ARRAY_WIDTH       = 8,
+    parameter int TILE_SIZE         = 16,
+    parameter int ACT_HALO_PAD      = 2,
+    parameter int PSUM_WORDS        = 512,
+    parameter int ACT_WORDS         = 1024,
+    parameter int ACTIVATION_WIDTH  = 8,
+    parameter int WEIGHT_WIDTH      = 8,
+    parameter int PSUM_WIDTH        = 32,
     parameter int SCALE_WIDTH       = 16,
     parameter bit ENABLE_INT4_MAC   = 1'b1,
+    parameter bit ACT_DUAL_PORT     = 1'b0,
     parameter int USE_LADDER_CLOCKS = target_config_pkg::TARGET_USE_LADDER_CLOCKS,
 
-    localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE,
-    localparam int ACT_WORDS        = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD,
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS),
     localparam int ACT_ADDR_WIDTH   = $clog2(ACT_WORDS),
     localparam int NUM_ACT_BANKS    = ARRAY_HEIGHT,
@@ -33,6 +34,7 @@ module npu_wrapper #(
     input  wire                                                          weight_unsigned,
     input  wire                                                          act_int4_en,
     input  wire        [1:0]                                             psum_in_shift,
+    input  wire        [1:0]                                             psum_rdata_mode,
 
     input  wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]            crossbar_sel,
 
@@ -60,10 +62,9 @@ module npu_wrapper #(
 
     input  wire        [NUM_ACT_BANKS-1:0]                               ext_act_sram_we,
     input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_addr,
+    input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_waddr,
     input  wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         ext_act_sram_wdata,
-    output wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         act_sram_rdata,
-
-    output wire signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]           out_act
+    output wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         act_sram_rdata
 );
 
     wire        [ARRAY_WIDTH-1:0][PSUM_ADDR_WIDTH-1:0] psum_A_sram_addr;
@@ -103,25 +104,25 @@ module npu_wrapper #(
         .ACT_WORDS       (ACT_WORDS),
         .ACTIVATION_WIDTH(ACTIVATION_WIDTH),
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
-        .XBAR_SEL_WIDTH  (XBAR_SEL_WIDTH)
+        .XBAR_SEL_WIDTH  (XBAR_SEL_WIDTH),
+        .ACT_DUAL_PORT   (ACT_DUAL_PORT)
     ) act_buffer_stage (
-        .act_clk_i          (effective_act_clk),
+        .act_clk_i           (effective_act_clk),
         .ext_act_sram_we     (ext_act_sram_we),
         .ext_act_sram_addr   (ext_act_sram_addr),
+        .ext_act_sram_waddr  (ext_act_sram_waddr),
         .ext_act_sram_wdata  (ext_act_sram_wdata),
         .act_sram_rdata      (act_sram_rdata),
         .weight_shift_in     (weight_shift_in),
         .weight_shift_en     (weight_shift_en),
         .crossbar_sel        (crossbar_sel),
-        .out_act             (out_act),
 
         .npu_clk_core        (act_forwarded_core_clk),
         .clk_o               (),
         .act_sram_rdata_east (act_rdata_core),
         .weight_shift_in_east(weight_shift_in_core),
         .weight_shift_en_east(weight_shift_en_core),
-        .crossbar_sel_east   (crossbar_sel_core),
-        .out_act_east        (requant_out_act)
+        .crossbar_sel_east   (crossbar_sel_core)
     );
 
     compute_core_top #(
@@ -129,6 +130,8 @@ module npu_wrapper #(
         .ARRAY_WIDTH     (ARRAY_WIDTH),
         .TILE_SIZE       (TILE_SIZE),
         .ACT_HALO_PAD    (ACT_HALO_PAD),
+        .PSUM_WORDS      (PSUM_WORDS),
+        .ACT_WORDS       (ACT_WORDS),
         .ACTIVATION_WIDTH(ACTIVATION_WIDTH),
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
@@ -151,6 +154,7 @@ module npu_wrapper #(
         .quant_shift_en      (quant_shift_en),
         .psum_skew_en        (psum_skew_en),
         .compute_bank_swap   (compute_bank_swap),
+        .psum_rdata_mode     (psum_rdata_mode),
         .psum_A_addr         (psum_A_addr),
         .psum_A_we           (psum_A_we),
         .psum_A_wdata        (psum_A_wdata),
@@ -170,7 +174,8 @@ module npu_wrapper #(
         .psum_B_sram_we      (psum_B_sram_we),
         .psum_B_sram_wdata   (psum_B_sram_wdata),
         .psum_B_sram_rdata   (psum_B_sram_rdata),
-        .quant_cfg_out       (quant_cfg)
+        .quant_cfg_out       (quant_cfg),
+        .requant_out_act     (requant_out_act)
     );
 
     psum_requant_top #(

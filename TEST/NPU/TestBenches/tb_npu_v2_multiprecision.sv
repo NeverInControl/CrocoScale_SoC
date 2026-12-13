@@ -183,6 +183,7 @@ module tb_npu_v2_multiprecision;
     logic                   npu_array_en, npu_psum_sys_en, npu_psum_lut_en;
     logic                   npu_act_uns, npu_wgt_uns, npu_int4_en;
     logic [1:0]             npu_psum_shift;
+    logic [1:0]             npu_rdata_mode;
     logic [7:0][3:0]        npu_xbar_sel;
     logic signed [7:0][7:0] npu_w_shift_in;
     logic [7:0]             npu_w_shift_en;
@@ -190,18 +191,17 @@ module tb_npu_v2_multiprecision;
     logic [29:0]            npu_q_in;
     logic                   npu_q_en;
     logic                   npu_skew_en, npu_bank_swap;
-    logic [7:0]             npu_pa_addr, npu_pb_addr;
+    logic [8:0]             npu_pa_addr, npu_pb_addr;
     logic [7:0]             npu_pa_we,   npu_pb_we;
     logic signed [31:0]     npu_pa_wdata, npu_pb_wdata;
     logic [2:0]             npu_pa_rsel, npu_pb_rsel;
     wire  signed [31:0]     npu_pa_rdata, npu_pb_rdata;
     logic [7:0]             npu_act_we;
-    logic [7:0][8:0]        npu_act_addr;
+    logic [7:0][9:0]        npu_act_addr;
     logic signed [7:0][7:0] npu_act_wdata;
     wire  signed [7:0][7:0] npu_act_rdata;
-    wire  signed [7:0][7:0] npu_out_act;
 
-    npu_wrapper #(.ENABLE_INT4_MAC(1'b1)) u_npu (
+    npu_wrapper #(.ENABLE_INT4_MAC(1'b1), .ACT_DUAL_PORT(1'b0)) u_npu (
         .clk_i               (clk),
         .act_clk_i           ({8{clk}}),
         .rst_n               (rst_n),
@@ -212,6 +212,7 @@ module tb_npu_v2_multiprecision;
         .weight_unsigned     (npu_wgt_uns),
         .act_int4_en         (npu_int4_en),
         .psum_in_shift       (npu_psum_shift),
+        .psum_rdata_mode     (npu_rdata_mode),
         .crossbar_sel        (npu_xbar_sel),
         .weight_shift_in     (npu_w_shift_in),
         .weight_shift_en     (npu_w_shift_en),
@@ -232,13 +233,297 @@ module tb_npu_v2_multiprecision;
         .psum_B_rdata        (npu_pb_rdata),
         .ext_act_sram_we     (npu_act_we),
         .ext_act_sram_addr   (npu_act_addr),
+        .ext_act_sram_waddr  ('0),
         .ext_act_sram_wdata  (npu_act_wdata),
-        .act_sram_rdata      (npu_act_rdata),
-        .out_act             (npu_out_act)
+        .act_sram_rdata      (npu_act_rdata)
+    );
+
+    // =========================================================================
+    // Perimeter BEL Harness (1P Default-0 & 2P Bypass/Lock) + 2P npu_wrapper DUT
+    // =========================================================================
+    logic        [7:0]       h_pmod_i, h_fab_pmod_o, h_fab_pmod_oe;
+    wire         [7:0]       h1_pmod_o, h1_pmod_oe, h1_fab_pmod_i;
+    wire         [7:0]       h2_pmod_o, h2_pmod_oe, h2_fab_pmod_i;
+    wire         [7:0]       h_lock_pmod_oe;
+    logic        [3:0][7:0]  h_soc_dbg_out, h_fab_dbg_in;
+    logic        [3:0]       h_soc_rst_n,   h_fab_irq;
+    wire         [3:0][7:0]  h1_soc_dbg_in, h1_fab_dbg_out;
+    wire         [3:0]       h1_soc_irq,    h1_fab_rst_n;
+    wire         [3:0][7:0]  h2_soc_dbg_in, h2_fab_dbg_out;
+    wire         [3:0]       h2_soc_irq,    h2_fab_rst_n;
+
+    logic                    h_fab_arr_en, h_fab_sys_en, h_fab_lut_en, h_fab_skew_en, h_fab_bswap, h_fab_sw_w;
+    logic        [29:0]      h_fab_q_in;
+    logic                    h_fab_q_en, h_fab_a_uns, h_fab_w_uns, h_fab_i4_en;
+    logic        [1:0]       h_fab_pshift, h_fab_rmode;
+    logic        [7:0][3:0]  h_fab_xbar;
+    logic signed [7:0][7:0]  h_fab_win;
+    logic        [7:0]       h_fab_wse, h_fab_act_we;
+    logic        [7:0][9:0]  h_fab_act_raddr, h_fab_act_waddr;
+    logic        [7:0][7:0]  h_fab_act_wdata;
+    logic        [8:0]       h_fab_pa_addr, h_fab_pb_addr;
+    logic        [7:0]       h_fab_pa_we,   h_fab_pb_we;
+    logic signed [31:0]      h_fab_pa_wdata, h_fab_pb_wdata;
+    logic        [2:0]       h_fab_pa_rsel,  h_fab_pb_rsel;
+
+    wire         [7:0]       h1_act_clk;
+    wire                     h1_arr_en, h1_sys_en, h1_lut_en, h1_skew_en, h1_bswap, h1_sw_w, h1_q_en;
+    wire                     h1_a_uns, h1_w_uns, h1_i4_en;
+    wire         [1:0]       h1_pshift, h1_rmode;
+    wire         [29:0]      h1_q_in;
+    wire         [7:0][3:0]  h1_xbar;
+    wire signed  [7:0][7:0]  h1_win;
+    wire         [7:0]       h1_wse, h1_act_we;
+    wire         [7:0][9:0]  h1_act_raddr, h1_act_waddr;
+    wire         [7:0][7:0]  h1_act_wdata, h1_fab_act_rdata;
+    wire         [8:0]       h1_pa_addr, h1_pb_addr;
+    wire         [7:0]       h1_pa_we,   h1_pb_we;
+    wire signed  [31:0]      h1_pa_wdata, h1_pb_wdata, h1_fab_pa_rdata, h1_fab_pb_rdata;
+    wire         [2:0]       h1_pa_rsel,  h1_pb_rsel;
+
+    wire         [7:0]       h2_act_clk;
+    wire                     h2_arr_en, h2_sys_en, h2_lut_en, h2_skew_en, h2_bswap, h2_sw_w, h2_q_en;
+    wire                     h2_a_uns, h2_w_uns, h2_i4_en;
+    wire         [1:0]       h2_pshift, h2_rmode;
+    wire         [29:0]      h2_q_in;
+    wire         [7:0][3:0]  h2_xbar;
+    wire signed  [7:0][7:0]  h2_win;
+    wire         [7:0]       h2_wse, h2_act_we;
+    wire         [7:0][9:0]  h2_act_raddr, h2_act_waddr;
+    wire         [7:0][7:0]  h2_act_wdata, h2_npu_act_rdata, h2_fab_act_rdata;
+    wire         [8:0]       h2_pa_addr, h2_pb_addr;
+    wire         [7:0]       h2_pa_we,   h2_pb_we;
+    wire signed  [31:0]      h2_pa_wdata, h2_pb_wdata, h2_npu_pa_rdata, h2_npu_pb_rdata, h2_fab_pa_rdata, h2_fab_pb_rdata;
+    wire         [2:0]       h2_pa_rsel,  h2_pb_rsel;
+
+    wire                     hl_q_en;
+    wire         [7:0]       hl_act_we, hl_wse, hl_pa_we, hl_pb_we;
+
+    // 1P Default-0 Harness (all ConfigBits == 0 -> registered, unlocked, PMOD all-inputs)
+    efpga_boundary_harness #(
+        .ACT_DUAL_PORT(1'b0)
+    ) u_harness_1p_default (
+        .clk_i(clk),
+        .s_axil_awaddr(10'd0), .s_axil_awprot(3'd0), .s_axil_awvalid(1'b0), .s_axil_awready(),
+        .s_axil_wdata(32'd0), .s_axil_wstrb(4'd0), .s_axil_wvalid(1'b0), .s_axil_wready(),
+        .s_axil_bresp(), .s_axil_bvalid(), .s_axil_bready(1'b0),
+        .s_axil_araddr(10'd0), .s_axil_arprot(3'd0), .s_axil_arvalid(1'b0), .s_axil_arready(),
+        .s_axil_rdata(), .s_axil_rresp(), .s_axil_rvalid(), .s_axil_rready(1'b0),
+        .m_axi_awaddr(), .m_axi_awlen(), .m_axi_awsize(), .m_axi_awburst(), .m_axi_awlock(), .m_axi_awcache(),
+        .m_axi_awvalid(), .m_axi_awready(1'b0), .m_axi_wdata(), .m_axi_wstrb(), .m_axi_wlast(), .m_axi_wvalid(),
+        .m_axi_wready(1'b0), .m_axi_bresp(2'd0), .m_axi_bvalid(1'b0), .m_axi_bready(),
+        .m_axi_araddr(), .m_axi_arlen(), .m_axi_arsize(), .m_axi_arburst(), .m_axi_arlock(), .m_axi_arcache(),
+        .m_axi_arvalid(), .m_axi_arready(1'b0), .m_axi_rdata(32'd0), .m_axi_rresp(2'd0), .m_axi_rlast(1'b0),
+        .m_axi_rvalid(1'b0), .m_axi_rready(),
+        .pmod_io_i(h_pmod_i), .pmod_io_o(h1_pmod_o), .pmod_io_oe_o(h1_pmod_oe),
+        .soc_debug_out_i(h_soc_dbg_out), .soc_debug_in_o(h1_soc_dbg_in),
+        .soc_usr_irq_o(h1_soc_irq), .soc_slot_soft_rst_n_i(h_soc_rst_n),
+        .npu_act_clk(h1_act_clk), .npu_array_en(h1_arr_en), .npu_psum_systolic_en(h1_sys_en),
+        .npu_psum_lut_en(h1_lut_en), .npu_psum_skew_en(h1_skew_en), .npu_compute_bank_swap(h1_bswap),
+        .npu_swap_weights(h1_sw_w), .npu_quant_shift_in(h1_q_in), .npu_quant_shift_en(h1_q_en),
+        .npu_act_unsigned(h1_a_uns), .npu_weight_unsigned(h1_w_uns), .npu_act_int4_en(h1_i4_en),
+        .npu_psum_in_shift(h1_pshift), .npu_psum_rdata_mode(h1_rmode),
+        .npu_crossbar_sel(h1_xbar), .npu_weight_shift_in(h1_win), .npu_weight_shift_en(h1_wse),
+        .npu_ext_act_sram_we(h1_act_we), .npu_ext_act_sram_addr(h1_act_raddr), .npu_ext_act_sram_waddr(h1_act_waddr),
+        .npu_ext_act_sram_wdata(h1_act_wdata), .npu_act_sram_rdata(h_fab_act_wdata),
+        .npu_psum_A_addr(h1_pa_addr), .npu_psum_A_we(h1_pa_we), .npu_psum_A_wdata(h1_pa_wdata),
+        .npu_psum_A_read_bank_sel(h1_pa_rsel), .npu_psum_A_rdata(h_fab_pa_wdata),
+        .npu_psum_B_addr(h1_pb_addr), .npu_psum_B_we(h1_pb_we), .npu_psum_B_wdata(h1_pb_wdata),
+        .npu_psum_B_read_bank_sel(h1_pb_rsel), .npu_psum_B_rdata(h_fab_pb_wdata),
+        .fab_axil_awaddr(), .fab_axil_awprot(), .fab_axil_awvalid(), .fab_axil_awready(1'b0),
+        .fab_axil_wdata(), .fab_axil_wstrb(), .fab_axil_wvalid(), .fab_axil_wready(1'b0),
+        .fab_axil_bresp(2'd0), .fab_axil_bvalid(1'b0), .fab_axil_bready(),
+        .fab_axil_araddr(), .fab_axil_arprot(), .fab_axil_arvalid(), .fab_axil_arready(1'b0),
+        .fab_axil_rdata(32'd0), .fab_axil_rresp(2'd0), .fab_axil_rvalid(1'b0), .fab_axil_rready(),
+        .fab_axi_awaddr(32'd0), .fab_axi_awlen(8'd0), .fab_axi_awsize(3'd0), .fab_axi_awburst(2'd0),
+        .fab_axi_awlock(1'b0), .fab_axi_awcache(4'd0), .fab_axi_awvalid(1'b0), .fab_axi_awready(),
+        .fab_axi_wdata(32'd0), .fab_axi_wstrb(4'd0), .fab_axi_wlast(1'b0), .fab_axi_wvalid(1'b0), .fab_axi_wready(),
+        .fab_axi_bresp(), .fab_axi_bvalid(), .fab_axi_bready(1'b0),
+        .fab_axi_araddr(32'd0), .fab_axi_arlen(8'd0), .fab_axi_arsize(3'd0), .fab_axi_arburst(2'd0),
+        .fab_axi_arlock(1'b0), .fab_axi_arcache(4'd0), .fab_axi_arvalid(1'b0), .fab_axi_arready(),
+        .fab_axi_rdata(), .fab_axi_rresp(), .fab_axi_rlast(), .fab_axi_rvalid(), .fab_axi_rready(1'b0),
+        .fab_pmod_i(h1_fab_pmod_i), .fab_pmod_o(h_fab_pmod_o), .fab_pmod_oe(h_fab_pmod_oe),
+        .fab_npu_array_en(h_fab_arr_en), .fab_npu_psum_systolic_en(h_fab_sys_en), .fab_npu_psum_lut_en(h_fab_lut_en),
+        .fab_npu_psum_skew_en(h_fab_skew_en), .fab_npu_compute_bank_swap(h_fab_bswap), .fab_npu_swap_weights(h_fab_sw_w),
+        .fab_npu_quant_shift_in(h_fab_q_in), .fab_npu_quant_shift_en(h_fab_q_en),
+        .fab_npu_act_unsigned(h_fab_a_uns), .fab_npu_weight_unsigned(h_fab_w_uns), .fab_npu_act_int4_en(h_fab_i4_en),
+        .fab_npu_psum_in_shift(h_fab_pshift), .fab_npu_psum_rdata_mode(h_fab_rmode),
+        .fab_crossbar_sel(h_fab_xbar), .fab_weight_shift_in(h_fab_win), .fab_weight_shift_en(h_fab_wse),
+        .fab_ext_act_sram_we(h_fab_act_we), .fab_ext_act_sram_addr(h_fab_act_raddr), .fab_ext_act_sram_waddr(h_fab_act_waddr),
+        .fab_ext_act_sram_wdata(h_fab_act_wdata), .fab_act_sram_rdata(h1_fab_act_rdata),
+        .fab_psum_A_addr(h_fab_pa_addr), .fab_psum_A_we(h_fab_pa_we), .fab_psum_A_wdata(h_fab_pa_wdata),
+        .fab_psum_A_read_bank_sel(h_fab_pa_rsel), .fab_psum_A_rdata(h1_fab_pa_rdata),
+        .fab_psum_B_addr(h_fab_pb_addr), .fab_psum_B_we(h_fab_pb_we), .fab_psum_B_wdata(h_fab_pb_wdata),
+        .fab_psum_B_read_bank_sel(h_fab_pb_rsel), .fab_psum_B_rdata(h1_fab_pb_rdata),
+        .fab_debug_out_o(h1_fab_dbg_out), .fab_debug_in_i(h_fab_dbg_in),
+        .fab_usr_irq_i(h_fab_irq), .fab_slot_soft_rst_n_o(h1_fab_rst_n)
+    );
+
+    // 2P Bypass Harness (BYPASS_IN_REG=1, BYPASS_OUT_REG=1, TIE_OFF_OE_N=1; BYPASS_RST=0/BYPASS_IRQ=0 on slot 0 to verify independence!)
+    efpga_boundary_harness #(
+        .ACT_DUAL_PORT(1'b1),
+        .CFG_SLICE    ({8{9'b1_1000_0000}}),
+        .CFG_ACCUM_A  (10'b11_0000_0000),
+        .CFG_ACCUM_B  (10'b11_0000_0000),
+        .CFG_NPU_CTRL (12'b1000_0000_0000),
+        .CFG_DEBUG    ({6'b11_1100, 6'b11_1100, 6'b11_1100, 6'b11_0000}),
+        .CFG_PMOD     (13'b0_0_00000000_1_1_1)
+    ) u_harness_2p_bypass (
+        .clk_i(clk),
+        .s_axil_awaddr(10'd0), .s_axil_awprot(3'd0), .s_axil_awvalid(1'b0), .s_axil_awready(),
+        .s_axil_wdata(32'd0), .s_axil_wstrb(4'd0), .s_axil_wvalid(1'b0), .s_axil_wready(),
+        .s_axil_bresp(), .s_axil_bvalid(), .s_axil_bready(1'b0),
+        .s_axil_araddr(10'd0), .s_axil_arprot(3'd0), .s_axil_arvalid(1'b0), .s_axil_arready(),
+        .s_axil_rdata(), .s_axil_rresp(), .s_axil_rvalid(), .s_axil_rready(1'b0),
+        .m_axi_awaddr(), .m_axi_awlen(), .m_axi_awsize(), .m_axi_awburst(), .m_axi_awlock(), .m_axi_awcache(),
+        .m_axi_awvalid(), .m_axi_awready(1'b0), .m_axi_wdata(), .m_axi_wstrb(), .m_axi_wlast(), .m_axi_wvalid(),
+        .m_axi_wready(1'b0), .m_axi_bresp(2'd0), .m_axi_bvalid(1'b0), .m_axi_bready(),
+        .m_axi_araddr(), .m_axi_arlen(), .m_axi_arsize(), .m_axi_arburst(), .m_axi_arlock(), .m_axi_arcache(),
+        .m_axi_arvalid(), .m_axi_arready(1'b0), .m_axi_rdata(32'd0), .m_axi_rresp(2'd0), .m_axi_rlast(1'b0),
+        .m_axi_rvalid(1'b0), .m_axi_rready(),
+        .pmod_io_i(h_pmod_i), .pmod_io_o(h2_pmod_o), .pmod_io_oe_o(h2_pmod_oe),
+        .soc_debug_out_i(h_soc_dbg_out), .soc_debug_in_o(h2_soc_dbg_in),
+        .soc_usr_irq_o(h2_soc_irq), .soc_slot_soft_rst_n_i(h_soc_rst_n),
+        .npu_act_clk(h2_act_clk), .npu_array_en(h2_arr_en), .npu_psum_systolic_en(h2_sys_en),
+        .npu_psum_lut_en(h2_lut_en), .npu_psum_skew_en(h2_skew_en), .npu_compute_bank_swap(h2_bswap),
+        .npu_swap_weights(h2_sw_w), .npu_quant_shift_in(h2_q_in), .npu_quant_shift_en(h2_q_en),
+        .npu_act_unsigned(h2_a_uns), .npu_weight_unsigned(h2_w_uns), .npu_act_int4_en(h2_i4_en),
+        .npu_psum_in_shift(h2_pshift), .npu_psum_rdata_mode(h2_rmode),
+        .npu_crossbar_sel(h2_xbar), .npu_weight_shift_in(h2_win), .npu_weight_shift_en(h2_wse),
+        .npu_ext_act_sram_we(h2_act_we), .npu_ext_act_sram_addr(h2_act_raddr), .npu_ext_act_sram_waddr(h2_act_waddr),
+        .npu_ext_act_sram_wdata(h2_act_wdata), .npu_act_sram_rdata(h2_npu_act_rdata),
+        .npu_psum_A_addr(h2_pa_addr), .npu_psum_A_we(h2_pa_we), .npu_psum_A_wdata(h2_pa_wdata),
+        .npu_psum_A_read_bank_sel(h2_pa_rsel), .npu_psum_A_rdata(h2_npu_pa_rdata),
+        .npu_psum_B_addr(h2_pb_addr), .npu_psum_B_we(h2_pb_we), .npu_psum_B_wdata(h2_pb_wdata),
+        .npu_psum_B_read_bank_sel(h2_pb_rsel), .npu_psum_B_rdata(h2_npu_pb_rdata),
+        .fab_axil_awaddr(), .fab_axil_awprot(), .fab_axil_awvalid(), .fab_axil_awready(1'b0),
+        .fab_axil_wdata(), .fab_axil_wstrb(), .fab_axil_wvalid(), .fab_axil_wready(1'b0),
+        .fab_axil_bresp(2'd0), .fab_axil_bvalid(1'b0), .fab_axil_bready(),
+        .fab_axil_araddr(), .fab_axil_arprot(), .fab_axil_arvalid(), .fab_axil_arready(1'b0),
+        .fab_axil_rdata(32'd0), .fab_axil_rresp(2'd0), .fab_axil_rvalid(1'b0), .fab_axil_rready(),
+        .fab_axi_awaddr(32'd0), .fab_axi_awlen(8'd0), .fab_axi_awsize(3'd0), .fab_axi_awburst(2'd0),
+        .fab_axi_awlock(1'b0), .fab_axi_awcache(4'd0), .fab_axi_awvalid(1'b0), .fab_axi_awready(),
+        .fab_axi_wdata(32'd0), .fab_axi_wstrb(4'd0), .fab_axi_wlast(1'b0), .fab_axi_wvalid(1'b0), .fab_axi_wready(),
+        .fab_axi_bresp(), .fab_axi_bvalid(), .fab_axi_bready(1'b0),
+        .fab_axi_araddr(32'd0), .fab_axi_arlen(8'd0), .fab_axi_arsize(3'd0), .fab_axi_arburst(2'd0),
+        .fab_axi_arlock(1'b0), .fab_axi_arcache(4'd0), .fab_axi_arvalid(1'b0), .fab_axi_arready(),
+        .fab_axi_rdata(), .fab_axi_rresp(), .fab_axi_rlast(), .fab_axi_rvalid(), .fab_axi_rready(1'b0),
+        .fab_pmod_i(h2_fab_pmod_i), .fab_pmod_o(h_fab_pmod_o), .fab_pmod_oe(h_fab_pmod_oe),
+        .fab_npu_array_en(h_fab_arr_en), .fab_npu_psum_systolic_en(h_fab_sys_en), .fab_npu_psum_lut_en(h_fab_lut_en),
+        .fab_npu_psum_skew_en(h_fab_skew_en), .fab_npu_compute_bank_swap(h_fab_bswap), .fab_npu_swap_weights(h_fab_sw_w),
+        .fab_npu_quant_shift_in(h_fab_q_in), .fab_npu_quant_shift_en(h_fab_q_en),
+        .fab_npu_act_unsigned(h_fab_a_uns), .fab_npu_weight_unsigned(h_fab_w_uns), .fab_npu_act_int4_en(h_fab_i4_en),
+        .fab_npu_psum_in_shift(h_fab_pshift), .fab_npu_psum_rdata_mode(h_fab_rmode),
+        .fab_crossbar_sel(h_fab_xbar), .fab_weight_shift_in(h_fab_win), .fab_weight_shift_en(h_fab_wse),
+        .fab_ext_act_sram_we(h_fab_act_we), .fab_ext_act_sram_addr(h_fab_act_raddr), .fab_ext_act_sram_waddr(h_fab_act_waddr),
+        .fab_ext_act_sram_wdata(h_fab_act_wdata), .fab_act_sram_rdata(h2_fab_act_rdata),
+        .fab_psum_A_addr(h_fab_pa_addr), .fab_psum_A_we(h_fab_pa_we), .fab_psum_A_wdata(h_fab_pa_wdata),
+        .fab_psum_A_read_bank_sel(h_fab_pa_rsel), .fab_psum_A_rdata(h2_fab_pa_rdata),
+        .fab_psum_B_addr(h_fab_pb_addr), .fab_psum_B_we(h_fab_pb_we), .fab_psum_B_wdata(h_fab_pb_wdata),
+        .fab_psum_B_read_bank_sel(h_fab_pb_rsel), .fab_psum_B_rdata(h2_fab_pb_rdata),
+        .fab_debug_out_o(h2_fab_dbg_out), .fab_debug_in_i(h_fab_dbg_in),
+        .fab_usr_irq_i(h_fab_irq), .fab_slot_soft_rst_n_o(h2_fab_rst_n)
+    );
+
+    // True Dual-Port (ACT_DUAL_PORT=1) npu_wrapper wired to u_harness_2p_bypass
+    npu_wrapper #(.ENABLE_INT4_MAC(1'b1), .ACT_DUAL_PORT(1'b1)) u_npu_2p (
+        .clk_i               (clk),
+        .act_clk_i           (h2_act_clk),
+        .rst_n               (rst_n),
+        .array_en            (h2_arr_en),
+        .psum_systolic_en    (h2_sys_en),
+        .psum_lut_en         (h2_lut_en),
+        .act_unsigned        (h2_a_uns),
+        .weight_unsigned     (h2_w_uns),
+        .act_int4_en         (h2_i4_en),
+        .psum_in_shift       (h2_pshift),
+        .psum_rdata_mode     (h2_rmode),
+        .crossbar_sel        (h2_xbar),
+        .weight_shift_in     (h2_win),
+        .weight_shift_en     (h2_wse),
+        .swap_weights        (h2_sw_w),
+        .quant_shift_in      (h2_q_in),
+        .quant_shift_en      (h2_q_en),
+        .psum_skew_en        (h2_skew_en),
+        .compute_bank_swap   (h2_bswap),
+        .psum_A_addr         (h2_pa_addr),
+        .psum_A_we           (h2_pa_we),
+        .psum_A_wdata        (h2_pa_wdata),
+        .psum_A_read_bank_sel(h2_pa_rsel),
+        .psum_A_rdata        (h2_npu_pa_rdata),
+        .psum_B_addr         (h2_pb_addr),
+        .psum_B_we           (h2_pb_we),
+        .psum_B_wdata        (h2_pb_wdata),
+        .psum_B_read_bank_sel(h2_pb_rsel),
+        .psum_B_rdata        (h2_npu_pb_rdata),
+        .ext_act_sram_we     (h2_act_we),
+        .ext_act_sram_addr   (h2_act_raddr),
+        .ext_act_sram_waddr  (h2_act_waddr),
+        .ext_act_sram_wdata  (h2_act_wdata),
+        .act_sram_rdata      (h2_npu_act_rdata)
+    );
+
+    // Lock-Testing Harness Instance (WRITE_LOCK=1, WEIGHT_LOCK=1, QUANT_LOCK=1, STATIC_OE=8'hA5 with TIE_OFF_OE_N=0)
+    efpga_boundary_harness #(
+        .ACT_DUAL_PORT(1'b0),
+        .CFG_SLICE    ({8{9'b1_0110_0000}}),
+        .CFG_ACCUM_A  (10'b10_1111_0000),
+        .CFG_ACCUM_B  (10'b10_0000_1111),
+        .CFG_NPU_CTRL (12'b1000_0000_0010),
+        .CFG_PMOD     ({2'b00, 8'hA5, 1'b0, 1'b1, 1'b0})
+    ) u_harness_locks (
+        .clk_i(clk),
+        .s_axil_awaddr(10'd0), .s_axil_awprot(3'd0), .s_axil_awvalid(1'b0), .s_axil_awready(),
+        .s_axil_wdata(32'd0), .s_axil_wstrb(4'd0), .s_axil_wvalid(1'b0), .s_axil_wready(),
+        .s_axil_bresp(), .s_axil_bvalid(), .s_axil_bready(1'b0),
+        .s_axil_araddr(10'd0), .s_axil_arprot(3'd0), .s_axil_arvalid(1'b0), .s_axil_arready(),
+        .s_axil_rdata(), .s_axil_rresp(), .s_axil_rvalid(), .s_axil_rready(1'b0),
+        .m_axi_awaddr(), .m_axi_awlen(), .m_axi_awsize(), .m_axi_awburst(), .m_axi_awlock(), .m_axi_awcache(),
+        .m_axi_awvalid(), .m_axi_awready(1'b0), .m_axi_wdata(), .m_axi_wstrb(), .m_axi_wlast(), .m_axi_wvalid(),
+        .m_axi_wready(1'b0), .m_axi_bresp(2'd0), .m_axi_bvalid(1'b0), .m_axi_bready(),
+        .m_axi_araddr(), .m_axi_arlen(), .m_axi_arsize(), .m_axi_arburst(), .m_axi_arlock(), .m_axi_arcache(),
+        .m_axi_arvalid(), .m_axi_arready(1'b0), .m_axi_rdata(32'd0), .m_axi_rresp(2'd0), .m_axi_rlast(1'b0),
+        .m_axi_rvalid(1'b0), .m_axi_rready(),
+        .pmod_io_i(h_pmod_i), .pmod_io_o(), .pmod_io_oe_o(h_lock_pmod_oe),
+        .soc_debug_out_i(h_soc_dbg_out), .soc_debug_in_o(), .soc_usr_irq_o(), .soc_slot_soft_rst_n_i(h_soc_rst_n),
+        .npu_act_clk(), .npu_array_en(), .npu_psum_systolic_en(), .npu_psum_lut_en(), .npu_psum_skew_en(),
+        .npu_compute_bank_swap(), .npu_swap_weights(), .npu_quant_shift_in(), .npu_quant_shift_en(hl_q_en),
+        .npu_act_unsigned(), .npu_weight_unsigned(), .npu_act_int4_en(), .npu_psum_in_shift(), .npu_psum_rdata_mode(),
+        .npu_crossbar_sel(), .npu_weight_shift_in(), .npu_weight_shift_en(hl_wse),
+        .npu_ext_act_sram_we(hl_act_we), .npu_ext_act_sram_addr(), .npu_ext_act_sram_waddr(),
+        .npu_ext_act_sram_wdata(), .npu_act_sram_rdata('0),
+        .npu_psum_A_addr(), .npu_psum_A_we(hl_pa_we), .npu_psum_A_wdata(), .npu_psum_A_read_bank_sel(), .npu_psum_A_rdata(32'sd0),
+        .npu_psum_B_addr(), .npu_psum_B_we(hl_pb_we), .npu_psum_B_wdata(), .npu_psum_B_read_bank_sel(), .npu_psum_B_rdata(32'sd0),
+        .fab_axil_awaddr(), .fab_axil_awprot(), .fab_axil_awvalid(), .fab_axil_awready(1'b0),
+        .fab_axil_wdata(), .fab_axil_wstrb(), .fab_axil_wvalid(), .fab_axil_wready(1'b0),
+        .fab_axil_bresp(2'd0), .fab_axil_bvalid(1'b0), .fab_axil_bready(),
+        .fab_axil_araddr(), .fab_axil_arprot(), .fab_axil_arvalid(), .fab_axil_arready(1'b0),
+        .fab_axil_rdata(32'd0), .fab_axil_rresp(2'd0), .fab_axil_rvalid(1'b0), .fab_axil_rready(),
+        .fab_axi_awaddr(32'd0), .fab_axi_awlen(8'd0), .fab_axi_awsize(3'd0), .fab_axi_awburst(2'd0),
+        .fab_axi_awlock(1'b0), .fab_axi_awcache(4'd0), .fab_axi_awvalid(1'b0), .fab_axi_awready(),
+        .fab_axi_wdata(32'd0), .fab_axi_wstrb(4'd0), .fab_axi_wlast(1'b0), .fab_axi_wvalid(1'b0), .fab_axi_wready(),
+        .fab_axi_bresp(), .fab_axi_bvalid(), .fab_axi_bready(1'b0),
+        .fab_axi_araddr(32'd0), .fab_axi_arlen(8'd0), .fab_axi_arsize(3'd0), .fab_axi_arburst(2'd0),
+        .fab_axi_arlock(1'b0), .fab_axi_arcache(4'd0), .fab_axi_arvalid(1'b0), .fab_axi_arready(),
+        .fab_axi_rdata(), .fab_axi_rresp(), .fab_axi_rlast(), .fab_axi_rvalid(), .fab_axi_rready(1'b0),
+        .fab_pmod_i(), .fab_pmod_o(h_fab_pmod_o), .fab_pmod_oe(h_fab_pmod_oe),
+        .fab_npu_array_en(h_fab_arr_en), .fab_npu_psum_systolic_en(h_fab_sys_en), .fab_npu_psum_lut_en(h_fab_lut_en),
+        .fab_npu_psum_skew_en(h_fab_skew_en), .fab_npu_compute_bank_swap(h_fab_bswap), .fab_npu_swap_weights(h_fab_sw_w),
+        .fab_npu_quant_shift_in(h_fab_q_in), .fab_npu_quant_shift_en(h_fab_q_en),
+        .fab_npu_act_unsigned(h_fab_a_uns), .fab_npu_weight_unsigned(h_fab_w_uns), .fab_npu_act_int4_en(h_fab_i4_en),
+        .fab_npu_psum_in_shift(h_fab_pshift), .fab_npu_psum_rdata_mode(h_fab_rmode),
+        .fab_crossbar_sel(h_fab_xbar), .fab_weight_shift_in(h_fab_win), .fab_weight_shift_en(h_fab_wse),
+        .fab_ext_act_sram_we(h_fab_act_we), .fab_ext_act_sram_addr(h_fab_act_raddr), .fab_ext_act_sram_waddr(h_fab_act_waddr),
+        .fab_ext_act_sram_wdata(h_fab_act_wdata), .fab_act_sram_rdata(),
+        .fab_psum_A_addr(h_fab_pa_addr), .fab_psum_A_we(h_fab_pa_we), .fab_psum_A_wdata(h_fab_pa_wdata),
+        .fab_psum_A_read_bank_sel(h_fab_pa_rsel), .fab_psum_A_rdata(),
+        .fab_psum_B_addr(h_fab_pb_addr), .fab_psum_B_we(h_fab_pb_we), .fab_psum_B_wdata(h_fab_pb_wdata),
+        .fab_psum_B_read_bank_sel(h_fab_pb_rsel), .fab_psum_B_rdata(),
+        .fab_debug_out_o(), .fab_debug_in_i(h_fab_dbg_in), .fab_usr_irq_i(h_fab_irq), .fab_slot_soft_rst_n_o()
     );
 
     // Helper tasks for npu_wrapper Column-0 and Full-8-Column Skewed Multi-Precision Passes
-    task automatic npu_write_psum(input bit is_B, input int col, input logic [7:0] addr, input logic [31:0] val);
+    task automatic npu_write_psum(input bit is_B, input int col, input logic [8:0] addr, input logic [31:0] val);
         begin
             @(negedge clk);
             npu_psum_sys_en = 1'b0;
@@ -253,11 +538,12 @@ module tb_npu_v2_multiprecision;
         end
     endtask
 
-    task automatic npu_read_psum(input bit is_B, input int col, input logic [7:0] addr, output logic [31:0] val);
+    task automatic npu_read_psum(input bit is_B, input int col, input logic [8:0] addr, output logic [31:0] val);
         begin
             @(negedge clk);
             npu_psum_sys_en = 1'b0;
             npu_skew_en     = 1'b0;
+            npu_rdata_mode  = 2'b00;
             if (!is_B) begin
                 npu_pa_rsel = 3'(col); npu_pa_addr = addr;
             end else begin
@@ -268,23 +554,28 @@ module tb_npu_v2_multiprecision;
         end
     endtask
 
-    task automatic npu_load_act_word0(input logic [7:0] act_vec [0:7]);
+    task automatic npu_load_act_word_at(input logic [9:0] base_addr, input logic [7:0] act_vec [0:7]);
         begin
             @(negedge clk);
             npu_act_we = 8'hFF;
             for (int r = 0; r < 8; r++) begin
-                npu_act_addr[r]  = 9'd0;
+                npu_act_addr[r]  = base_addr;
                 npu_act_wdata[r] = act_vec[r];
                 npu_xbar_sel[r]  = 4'b1000;
             end
-            // Ensure address 1 is zero for idle rows
             @(negedge clk);
             for (int r = 0; r < 8; r++) begin
-                npu_act_addr[r]  = 9'd1;
+                npu_act_addr[r]  = base_addr + 10'd1;
                 npu_act_wdata[r] = 8'h00;
             end
             @(negedge clk);
             npu_act_we = 8'h00;
+        end
+    endtask
+
+    task automatic npu_load_act_word0(input logic [7:0] act_vec [0:7]);
+        begin
+            npu_load_act_word_at(10'd0, act_vec);
         end
     endtask
 
@@ -308,10 +599,11 @@ module tb_npu_v2_multiprecision;
         end
     endtask
 
-    // Exercises exact Cohort-2 (k=-1) -> Cohort-3 (k=0) -> Cohort-4 (k=9) timing!
-    task automatic npu_run_col0_cohort_pass(
+    // Exercises exact Cohort-2 (k=-1) -> Cohort-3 (k=0) -> Cohort-4 (k=9) timing + V2-PSUM1 symmetric routing!
+    task automatic npu_run_col0_cohort_pass_at(
         input bit         src_is_B,
-        input logic [7:0] addr,
+        input logic [8:0] addr,
+        input logic [9:0] act_base,
         input logic [7:0] act_vec [0:7],
         input bit         a_uns,
         input bit         w_uns,
@@ -319,21 +611,21 @@ module tb_npu_v2_multiprecision;
         input logic [1:0] pshift
     );
         begin
-            npu_load_act_word0(act_vec);
+            npu_load_act_word_at(act_base, act_vec);
 
-            // Cycle k = -1 (Cohort 2: activation prefetch for row 0)
+            // Cycle k = -1 (t = 0: activation prefetch for row 0 + compute_bank_swap launch)
             @(negedge clk);
             npu_array_en    = 1'b0;
-            npu_psum_sys_en = 1'b0;
+            npu_psum_sys_en = 1'b1;
+            npu_bank_swap   = src_is_B;
             npu_skew_en     = 1'b0;
             for (int r = 0; r < 8; r++) begin
-                npu_act_addr[r] = (r == 0) ? 9'd0 : 9'd1;
-                npu_xbar_sel[r] = (r == 0) ? 4'd0 : 4'b1000;
+                npu_act_addr[r] = (r == 0) ? act_base : (act_base + 10'd1);
+                npu_xbar_sel[r] = (r == 0) ? 4'd0     : 4'b1000;
             end
 
             // Cycles k = 0 .. 9:
-            //   k = 0: Cohort 3 (all 8 controls fire together on exact same cycle!)
-            //   k = 9: Cohort 4 (capture accumulated 8-row result at array_psum_out[0])
+            //   With V2-PSUM1, Port A is ALWAYS systolic read (we=0) and Port B is ALWAYS systolic write!
             for (int k = 0; k <= 9; k++) begin
                 @(negedge clk);
                 if (k == 0) begin
@@ -344,27 +636,25 @@ module tb_npu_v2_multiprecision;
                     npu_wgt_uns     = w_uns;
                     npu_int4_en     = i4_en;
                     npu_psum_shift  = pshift;
-                    npu_pa_addr     = addr;
-                    npu_pb_addr     = addr;
                 end
+                npu_pa_addr = addr;
+                npu_pa_we   = 8'h00;
 
-                // Cohort 2 continues row-skewed activation prefetch for rows 1..7 at k = 0..6
                 for (int r = 0; r < 8; r++) begin
                     if ((k + 1) == r) begin
-                        npu_act_addr[r] = 9'd0;
+                        npu_act_addr[r] = act_base;
                         npu_xbar_sel[r] = 4'(r);
                     end else begin
-                        npu_act_addr[r] = 9'd1;
+                        npu_act_addr[r] = act_base + 10'd1;
                         npu_xbar_sel[r] = 4'b1000;
                     end
                 end
 
                 if (k == 9) begin
-                    if (!src_is_B) begin npu_pb_addr = addr; npu_pb_we = 8'h01; npu_pa_we = 8'h00; end
-                    else           begin npu_pa_addr = addr; npu_pa_we = 8'h01; npu_pb_we = 8'h00; end
+                    npu_pb_addr = addr;
+                    npu_pb_we   = 8'h01;
                 end else begin
-                    npu_pa_we = 8'h00;
-                    npu_pb_we = 8'h00;
+                    npu_pb_we   = 8'h00;
                 end
             end
 
@@ -373,6 +663,20 @@ module tb_npu_v2_multiprecision;
             npu_psum_sys_en = 1'b0;
             npu_pa_we       = 8'h00;
             npu_pb_we       = 8'h00;
+        end
+    endtask
+
+    task automatic npu_run_col0_cohort_pass(
+        input bit         src_is_B,
+        input logic [8:0] addr,
+        input logic [7:0] act_vec [0:7],
+        input bit         a_uns,
+        input bit         w_uns,
+        input bit         i4_en,
+        input logic [1:0] pshift
+    );
+        begin
+            npu_run_col0_cohort_pass_at(src_is_B, addr, 10'd0, act_vec, a_uns, w_uns, i4_en, pshift);
         end
     endtask
 
@@ -398,12 +702,22 @@ module tb_npu_v2_multiprecision;
         a_8_16 = '0; w_8_16 = '0; p_32b = '0;
 
         npu_array_en = 0; npu_psum_sys_en = 0; npu_psum_lut_en = 0;
-        npu_act_uns = 0; npu_wgt_uns = 0; npu_int4_en = 0; npu_psum_shift = 2'b00;
+        npu_act_uns = 0; npu_wgt_uns = 0; npu_int4_en = 0; npu_psum_shift = 2'b00; npu_rdata_mode = 2'b00;
         npu_xbar_sel = '0; npu_w_shift_in = '0; npu_w_shift_en = '0; npu_swap_w = 0;
         npu_q_in = '0; npu_q_en = 0; npu_skew_en = 0; npu_bank_swap = 0;
         npu_pa_addr = '0; npu_pb_addr = '0; npu_pa_we = '0; npu_pb_we = '0;
         npu_pa_wdata = '0; npu_pb_wdata = '0; npu_pa_rsel = '0; npu_pb_rsel = '0;
         npu_act_we = '0; npu_act_addr = '0; npu_act_wdata = '0;
+
+        h_pmod_i = 8'h00; h_fab_pmod_o = 8'h00; h_fab_pmod_oe = 8'h00;
+        h_soc_dbg_out = '0; h_fab_dbg_in = '0; h_soc_rst_n = 4'hF; h_fab_irq = 4'h0;
+        h_fab_arr_en = 0; h_fab_sys_en = 0; h_fab_lut_en = 0; h_fab_skew_en = 0; h_fab_bswap = 0; h_fab_sw_w = 0;
+        h_fab_q_in = '0; h_fab_q_en = 0; h_fab_a_uns = 0; h_fab_w_uns = 0; h_fab_i4_en = 0;
+        h_fab_pshift = 2'b00; h_fab_rmode = 2'b00;
+        h_fab_xbar = '0; h_fab_win = '0; h_fab_wse = '0; h_fab_act_we = '0;
+        h_fab_act_raddr = '0; h_fab_act_waddr = '0; h_fab_act_wdata = '0;
+        h_fab_pa_addr = '0; h_fab_pb_addr = '0; h_fab_pa_we = '0; h_fab_pb_we = '0;
+        h_fab_pa_wdata = '0; h_fab_pb_wdata = '0; h_fab_pa_rsel = '0; h_fab_pb_rsel = '0;
 
         repeat (4) @(posedge clk);
         rst_n = 1'b1;
@@ -850,6 +1164,309 @@ module tb_npu_v2_multiprecision;
             end
         end
         $display("[V2-TB] Phase 6 PASS: All 8 columns skewed psum_in_shift dynamically without crosstalk!");
+
+        // =====================================================================
+        // PHASE 7: Doubled SRAM Capacities (1024 Act / 512 PSUM) + psum_rdata_mode[1:0]
+        // =====================================================================
+        $display("[V2-TB] Phase 7: Verifying 1024x8 Act & 512x32 PSUM upper-half non-aliasing + all 4 psum_rdata_mode encodings...");
+        begin
+            logic [7:0] w8_u [0:7];
+            logic [7:0] a8_u [0:7];
+            logic [31:0] ra, rb;
+
+            // 7A. Verify 10-bit Act SRAM non-aliasing between lower (0..511) and upper (512..1023) halves
+            for (int idx = 0; idx < 1024; idx += 127) begin
+                @(negedge clk);
+                npu_act_we = 8'hFF;
+                for (int r = 0; r < 8; r++) begin
+                    npu_act_addr[r]  = 10'(idx);
+                    npu_act_wdata[r] = 8'((idx * 13) ^ (r * 37) ^ 8'hA5);
+                end
+            end
+            // Explicitly test boundary pair 0 vs 511 vs 512 vs 1023
+            for (int pair = 0; pair < 4; pair++) begin
+                automatic int a_idx = (pair == 0) ? 0 : ((pair == 1) ? 511 : ((pair == 2) ? 512 : 1023));
+                @(negedge clk);
+                npu_act_we = 8'hFF;
+                for (int r = 0; r < 8; r++) begin
+                    npu_act_addr[r]  = 10'(a_idx);
+                    npu_act_wdata[r] = 8'((pair * 53) + r + 8'h11);
+                end
+            end
+            @(negedge clk); npu_act_we = 8'h00;
+
+            for (int pair = 0; pair < 4; pair++) begin
+                automatic int a_idx = (pair == 0) ? 0 : ((pair == 1) ? 511 : ((pair == 2) ? 512 : 1023));
+                @(negedge clk);
+                for (int r = 0; r < 8; r++) npu_act_addr[r] = 10'(a_idx);
+                @(posedge clk); #0.2;
+                for (int r = 0; r < 8; r++) begin
+                    automatic logic [7:0] exp_b = 8'((pair * 53) + r + 8'h11);
+                    if (npu_act_rdata[r] !== exp_b) begin
+                        $display("[FAIL] 1P Act 1024x8 addr=%0d bank=%0d got=%02x exp=%02x", a_idx, r, npu_act_rdata[r], exp_b);
+                        errors++;
+                    end
+                end
+            end
+
+            // 7B. Verify 9-bit PSUM SRAM (0, 255, 256, 511) & psum_rdata_mode 00, 01, 10, 11
+            for (int c = 0; c < 8; c++) begin
+                npu_write_psum(1'b0, c, 9'd0,   32'hA000_0000 + c);
+                npu_write_psum(1'b0, c, 9'd255, 32'hA0FF_0000 + c);
+                npu_write_psum(1'b0, c, 9'd256, 32'hA100_0000 + c);
+                npu_write_psum(1'b0, c, 9'd511, 32'hA1FF_0000 + c);
+
+                npu_write_psum(1'b1, c, 9'd0,   32'hB000_0000 + c);
+                npu_write_psum(1'b1, c, 9'd255, 32'hB0FF_0000 + c);
+                npu_write_psum(1'b1, c, 9'd256, 32'hB100_0000 + c);
+                npu_write_psum(1'b1, c, 9'd511, 32'hB1FF_0000 + c);
+            end
+
+            // Mode 2'b00: Normal (A -> Bank A @ 511, B -> Bank B @ 256)
+            @(negedge clk);
+            npu_rdata_mode = 2'b00;
+            npu_pa_addr = 9'd511; npu_pa_rsel = 3'd2;
+            npu_pb_addr = 9'd256; npu_pb_rsel = 3'd6;
+            @(posedge clk); #0.2;
+            if (npu_pa_rdata !== 32'hA1FF_0002 || npu_pb_rdata !== 32'hB100_0006) begin
+                $display("[FAIL] psum_rdata_mode=00 got A=%08x B=%08x", npu_pa_rdata, npu_pb_rdata);
+                errors++;
+            end
+            // Check 255 wasn't overwritten by 511 and 0 wasn't overwritten by 256!
+            npu_read_psum(1'b0, 2, 9'd255, ra);
+            npu_read_psum(1'b1, 6, 9'd0,   rb);
+            if (ra !== 32'hA0FF_0002 || rb !== 32'hB000_0006) begin
+                $display("[FAIL] PSUM 9b upper-half aliasing detected: ra=%08x rb=%08x", ra, rb);
+                errors++;
+            end
+
+            // Mode 2'b01: Dual-Read Bank A (64 bits/clk: sel_A=1 and sel_B=7 from Bank A @ 256!)
+            @(negedge clk);
+            npu_rdata_mode = 2'b01;
+            npu_pa_addr = 9'd256; npu_pa_rsel = 3'd1; npu_pb_rsel = 3'd7;
+            @(posedge clk); #0.2;
+            if (npu_pa_rdata !== 32'hA100_0001 || npu_pb_rdata !== 32'hA100_0007) begin
+                $display("[FAIL] psum_rdata_mode=01 (Dual-Read A) got A=%08x B=%08x", npu_pa_rdata, npu_pb_rdata);
+                errors++;
+            end
+
+            // Mode 2'b10: Dual-Read Bank B (64 bits/clk: sel_A=3 and sel_B=5 from Bank B @ 511!)
+            @(negedge clk);
+            npu_rdata_mode = 2'b10;
+            npu_pb_addr = 9'd511; npu_pa_rsel = 3'd3; npu_pb_rsel = 3'd5;
+            @(posedge clk); #0.2;
+            if (npu_pa_rdata !== 32'hB1FF_0003 || npu_pb_rdata !== 32'hB1FF_0005) begin
+                $display("[FAIL] psum_rdata_mode=10 (Dual-Read B) got A=%08x B=%08x", npu_pa_rdata, npu_pb_rdata);
+                errors++;
+            end
+
+            // Mode 2'b11: Requantized out_act ({psum_A_rdata, psum_B_rdata} == {out_act[7:4], out_act[3:0]})
+            // Configure identity requantizer (scale = 1, shift = 0, zp = 0) across all 8 lanes!
+            @(negedge clk);
+            npu_q_en = 1'b1;
+            npu_q_in = {8'sd0, 6'd0, 16'sd1};
+            repeat (8) @(negedge clk);
+            npu_q_en = 1'b0;
+            for (int c = 0; c < 8; c++) npu_write_psum(1'b0, c, 9'd333, 32'sd10 * (c + 1) - 32'sd45);
+            @(negedge clk);
+            npu_rdata_mode = 2'b11;
+            npu_pa_addr    = 9'd333; // Cycle 0: SRAM read
+            @(negedge clk);          // Cycle 1: Requantizer stage 1
+            @(posedge clk); #0.2;    // Cycle 2: Requantizer output valid!
+            begin
+                logic [63:0] exp_pack, got_pack;
+                for (int c = 0; c < 8; c++) exp_pack[c*8 +: 8] = 8'(10 * (c + 1) - 45);
+                got_pack = {npu_pa_rdata, npu_pb_rdata};
+                if (got_pack !== exp_pack) begin
+                    $display("[FAIL] psum_rdata_mode=11 (out_act @ addr 333) got=%016x exp=%016x", got_pack, exp_pack);
+                    errors++;
+                end
+            end
+            npu_rdata_mode = 2'b00;
+
+            // 7C. Symmetric V2-PSUM1 ping-pong pass at upper addresses (act_base = 900, psum_addr = 450)
+            for (int r = 0; r < 8; r++) begin w8_u[r] = 8'(r + 2); a8_u[r] = 8'(r + 3); end
+            npu_load_col0_weights(w8_u);
+            npu_write_psum(1'b0, 0, 9'd450, 32'd1000);
+            npu_run_col0_cohort_pass_at(1'b0, 9'd450, 10'd900, a8_u, 1'b0, 1'b0, 1'b0, 2'b00); // A->B (+244)
+            npu_run_col0_cohort_pass_at(1'b1, 9'd450, 10'd900, a8_u, 1'b0, 1'b0, 1'b0, 2'b00); // B->A (+244)
+            npu_read_psum(1'b0, 0, 9'd450, got32);
+            if (got32 !== 32'd1656) begin
+                $display("[FAIL] Upper-addr symmetric ping-pong @ (act=900, psum=450) got=%0d exp=1656", got32);
+                errors++;
+            end
+        end
+        $display("[V2-TB] Phase 7 PASS: 1024x8 Act & 512x32 PSUM upper-half + all 4 psum_rdata_mode modes verified!");
+
+        // =====================================================================
+        // PHASE 8: True Dual-Port (ACT_DUAL_PORT=1) 1R1W Same-Row Opposite-Byte Check
+        // =====================================================================
+        $display("[V2-TB] Phase 8: Verifying ACT_DUAL_PORT=1 simultaneous 1R1W (including 512x16 same-row opposite-byte)...");
+        begin
+            // Preload byte {0, 9'd313} = 10'd313 across all 8 banks via 2P bypass harness
+            @(negedge clk);
+            h_fab_act_we = 8'hFF;
+            for (int r = 0; r < 8; r++) begin
+                h_fab_act_waddr[r] = 10'd313;
+                h_fab_act_wdata[r] = 8'h30 + 8'(r);
+            end
+            @(negedge clk);
+            // SIMULTANEOUS 1R1W: Read {0, 9'd313} (313) on Port A while Writing {1, 9'd313} (825) on Port B!
+            h_fab_act_we = 8'hFF;
+            for (int r = 0; r < 8; r++) begin
+                h_fab_act_raddr[r] = 10'd313;
+                h_fab_act_waddr[r] = 10'd825; // 512 + 313 -> exact same 512x16 row 313, upper byte!
+                h_fab_act_wdata[r] = 8'hC0 + 8'(r);
+            end
+            @(posedge clk); #0.2;
+            for (int r = 0; r < 8; r++) begin
+                if (h2_fab_act_rdata[r] !== (8'h30 + 8'(r))) begin
+                    $display("[FAIL] 2P 1R1W read(313) while write(825) bank=%0d got=%02x exp=%02x",
+                             r, h2_fab_act_rdata[r], 8'h30 + 8'(r));
+                    errors++;
+                end
+            end
+            // Now reverse: Read {1, 9'd313} (825) while Writing {0, 9'd200} (200)!
+            @(negedge clk);
+            h_fab_act_we = 8'hFF;
+            for (int r = 0; r < 8; r++) begin
+                h_fab_act_raddr[r] = 10'd825;
+                h_fab_act_waddr[r] = 10'd200;
+                h_fab_act_wdata[r] = 8'h55 ^ 8'(r);
+            end
+            @(posedge clk); #0.2;
+            for (int r = 0; r < 8; r++) begin
+                if (h2_fab_act_rdata[r] !== (8'hC0 + 8'(r))) begin
+                    $display("[FAIL] 2P 1R1W read(825) while write(200) bank=%0d got=%02x exp=%02x",
+                             r, h2_fab_act_rdata[r], 8'hC0 + 8'(r));
+                    errors++;
+                end
+            end
+            // Also re-verify 313 was NOT clobbered by the byte-masked write to 825!
+            @(negedge clk);
+            h_fab_act_we = 8'h00;
+            for (int r = 0; r < 8; r++) h_fab_act_raddr[r] = 10'd313;
+            @(posedge clk); #0.2;
+            for (int r = 0; r < 8; r++) begin
+                if (h2_fab_act_rdata[r] !== (8'h30 + 8'(r))) begin
+                    $display("[FAIL] 2P byte-mask clobbered lower byte @ 313 bank=%0d got=%02x", r, h2_fab_act_rdata[r]);
+                    errors++;
+                end
+            end
+        end
+        $display("[V2-TB] Phase 8 PASS: ACT_DUAL_PORT=1 simultaneous 1R1W & 512x16 byte-mask isolation verified!");
+
+        // =====================================================================
+        // PHASE 9: Perimeter BELs & Boundary Harness Default-0, Bypass & Locks
+        // =====================================================================
+        $display("[V2-TB] Phase 9: Verifying Perimeter BELs (default-0 safety, TIE_OFF_OE_N, BYPASS_IN/OUT_REG, and LOCKs)...");
+        begin
+            // Synchronize initial state on a clean negedge
+            @(negedge clk);
+            h_pmod_i        = 8'h11;
+            h_fab_pmod_o    = 8'h22;
+            h_fab_pmod_oe   = 8'hFF; // Dynamic fabric tries to drive all outputs!
+            h_soc_dbg_out   = 32'h1234_5678;
+            h_fab_dbg_in    = 32'h8765_4321;
+            h_soc_rst_n     = 4'b1111;
+            h_fab_irq       = 4'b0000;
+            h_fab_pa_addr   = 9'h155;
+            h_fab_pb_addr   = 9'h1AA;
+            h_fab_pa_we     = 8'hFF;
+            h_fab_pb_we     = 8'hFF;
+            h_fab_act_raddr = {8{10'h2AA}};
+            h_fab_act_waddr = {8{10'h355}};
+            h_fab_act_we    = 8'hFF;
+            h_fab_wse       = 8'hFF;
+            h_fab_q_en      = 1'b1;
+            h_fab_rmode     = 2'b10;
+            @(posedge clk); #0.2;
+
+            // 9A. Default-0 PMOD TIE_OFF_OE_N=0 MUST keep pmod_io_oe_o == 8'h00 despite fab_pmod_oe == 8'hFF!
+            if (h1_pmod_oe !== 8'h00) begin
+                $display("[FAIL] EXT_PMOD_BEL default-0 TIE_OFF_OE_N failed: oe=%02x (exp 00)", h1_pmod_oe);
+                errors++;
+            end
+            // Meanwhile, TIE_OFF_OE_N=1 on h2 MUST pass dynamic fab_pmod_oe == 8'hFF, and lock harness STATIC_OE == 8'hA5!
+            if (h2_pmod_oe !== 8'hFF || h_lock_pmod_oe !== 8'hA5) begin
+                $display("[FAIL] EXT_PMOD_BEL TIE_OFF_OE_N=1 / STATIC_OE failed: h2_oe=%02x lock_oe=%02x", h2_pmod_oe, h_lock_pmod_oe);
+                errors++;
+            end
+
+            // 9B. Verify LOCK bits clamp WE / WEIGHT_SHIFT_EN / QUANT_SHIFT_EN to 0!
+            if (hl_act_we !== 8'h00 || hl_wse !== 8'h00 || hl_q_en !== 1'b0 || hl_pa_we !== 8'h0F || hl_pb_we !== 8'hF0) begin
+                $display("[FAIL] BEL lock bits failed: act_we=%02x wse=%02x q_en=%0b pa_we=%02x pb_we=%02x",
+                         hl_act_we, hl_wse, hl_q_en, hl_pa_we, hl_pb_we);
+                errors++;
+            end
+
+            // 9C. Toggle inputs mid-cycle (at negedge, BEFORE next posedge!) to prove:
+            //   - h2 (BYPASS_IN_REG=1, BYPASS_OUT_REG=1) updates IMMEDIATELY in 0 cycles!
+            //   - h1 (BYPASS_IN_REG=0, BYPASS_OUT_REG=0) holds previous registered values until posedge (+1 cycle)!
+            //   - Slot 0 of h2 has BYPASS_IN/OUT_REG=1 but BYPASS_RST=0 & BYPASS_IRQ=0 (proving RST/IRQ independence)!
+            @(negedge clk);
+            h_pmod_i           = 8'h9E;
+            h_fab_pmod_o       = 8'hC3;
+            h_soc_dbg_out[0]   = 8'hDE;
+            h_fab_dbg_in[0]    = 8'hAD;
+            h_soc_rst_n[0]     = 1'b0;
+            h_fab_irq[0]       = 1'b1;
+            h_soc_rst_n[1]     = 1'b0; // Slot 1 of h2 has BYPASS_RST=1 & BYPASS_IRQ=1
+            h_fab_irq[1]       = 1'b1;
+            h_fab_pa_addr      = 9'h1FE;
+            h_fab_pb_addr      = 9'h101;
+            h_fab_act_raddr[0] = 10'h3FF;
+            h_fab_act_waddr[0] = 10'h201;
+            h_fab_rmode        = 2'b11;
+            #0.2;
+
+            // Check 0-cycle combinational propagation on h2 vs registered hold on h1 BEFORE posedge clk!
+            if (h2_fab_pmod_i !== 8'h9E || h2_pmod_o !== 8'hC3 ||
+                h1_fab_pmod_i !== 8'h11 || h1_pmod_o !== 8'h22) begin
+                $display("[FAIL] EXT_PMOD_BEL bypass vs reg latency mismatch!");
+                errors++;
+            end
+            if (h2_fab_dbg_out[0] !== 8'hDE || h2_soc_dbg_in[0] !== 8'hAD ||
+                h1_fab_dbg_out[0] !== 8'h78 || h1_soc_dbg_in[0] !== 8'h21) begin
+                $display("[FAIL] SOC_DEBUG_CTRL_BEL DEBUG bypass vs reg mismatch!");
+                errors++;
+            end
+            // Slot 0 of h2 kept BYPASS_RST=0, BYPASS_IRQ=0 while BYPASS_IN/OUT_REG=1 -> RST/IRQ MUST still wait for posedge!
+            if (h2_fab_rst_n[0] !== 1'b1 || h2_soc_irq[0] !== 1'b0 ||
+                h2_fab_rst_n[1] !== 1'b0 || h2_soc_irq[1] !== 1'b1) begin
+                $display("[FAIL] SOC_DEBUG_CTRL_BEL separate BYPASS_RST/IRQ independence failed: rst=%b irq=%b",
+                         h2_fab_rst_n, h2_soc_irq);
+                errors++;
+            end
+            if (h2_pa_addr !== 9'h1FE || h2_pb_addr !== 9'h101 ||
+                h1_pa_addr !== 9'h155 || h1_pb_addr !== 9'h1AA) begin
+                $display("[FAIL] NPU_ACCUM_SRAM_BEL 9b addr bypass vs reg mismatch!");
+                errors++;
+            end
+            if (h2_act_raddr[0] !== 10'h3FF || h2_act_waddr[0] !== 10'h201 ||
+                h1_act_raddr[0] !== 10'h2AA || h1_act_waddr[0] !== 10'h000) begin
+                $display("[FAIL] NPU_SLICE_DATA_SRAM_BEL 1P/2P 10b addr bypass vs reg mismatch!");
+                errors++;
+            end
+            if (h2_rmode !== 2'b11 || h1_rmode !== 2'b10) begin
+                $display("[FAIL] NPU_CTRL_CFG_BEL psum_rdata_mode bypass vs reg mismatch!");
+                errors++;
+            end
+
+            // Now advance 1 posedge and confirm h1 (+ slot-0 RST/IRQ) catches up cleanly!
+            @(posedge clk); #0.2;
+            if (h1_fab_pmod_i !== 8'h9E || h1_pmod_o !== 8'hC3 ||
+                h1_fab_dbg_out[0] !== 8'hDE || h1_soc_dbg_in[0] !== 8'hAD ||
+                h2_fab_rst_n[0] !== 1'b0 || h2_soc_irq[0] !== 1'b1 ||
+                h1_pa_addr !== 9'h1FE || h1_pb_addr !== 9'h101 ||
+                h1_act_raddr[0] !== 10'h3FF || h1_rmode !== 2'b11) begin
+                $display("[FAIL] Registered BEL +1-cycle capture mismatch after posedge!");
+                errors++;
+            end
+            h_fab_act_we = 8'h00; h_fab_pa_we = 8'h00; h_fab_pb_we = 8'h00;
+            h_fab_wse    = 8'h00; h_fab_q_en  = 1'b0;
+        end
+        $display("[V2-TB] Phase 9 PASS: All perimeter BELs (1P, 2P, PMOD, Debug, Accum, Ctrl) verified!");
 
         if (errors == 0) begin
             $display("=====================================================================================");

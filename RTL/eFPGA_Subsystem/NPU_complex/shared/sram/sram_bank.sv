@@ -2,23 +2,36 @@
 
 module sram_bank #(
     parameter int DATA_WIDTH = 8,
-    parameter int DEPTH      = 512,
+    parameter int DEPTH      = 1024,
+    parameter bit DUAL_PORT  = 1'b0,
     parameter int ADDR_WIDTH = $clog2(DEPTH)
 )(
     input  wire                          clk_i,
     input  wire                          we,
     input  wire         [ADDR_WIDTH-1:0] addr,
+    input  wire         [ADDR_WIDTH-1:0] waddr,
     input  wire signed  [DATA_WIDTH-1:0] wdata,
     output logic signed [DATA_WIDTH-1:0] rdata
 );
 
     reg signed [DATA_WIDTH-1:0] mem [0:DEPTH-1];
 
-    always_ff @(posedge clk_i) begin
-        if (we) begin
-            mem[addr] <= wdata;
+    generate
+        if (DUAL_PORT) begin : gen_2p
+            always_ff @(posedge clk_i) begin
+                if (we) begin
+                    mem[waddr] <= wdata;
+                end
+                rdata <= mem[addr];
+            end
+        end else begin : gen_1p
+            always_ff @(posedge clk_i) begin
+                if (we) begin
+                    mem[addr] <= wdata;
+                end
+                rdata <= mem[addr];
+            end
         end
-        rdata <= mem[addr];
-    end
+    endgenerate
 
 endmodule

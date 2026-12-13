@@ -5,14 +5,14 @@ module compute_core_top #(
     parameter int ARRAY_WIDTH      = 8,
     parameter int TILE_SIZE        = 16,
     parameter int ACT_HALO_PAD     = 2,
+    parameter int PSUM_WORDS       = 512,
+    parameter int ACT_WORDS        = 1024,
     parameter int ACTIVATION_WIDTH = 8,
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
     parameter int SCALE_WIDTH      = 16,
     parameter bit ENABLE_INT4_MAC  = 1'b1,
 
-    localparam int PSUM_WORDS      = TILE_SIZE * TILE_SIZE,
-    localparam int ACT_WORDS       = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD,
     localparam int PSUM_ADDR_WIDTH = $clog2(PSUM_WORDS),
     localparam int ACT_ADDR_WIDTH  = $clog2(ACT_WORDS),
     localparam int NUM_ACT_BANKS   = ARRAY_HEIGHT,
@@ -48,20 +48,21 @@ module compute_core_top #(
     // PSum Datapath & Mode Controls
     input  wire                                                              psum_skew_en,
     input  wire                                                              compute_bank_swap,
+    input  wire        [1:0]                                                 psum_rdata_mode,
 
     // Fabric PSum Port A Interface
     input  wire        [PSUM_ADDR_WIDTH-1:0]                                 psum_A_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                     psum_A_we,
     input  wire signed [PSUM_WIDTH-1:0]                                      psum_A_wdata,
     input  wire        [BANK_SEL_WIDTH-1:0]                                  psum_A_read_bank_sel,
-    output wire signed [PSUM_WIDTH-1:0]                                      psum_A_rdata,
+    output logic signed [PSUM_WIDTH-1:0]                                     psum_A_rdata,
 
     // Fabric PSum Port B Interface
     input  wire        [PSUM_ADDR_WIDTH-1:0]                                 psum_B_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                     psum_B_we,
     input  wire signed [PSUM_WIDTH-1:0]                                      psum_B_wdata,
     input  wire        [BANK_SEL_WIDTH-1:0]                                  psum_B_read_bank_sel,
-    output wire signed [PSUM_WIDTH-1:0]                                      psum_B_rdata,
+    output logic signed [PSUM_WIDTH-1:0]                                     psum_B_rdata,
 
     // Physical Interface to Activation Buffer Block (Slice 3)
     input  wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]             act_sram_rdata,
@@ -78,8 +79,9 @@ module compute_core_top #(
     output logic signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]                    psum_B_sram_wdata,
     input  wire signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]                     psum_B_sram_rdata,
 
-    // Quantizer Configuration Outputs to Slice 5 Containers
-    output wire        [ARRAY_WIDTH-1:0][QUANT_CFG_WIDTH-1:0]                quant_cfg_out
+    // Quantizer Configuration & Streaming Outputs from Slice 5 Containers
+    output wire        [ARRAY_WIDTH-1:0][QUANT_CFG_WIDTH-1:0]                quant_cfg_out,
+    input  wire signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]               requant_out_act
 );
 
     // =========================================================================
@@ -247,22 +249,25 @@ module compute_core_top #(
                 endcase
             end
 
+            // Symmetric 2-Port Systolic Routing:
+            //   - psum_systolic_en = 0: Port A <-> Physical Bank A, Port B <-> Physical Bank B
+            //   - psum_systolic_en = 1: Port A = Systolic Read, Port B = Systolic Write
             if (psum_systolic_en) begin
                 if (!bank_swap_col[i]) begin
                     psum_A_sram_addr[i]  = psum_A_addr_col[i];
-                    psum_A_sram_we[i]    = psum_A_we[i];
+                    psum_A_sram_we[i]    = 1'b0;
                     psum_A_sram_wdata[i] = psum_A_wdata;
 
                     psum_B_sram_addr[i]  = psum_B_addr_col[i];
                     psum_B_sram_we[i]    = psum_B_we[i];
                     psum_B_sram_wdata[i] = array_psum_out[i];
                 end else begin
-                    psum_B_sram_addr[i]  = psum_B_addr_col[i];
-                    psum_B_sram_we[i]    = psum_B_we[i];
+                    psum_B_sram_addr[i]  = psum_A_addr_col[i];
+                    psum_B_sram_we[i]    = 1'b0;
                     psum_B_sram_wdata[i] = psum_B_wdata;
 
-                    psum_A_sram_addr[i]  = psum_A_addr_col[i];
-                    psum_A_sram_we[i]    = psum_A_we[i];
+                    psum_A_sram_addr[i]  = psum_B_addr_col[i];
+                    psum_A_sram_we[i]    = psum_B_we[i];
                     psum_A_sram_wdata[i] = array_psum_out[i];
                 end
             end else begin
@@ -294,10 +299,39 @@ module compute_core_top #(
     );
 
     // =========================================================================
-    // Direct Fabric Readback Outputs
+    // Dual-Trunk Fabric Readback & Requantized Drain Multiplexer
+    //   2'b00: Normal SRAMs    (rdata_A = Bank_A[sel_A],  rdata_B = Bank_B[sel_B])
+    //   2'b01: Dual-Read A     (rdata_A = Bank_A[sel_A],  rdata_B = Bank_A[sel_B])
+    //   2'b10: Dual-Read B     (rdata_A = Bank_B[sel_A],  rdata_B = Bank_B[sel_B])
+    //   2'b11: Requant Drain   (rdata_A = out_act[7:4],   rdata_B = out_act[3:0])
     // =========================================================================
-    assign psum_A_rdata = psum_A_sram_rdata[BANK_SEL_WIDTH'(psum_A_read_bank_sel)];
-    assign psum_B_rdata = psum_B_sram_rdata[BANK_SEL_WIDTH'(psum_B_read_bank_sel)];
+    localparam int TOTAL_ACT_BITS = ARRAY_WIDTH * ACTIVATION_WIDTH;
+    localparam int HALF_ACT_BITS  = TOTAL_ACT_BITS / 2;
+
+    wire [TOTAL_ACT_BITS-1:0] flat_out_act = requant_out_act;
+    wire [BANK_SEL_WIDTH-1:0] sel_a = BANK_SEL_WIDTH'(psum_A_read_bank_sel);
+    wire [BANK_SEL_WIDTH-1:0] sel_b = BANK_SEL_WIDTH'(psum_B_read_bank_sel);
+
+    always_comb begin : blk_rdata_mux
+        case (psum_rdata_mode)
+            2'b00: begin
+                psum_A_rdata = psum_A_sram_rdata[sel_a];
+                psum_B_rdata = psum_B_sram_rdata[sel_b];
+            end
+            2'b01: begin
+                psum_A_rdata = psum_A_sram_rdata[sel_a];
+                psum_B_rdata = psum_A_sram_rdata[sel_b];
+            end
+            2'b10: begin
+                psum_A_rdata = psum_B_sram_rdata[sel_a];
+                psum_B_rdata = psum_B_sram_rdata[sel_b];
+            end
+            default: begin
+                psum_A_rdata = $signed(PSUM_WIDTH'(flat_out_act[TOTAL_ACT_BITS-1 : HALF_ACT_BITS]));
+                psum_B_rdata = $signed(PSUM_WIDTH'(flat_out_act[HALF_ACT_BITS-1 : 0]));
+            end
+        endcase
+    end
 
 endmodule
 

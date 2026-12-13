@@ -137,7 +137,7 @@ module eFPGA_top #(
     localparam int WEIGHT_WIDTH     = 8;
     localparam int PSUM_WIDTH       = 32;
 
-    wire unused_cfg_ok = &{1'b0, PMOD_IO_I, resetn, SelfWriteStrobe, SelfWriteData, Rx, AxiCfgClr, UartCfgClr};
+    wire unused_cfg_ok = &{1'b0, NPU_OUT_ACT, resetn, SelfWriteStrobe, SelfWriteData, Rx, AxiCfgClr, UartCfgClr};
 
     assign CfgInProgressLED  = 1'b0;
     assign AxiCfgInProgress  = 1'b0;
@@ -146,8 +146,6 @@ module eFPGA_top #(
     assign UartConfigured    = 1'b0;
     assign LastCfgSrc        = 1'b0;
     assign CfgFsmState       = 2'd0;
-    assign PMOD_IO_O    = 8'h00;
-    assign PMOD_IO_OE_O = 8'h00;
 
     // Internal Fabric-Facing Wires (Boundary BELs <-> Soft-Logic Sequencer)
     wire [9:0]  fab_axil_awaddr;
@@ -213,11 +211,26 @@ module eFPGA_top #(
     wire signed [PSUM_WIDTH-1:0]                     fab_psum_B_rdata;
     wire        [ARRAY_HEIGHT-1:0]                   fab_ext_act_sram_we;
     wire        [ARRAY_HEIGHT-1:0][8:0]              fab_ext_act_sram_addr;
+    logic       [ARRAY_HEIGHT-1:0][9:0]              fab_ext_act_sram_addr_ext;
+    wire        [ARRAY_HEIGHT-1:0][9:0]              npu_ext_act_sram_addr_w;
+    wire        [8:0]                                npu_psum_A_addr_w, npu_psum_B_addr_w;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_ext_act_sram_wdata;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_act_sram_rdata;
-    wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]  fab_out_act;
+    wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]  fab_out_act = '0;
     wire        [3:0]                                fab_usr_irq;
     wire        [3:0]                                fab_slot_soft_rst_n;
+
+    always_comb begin
+        for (int r = 0; r < ARRAY_HEIGHT; r++) begin
+            fab_ext_act_sram_addr_ext[r] = {1'b0, fab_ext_act_sram_addr[r]};
+        end
+    end
+    generate
+        for (genvar gr = 0; gr < ARRAY_HEIGHT; gr++) begin : gen_legacy_act_addr
+            assign NPU_ACT_ADDR[gr*9 +: 9] = npu_ext_act_sram_addr_w[gr][8:0];
+        end
+    endgenerate
+    assign NPU_ADDR = {npu_psum_A_addr_w[7:0], npu_psum_B_addr_w[7:0]};
 
     wire unused_rdata_ok = &{1'b0, fab_psum_A_rdata, fab_psum_B_rdata, fab_slot_soft_rst_n[3:1]};
 
@@ -229,8 +242,8 @@ module eFPGA_top #(
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
         .CFG_AXI_M       (12'hF3E),
-        .CFG_NPU_CTRL    (1'b0),
-        .CFG_DEBUG       (16'h0004)
+        .CFG_NPU_CTRL    (12'h000),
+        .CFG_DEBUG       (24'h00_0004)
     ) u_boundary_harness (
         .clk_i                   (CLK),
 
@@ -285,6 +298,10 @@ module eFPGA_top #(
         .m_axi_rvalid            (AXI_M_SOC_RVALID),
         .m_axi_rready            (AXI_M_SOC_RREADY),
 
+        .pmod_io_i               (PMOD_IO_I),
+        .pmod_io_o               (PMOD_IO_O),
+        .pmod_io_oe_o            (PMOD_IO_OE_O),
+
         .soc_debug_out_i         (DEBUG_OUT),
         .soc_debug_in_o          (DEBUG_IN),
         .soc_usr_irq_o           (USR_IRQ),
@@ -300,22 +317,27 @@ module eFPGA_top #(
         .npu_swap_weights        (NPU_SWAP_WEIGHTS),
         .npu_quant_shift_in      (NPU_QUANT_SHIFT_IN),
         .npu_quant_shift_en      (NPU_QUANT_SHIFT_EN),
+        .npu_act_unsigned        (),
+        .npu_weight_unsigned     (),
+        .npu_act_int4_en         (),
+        .npu_psum_in_shift       (),
+        .npu_psum_rdata_mode     (),
         .npu_crossbar_sel        (NPU_XBAR_SEL),
         .npu_weight_shift_in     (NPU_WEIGHT_IN),
         .npu_weight_shift_en     (NPU_WEIGHT_SHIFT_EN),
         .npu_ext_act_sram_we     (NPU_ACT_WE),
-        .npu_ext_act_sram_addr   (NPU_ACT_ADDR),
+        .npu_ext_act_sram_addr   (npu_ext_act_sram_addr_w),
+        .npu_ext_act_sram_waddr  (),
         .npu_ext_act_sram_wdata  (NPU_ACT_WDATA),
         .npu_act_sram_rdata      (NPU_ACT_RDATA),
-        .npu_out_act             (NPU_OUT_ACT),
         // North (Tile_X5Y0_NPU_ACCUM_N) occupies the upper slice of eFPGA_top;
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
-        .npu_psum_A_addr         (NPU_ADDR[15:8]),
+        .npu_psum_A_addr         (npu_psum_A_addr_w),
         .npu_psum_A_we           (NPU_WE[15:8]),
         .npu_psum_A_wdata        (NPU_WDATA[63:32]),
         .npu_psum_A_read_bank_sel(NPU_READ_BANK_SEL[5:3]),
         .npu_psum_A_rdata        (NPU_RDATA[63:32]),
-        .npu_psum_B_addr         (NPU_ADDR[7:0]),
+        .npu_psum_B_addr         (npu_psum_B_addr_w),
         .npu_psum_B_we           (NPU_WE[7:0]),
         .npu_psum_B_wdata        (NPU_WDATA[31:0]),
         .npu_psum_B_read_bank_sel(NPU_READ_BANK_SEL[2:0]),
@@ -372,6 +394,10 @@ module eFPGA_top #(
         .fab_axi_rvalid          (fab_axi_rvalid),
         .fab_axi_rready          (fab_axi_rready),
 
+        .fab_pmod_i              (),
+        .fab_pmod_o              (8'h00),
+        .fab_pmod_oe             (8'h00),
+
         .fab_npu_array_en        (fab_npu_array_en),
         .fab_npu_psum_systolic_en(fab_npu_psum_systolic_en),
         .fab_npu_psum_lut_en     (fab_npu_psum_lut_en),
@@ -380,20 +406,25 @@ module eFPGA_top #(
         .fab_npu_swap_weights    (fab_npu_swap_weights),
         .fab_npu_quant_shift_in  (fab_npu_quant_shift_in),
         .fab_npu_quant_shift_en  (fab_npu_quant_shift_en),
+        .fab_npu_act_unsigned    (1'b0),
+        .fab_npu_weight_unsigned (1'b0),
+        .fab_npu_act_int4_en     (1'b0),
+        .fab_npu_psum_in_shift   (2'b00),
+        .fab_npu_psum_rdata_mode (2'b00),
         .fab_crossbar_sel        (fab_crossbar_sel),
         .fab_weight_shift_in     (fab_weight_shift_in),
         .fab_weight_shift_en     (fab_weight_shift_en),
         .fab_ext_act_sram_we     (fab_ext_act_sram_we),
-        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr),
+        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr_ext),
+        .fab_ext_act_sram_waddr  ('0),
         .fab_ext_act_sram_wdata  (fab_ext_act_sram_wdata),
         .fab_act_sram_rdata      (fab_act_sram_rdata),
-        .fab_out_act             (fab_out_act),
-        .fab_psum_A_addr         (fab_psum_A_addr),
+        .fab_psum_A_addr         ({1'b0, fab_psum_A_addr}),
         .fab_psum_A_we           (fab_psum_A_we),
         .fab_psum_A_wdata        (fab_psum_A_wdata),
         .fab_psum_A_read_bank_sel(3'd0),
         .fab_psum_A_rdata        (fab_psum_A_rdata),
-        .fab_psum_B_addr         (fab_psum_B_addr),
+        .fab_psum_B_addr         ({1'b0, fab_psum_B_addr}),
         .fab_psum_B_we           (fab_psum_B_we),
         .fab_psum_B_wdata        (fab_psum_B_wdata),
         .fab_psum_B_read_bank_sel(3'd0),

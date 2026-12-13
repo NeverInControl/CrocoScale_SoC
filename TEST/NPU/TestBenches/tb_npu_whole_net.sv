@@ -14,8 +14,8 @@ module tb_npu_whole_net;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
 
-    localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE; // 256
-    localparam int ACT_WORDS        = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD; // 512
+    localparam int PSUM_WORDS       = 512;
+    localparam int ACT_WORDS        = 1024;
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS);
     localparam int ACT_ADDR_WIDTH   = $clog2(ACT_WORDS);
     localparam int NUM_ACT_BANKS    = ARRAY_HEIGHT;
@@ -41,6 +41,7 @@ module tb_npu_whole_net;
     logic [QUANT_CFG_WIDTH-1:0] quant_shift_in;
     logic quant_shift_en;
     logic psum_skew_en, compute_bank_swap;
+    logic [1:0] psum_rdata_mode;
 
     logic [PSUM_ADDR_WIDTH-1:0] psum_A_addr, psum_B_addr;
     logic [ARRAY_WIDTH-1:0]     psum_A_we,   psum_B_we;
@@ -52,7 +53,7 @@ module tb_npu_whole_net;
     logic [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0] ext_act_sram_addr;
     logic signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] ext_act_sram_wdata;
     wire  signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] act_sram_rdata;
-    wire  signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0] out_act;
+    wire  signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0] out_act = {psum_A_rdata, psum_B_rdata};
 
     // =========================================================================
     // On-Chip Ping-Pong Feature Map Memory & Weight Storage
@@ -100,6 +101,7 @@ module tb_npu_whole_net;
     ) dut (
         .clk_i(clk_i), .act_clk_i({NUM_ACT_BANKS{clk_i}}), .rst_n(rst_n), .array_en(array_en), .psum_systolic_en(psum_systolic_en),
         .psum_lut_en(psum_lut_en), .act_unsigned(1'b0), .weight_unsigned(1'b0), .act_int4_en(1'b0), .psum_in_shift(2'b00),
+        .psum_rdata_mode(psum_rdata_mode),
         .crossbar_sel(crossbar_sel), .weight_shift_in(weight_shift_in),
         .weight_shift_en(weight_shift_en), .swap_weights(swap_weights), .quant_shift_in(quant_shift_in),
         .quant_shift_en(quant_shift_en),
@@ -108,8 +110,8 @@ module tb_npu_whole_net;
         .psum_A_read_bank_sel(psum_A_read_bank_sel), .psum_A_rdata(psum_A_rdata),
         .psum_B_addr(psum_B_addr), .psum_B_we(psum_B_we), .psum_B_wdata(psum_B_wdata),
         .psum_B_read_bank_sel(psum_B_read_bank_sel), .psum_B_rdata(psum_B_rdata),
-        .ext_act_sram_we(ext_act_sram_we), .ext_act_sram_addr(ext_act_sram_addr),
-        .ext_act_sram_wdata(ext_act_sram_wdata), .act_sram_rdata(act_sram_rdata), .out_act(out_act)
+        .ext_act_sram_we(ext_act_sram_we), .ext_act_sram_addr(ext_act_sram_addr), .ext_act_sram_waddr('0),
+        .ext_act_sram_wdata(ext_act_sram_wdata), .act_sram_rdata(act_sram_rdata)
     );
 
     task automatic resolve_mem_dir(input string sample_file, output string mem_dir);
@@ -398,28 +400,19 @@ module tb_npu_whole_net;
                                 weight_shift_en = '0; swap_weights = 1'b0;
                             end
 
-                            if (!swap_val) begin
-                                psum_A_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
-                                            : (hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0));
-                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                    psum_A_we[c] = (p_idx > 0 && k <= c);
-                                end
-                            end else begin
-                                psum_B_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
-                                            : (hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0));
-                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                    psum_B_we[c] = (p_idx > 0 && k <= c);
-                                end
+                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                            psum_A_we   = '0;
+                            psum_B_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
+                                        : ((k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0);
+                            for (int c = 0; c < 8; c++) begin
+                                psum_B_we[c] = ((p_idx > 0 && k <= c) || (k >= (10 + c) && (k - (10 + c)) < 256));
                             end
                         end
                     end
                     @(negedge clk_i); array_en = 0; psum_systolic_en = 0; psum_skew_en = 0; psum_A_we = '0; psum_B_we = '0;
 
                     if (!use_silu) begin
+                        psum_rdata_mode = 2'b11;
                         for (int m = 0; m < 256 + 3; m++) begin
                             @(negedge clk_i); if (m < 256) psum_A_addr = (PSUM_ADDR_WIDTH)'(m);
                             @(posedge clk_i); #1;
@@ -430,7 +423,7 @@ module tb_npu_whole_net;
                                     int ch = cout_b * 8 + c;
                                     if (ch < Cout_val) begin
                                         logic [31:0] cfg_word = get_layer_cfg(l_idx, ch);
-                                    logic signed [7:0] zp_val = $signed(cfg_word[29:22]);
+                                        logic signed [7:0] zp_val = $signed(cfg_word[29:22]);
                                         logic signed [7:0] v = (out_act[c] < zp_val) ? zp_val : out_act[c];
                                         if (dst_sel == 1) fmap_buf_A[py][px][ch] = v;
                                         else              fmap_buf_B[py][px][ch] = v;
@@ -438,12 +431,14 @@ module tb_npu_whole_net;
                                 end
                             end
                         end
+                        psum_rdata_mode = 2'b00;
                     end else begin
+                        psum_rdata_mode = 2'b00;
                         psum_B_we = 8'hFF;
                         for (int a = 0; a < 256; a++) begin
                             @(negedge clk_i); psum_B_addr = (PSUM_ADDR_WIDTH)'(a); psum_B_wdata = {24'd0, lut_silu[a]};
                         end
-                        @(negedge clk_i); psum_B_we = '0; psum_lut_en = 1;
+                        @(negedge clk_i); psum_B_we = '0; psum_lut_en = 1; psum_rdata_mode = 2'b11;
                         for (int m = 0; m < 256 + 4; m++) begin
                             @(negedge clk_i); if (m < 256) psum_A_addr = (PSUM_ADDR_WIDTH)'(m);
                             @(posedge clk_i); #1;
@@ -459,7 +454,7 @@ module tb_npu_whole_net;
                                 end
                             end
                         end
-                        psum_lut_en = 0;
+                        psum_lut_en = 0; psum_rdata_mode = 2'b00;
                     end
 
                     done_blks++;
@@ -577,26 +572,18 @@ module tb_npu_whole_net;
                                 ext_act_sram_addr[r] = (k >= r && (k - r) < 256) ? (ACT_ADDR_WIDTH)'(k - r) : '0;
                             end
 
-                            if (!swap_val) begin
-                                psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                psum_A_we   = '0; // Fixed: strictly disable Bank A during Bank B write phase
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                end
-                            end else begin
-                                psum_B_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                psum_B_we   = '0; // Fixed: strictly disable Bank B during Bank A write phase
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                end
+                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
+                            psum_A_we   = '0;
+                            for (int c = 0; c < 8; c++) begin
+                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
                             end
                         end
                         @(negedge clk_i); array_en = 0; psum_systolic_en = 0; psum_skew_en = 0; psum_A_we = '0; psum_B_we = '0;
                     end
 
                     // 4. Drain Output
+                    psum_rdata_mode = 2'b11;
                     for (int m = 0; m < 256 + 3; m++) begin
                         @(negedge clk_i); if (m < 256) psum_A_addr = (PSUM_ADDR_WIDTH)'(m);
                         @(posedge clk_i); #1;
@@ -615,6 +602,7 @@ module tb_npu_whole_net;
                             end
                         end
                     end
+                    psum_rdata_mode = 2'b00;
 
                     done_blks++;
                     $display("  [%-16s] %s %3d%% (Block %2d/%2d) | Cycle: %8d",
@@ -759,26 +747,18 @@ module tb_npu_whole_net;
                                 swap_weights    = 1'b0;
                             end
 
-                            if (!swap_val) begin
-                                psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                psum_A_we   = '0;
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                end
-                            end else begin
-                                psum_B_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                psum_B_we   = '0;
-                                for (int c = 0; c < 8; c++) begin
-                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
-                                end
+                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
+                            psum_A_we   = '0;
+                            for (int c = 0; c < 8; c++) begin
+                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
                             end
                         end
                     end
                     @(negedge clk_i); array_en = 0; psum_systolic_en = 0; psum_skew_en = 0; psum_A_we = '0; psum_B_we = '0; ext_act_sram_we = '0; swap_weights = '0;
 
                     // Drain Output
+                    psum_rdata_mode = 2'b11;
                     for (int m = 0; m < 256 + 3; m++) begin
                         @(negedge clk_i); if (m < 256) psum_A_addr = (PSUM_ADDR_WIDTH)'(m);
                         @(posedge clk_i); #1;
@@ -797,6 +777,7 @@ module tb_npu_whole_net;
                             end
                         end
                     end
+                    psum_rdata_mode = 2'b00;
 
                     done_blks++;
                     if ((done_blks % 4) == 0 || done_blks == total_blks) begin
@@ -872,7 +853,7 @@ module tb_npu_whole_net;
 
         clk_i = 0; rst_n = 0; array_en = 0; psum_systolic_en = 0; psum_lut_en = 0; crossbar_sel = '0;
         weight_shift_in = '0; weight_shift_en = '0; swap_weights = 0; quant_shift_in = '0; quant_shift_en = 0;
-        psum_skew_en = 0; compute_bank_swap = 0;
+        psum_skew_en = 0; compute_bank_swap = 0; psum_rdata_mode = 2'b00;
         psum_A_addr = '0; psum_A_we = '0; psum_A_wdata = '0; psum_A_read_bank_sel = '0;
         psum_B_addr = '0; psum_B_we = '0; psum_B_wdata = '0; psum_B_read_bank_sel = '0;
         ext_act_sram_we = '0; ext_act_sram_addr = '0; ext_act_sram_wdata = '0;

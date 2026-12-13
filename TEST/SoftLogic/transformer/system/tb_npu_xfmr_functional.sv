@@ -189,10 +189,17 @@ module tb_npu_xfmr_functional;
     wire signed [PSUM_WIDTH-1:0]                         fab_psum_B_rdata;
     wire        [ARRAY_HEIGHT-1:0]                       fab_ext_act_sram_we;
     wire        [ARRAY_HEIGHT-1:0][8:0]                  fab_ext_act_sram_addr;
+    logic       [ARRAY_HEIGHT-1:0][9:0]                  fab_ext_act_sram_addr_ext;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_ext_act_sram_wdata;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_act_sram_rdata;
-    wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]  fab_out_act;
+    wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]  fab_out_act = '0;
     wire        [3:0]                                    fab_slot_soft_rst_n;
+
+    always_comb begin
+        for (int r = 0; r < ARRAY_HEIGHT; r++) begin
+            fab_ext_act_sram_addr_ext[r] = {1'b0, fab_ext_act_sram_addr[r]};
+        end
+    end
 
     // Idle-only read-only PSUM diagnostic peek mux (identical to tb_npu_flex_functional)
     logic       tb_peek_en;
@@ -212,20 +219,25 @@ module tb_npu_xfmr_functional;
     wire                                                 npu_swap_weights;
     wire        [29:0]                                   npu_quant_shift_in;
     wire                                                 npu_quant_shift_en;
+    wire                                                 npu_act_unsigned;
+    wire                                                 npu_weight_unsigned;
+    wire                                                 npu_act_int4_en;
+    wire        [1:0]                                    npu_psum_in_shift;
+    wire        [1:0]                                    npu_psum_rdata_mode;
     wire        [ARRAY_HEIGHT-1:0][3:0]                  npu_crossbar_sel;
     wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]     npu_weight_shift_in;
     wire        [ARRAY_HEIGHT-1:0]                       npu_weight_shift_en;
     wire        [ARRAY_HEIGHT-1:0]                       npu_ext_act_sram_we;
-    wire        [ARRAY_HEIGHT-1:0][8:0]                  npu_ext_act_sram_addr;
+    wire        [ARRAY_HEIGHT-1:0][9:0]                  npu_ext_act_sram_addr;
+    wire        [ARRAY_HEIGHT-1:0][9:0]                  npu_ext_act_sram_waddr;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] npu_ext_act_sram_wdata;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] npu_act_sram_rdata;
-    wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]  npu_out_act;
-    wire        [7:0]                                    npu_psum_A_addr;
+    wire        [8:0]                                    npu_psum_A_addr;
     wire        [ARRAY_WIDTH-1:0]                        npu_psum_A_we;
     wire signed [PSUM_WIDTH-1:0]                         npu_psum_A_wdata;
     wire        [2:0]                                    npu_psum_A_read_bank_sel;
     wire signed [PSUM_WIDTH-1:0]                         npu_psum_A_rdata;
-    wire        [7:0]                                    npu_psum_B_addr;
+    wire        [8:0]                                    npu_psum_B_addr;
     wire        [ARRAY_WIDTH-1:0]                        npu_psum_B_we;
     wire signed [PSUM_WIDTH-1:0]                         npu_psum_B_wdata;
     wire        [2:0]                                    npu_psum_B_read_bank_sel;
@@ -310,8 +322,8 @@ module tb_npu_xfmr_functional;
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
         .CFG_AXI_M       (12'hF3E),
-        .CFG_NPU_CTRL    (1'b0),
-        .CFG_DEBUG       (16'h0004)
+        .CFG_NPU_CTRL    (12'h000),
+        .CFG_DEBUG       (24'h00_0004)
     ) harness_inst (
         .clk_i                   (clk),
         .s_axil_awaddr           (s_axil_awaddr),
@@ -362,6 +374,9 @@ module tb_npu_xfmr_functional;
         .m_axi_rlast             (m_axi_rlast),
         .m_axi_rvalid            (m_axi_rvalid),
         .m_axi_rready            (m_axi_rready),
+        .pmod_io_i               (8'h00),
+        .pmod_io_o               (),
+        .pmod_io_oe_o            (),
         .soc_debug_out_i         (32'd0),
         .soc_debug_in_o          (),
         .soc_usr_irq_o           (soc_usr_irq),
@@ -375,14 +390,19 @@ module tb_npu_xfmr_functional;
         .npu_swap_weights        (npu_swap_weights),
         .npu_quant_shift_in      (npu_quant_shift_in),
         .npu_quant_shift_en      (npu_quant_shift_en),
+        .npu_act_unsigned        (npu_act_unsigned),
+        .npu_weight_unsigned     (npu_weight_unsigned),
+        .npu_act_int4_en         (npu_act_int4_en),
+        .npu_psum_in_shift       (npu_psum_in_shift),
+        .npu_psum_rdata_mode     (npu_psum_rdata_mode),
         .npu_crossbar_sel        (npu_crossbar_sel),
         .npu_weight_shift_in     (npu_weight_shift_in),
         .npu_weight_shift_en     (npu_weight_shift_en),
         .npu_ext_act_sram_we     (npu_ext_act_sram_we),
         .npu_ext_act_sram_addr   (npu_ext_act_sram_addr),
+        .npu_ext_act_sram_waddr  (npu_ext_act_sram_waddr),
         .npu_ext_act_sram_wdata  (npu_ext_act_sram_wdata),
         .npu_act_sram_rdata      (npu_act_sram_rdata),
-        .npu_out_act             (npu_out_act),
         .npu_psum_A_addr         (npu_psum_A_addr),
         .npu_psum_A_we           (npu_psum_A_we),
         .npu_psum_A_wdata        (npu_psum_A_wdata),
@@ -441,6 +461,9 @@ module tb_npu_xfmr_functional;
         .fab_axi_rlast           (fab_axi_rlast),
         .fab_axi_rvalid          (fab_axi_rvalid),
         .fab_axi_rready          (fab_axi_rready),
+        .fab_pmod_i              (),
+        .fab_pmod_o              (8'h00),
+        .fab_pmod_oe             (8'h00),
         .fab_npu_array_en        (fab_npu_array_en),
         .fab_npu_psum_systolic_en(fab_npu_psum_systolic_en),
         .fab_npu_psum_lut_en     (fab_npu_psum_lut_en),
@@ -449,20 +472,25 @@ module tb_npu_xfmr_functional;
         .fab_npu_swap_weights    (fab_npu_swap_weights),
         .fab_npu_quant_shift_in  (fab_npu_quant_shift_in),
         .fab_npu_quant_shift_en  (fab_npu_quant_shift_en),
+        .fab_npu_act_unsigned    (1'b0),
+        .fab_npu_weight_unsigned (1'b0),
+        .fab_npu_act_int4_en     (1'b0),
+        .fab_npu_psum_in_shift   (2'b00),
+        .fab_npu_psum_rdata_mode (2'b00),
         .fab_crossbar_sel        (fab_crossbar_sel),
         .fab_weight_shift_in     (fab_weight_shift_in),
         .fab_weight_shift_en     (fab_weight_shift_en),
         .fab_ext_act_sram_we     (fab_ext_act_sram_we),
-        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr),
+        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr_ext),
+        .fab_ext_act_sram_waddr  ('0),
         .fab_ext_act_sram_wdata  (fab_ext_act_sram_wdata),
         .fab_act_sram_rdata      (fab_act_sram_rdata),
-        .fab_out_act             (fab_out_act),
-        .fab_psum_A_addr         (mux_psum_A_addr),
+        .fab_psum_A_addr         ({1'b0, mux_psum_A_addr}),
         .fab_psum_A_we           (fab_psum_A_we),
         .fab_psum_A_wdata        (fab_psum_A_wdata),
         .fab_psum_A_read_bank_sel(mux_psum_A_bank),
         .fab_psum_A_rdata        (fab_psum_A_rdata),
-        .fab_psum_B_addr         (fab_psum_B_addr),
+        .fab_psum_B_addr         ({1'b0, fab_psum_B_addr}),
         .fab_psum_B_we           (fab_psum_B_we),
         .fab_psum_B_wdata        (fab_psum_B_wdata),
         .fab_psum_B_read_bank_sel(3'd0),
@@ -565,10 +593,11 @@ module tb_npu_xfmr_functional;
         .array_en            (npu_array_en),
         .psum_systolic_en    (npu_psum_systolic_en),
         .psum_lut_en         (npu_psum_lut_en),
-        .act_unsigned        (1'b0),
-        .weight_unsigned     (1'b0),
-        .act_int4_en         (1'b0),
-        .psum_in_shift       (2'b00),
+        .act_unsigned        (npu_act_unsigned),
+        .weight_unsigned     (npu_weight_unsigned),
+        .act_int4_en         (npu_act_int4_en),
+        .psum_in_shift       (npu_psum_in_shift),
+        .psum_rdata_mode     (npu_psum_rdata_mode),
         .psum_skew_en        (npu_psum_skew_en),
         .compute_bank_swap   (npu_compute_bank_swap),
         .crossbar_sel        (npu_crossbar_sel),
@@ -589,9 +618,9 @@ module tb_npu_xfmr_functional;
         .psum_B_rdata        (npu_psum_B_rdata),
         .ext_act_sram_we     (npu_ext_act_sram_we),
         .ext_act_sram_addr   (npu_ext_act_sram_addr),
+        .ext_act_sram_waddr  (npu_ext_act_sram_waddr),
         .ext_act_sram_wdata  (npu_ext_act_sram_wdata),
-        .act_sram_rdata      (npu_act_sram_rdata),
-        .out_act             (npu_out_act)
+        .act_sram_rdata      (npu_act_sram_rdata)
     );
 
     // =========================================================================

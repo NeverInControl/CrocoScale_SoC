@@ -14,8 +14,8 @@ module tb_npu_im2col_benchmark;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
 
-    localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE; // 256 words
-    localparam int ACT_WORDS        = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD; // 512 words
+    localparam int PSUM_WORDS       = 512;
+    localparam int ACT_WORDS        = 1024;
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS);
     localparam int ACT_ADDR_WIDTH   = $clog2(ACT_WORDS);
     localparam int NUM_ACT_BANKS    = ARRAY_HEIGHT;
@@ -46,6 +46,7 @@ module tb_npu_im2col_benchmark;
     logic quant_shift_en;
 
     logic psum_skew_en, compute_bank_swap;
+    logic [1:0] psum_rdata_mode;
 
     logic [PSUM_ADDR_WIDTH-1:0]   psum_A_addr, psum_B_addr;
     logic [ARRAY_WIDTH-1:0]       psum_A_we,   psum_B_we;
@@ -57,7 +58,7 @@ module tb_npu_im2col_benchmark;
     logic [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0] ext_act_sram_addr;
     logic signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] ext_act_sram_wdata;
     wire  signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] act_sram_rdata;
-    wire  signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0] out_act;
+    wire  signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0] out_act = {psum_A_rdata, psum_B_rdata};
 
     // =========================================================================
     // Reference Storage & Hardware Output Buffers
@@ -115,6 +116,7 @@ module tb_npu_im2col_benchmark;
         .weight_unsigned    (1'b0),
         .act_int4_en        (1'b0),
         .psum_in_shift      (2'b00),
+        .psum_rdata_mode    (psum_rdata_mode),
         .crossbar_sel       (crossbar_sel),
         .weight_shift_in    (weight_shift_in),
         .weight_shift_en    (weight_shift_en),
@@ -135,9 +137,9 @@ module tb_npu_im2col_benchmark;
         .psum_B_rdata       (psum_B_rdata),
         .ext_act_sram_we    (ext_act_sram_we),
         .ext_act_sram_addr  (ext_act_sram_addr),
+        .ext_act_sram_waddr ('0),
         .ext_act_sram_wdata (ext_act_sram_wdata),
-        .act_sram_rdata     (act_sram_rdata),
-        .out_act            (out_act)
+        .act_sram_rdata     (act_sram_rdata)
     );
 
     // =========================================================================
@@ -571,7 +573,7 @@ module tb_npu_im2col_benchmark;
 
         clk_i = 0; rst_n = 0; array_en = 0; psum_systolic_en = 0; psum_lut_en = 0; crossbar_sel = '0;
         weight_shift_in = '0; weight_shift_en = '0; swap_weights = 0; quant_shift_in = '0; quant_shift_en = 0;
-        psum_skew_en = 0; compute_bank_swap = 0;
+        psum_skew_en = 0; compute_bank_swap = 0; psum_rdata_mode = 2'b00;
         psum_A_addr = '0; psum_A_we = '0; psum_A_wdata = '0; psum_A_read_bank_sel = '0;
         psum_B_addr = '0; psum_B_we = '0; psum_B_wdata = '0; psum_B_read_bank_sel = '0;
         ext_act_sram_we = '0; ext_act_sram_addr = '0; ext_act_sram_wdata = '0;
@@ -766,24 +768,12 @@ module tb_npu_im2col_benchmark;
                             // -------------------------------------------------
                             // D. Systolic PSUM Wave with Inter-Pass Trailing Write Preservation
                             // -------------------------------------------------
-                            if (!swap_val) begin
-                                psum_A_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
-                                            : ((hold_bias_addr) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0));
-                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                
-                                for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
-                                    psum_A_we[c] = (p_idx > 0 && k <= c) ? 1'b1 : 1'b0;
-                                end
-                            end else begin
-                                psum_B_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
-                                            : ((hold_bias_addr) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0));
-                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
-                                
-                                for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
-                                    psum_B_we[c] = (p_idx > 0 && k <= c) ? 1'b1 : 1'b0;
-                                end
+                            psum_A_addr = (hold_bias_addr) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                            psum_A_we   = '0;
+                            psum_B_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
+                                        : ((k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0);
+                            for (c = 0; c < ARRAY_WIDTH; c++) begin
+                                psum_B_we[c] = ((p_idx > 0 && k <= c) || (k >= (10 + c) && (k - (10 + c)) < 256)) ? 1'b1 : 1'b0;
                             end
                         end
                     end
@@ -808,6 +798,7 @@ module tb_npu_im2col_benchmark;
                     psum_skew_en     = 0;
                     psum_A_we        = '0;
                     psum_B_we        = '0;
+                    psum_rdata_mode  = 2'b11;
 
                     for (m = 0; m < 256 + 3; m++) begin
                         @(negedge clk_i);
@@ -830,6 +821,7 @@ module tb_npu_im2col_benchmark;
                     // =========================================================================
                     // Drain Sweep 2: Raw PSUM Sanity-Check Read (Excluded from E2E Time)
                     // =========================================================================
+                    psum_rdata_mode = 2'b00;
                     raw_drain_start = global_cycle;
                     for (c = 0; c < 8; c++) begin
                         psum_A_read_bank_sel = 3'(c);

@@ -9,16 +9,18 @@
 //   Serves as a transparent, cycle-accurate physical perimeter model:
 //
 //   - West Edge:
-//       1x AXIL_S_BEL          (Rows 10..15: Asynchronous pass-through, 10-bit address)
-//       1x AXI_M_BEL           (Rows 0..9:   Asynchronous with tie-offs)
+//       1x AXIL_S_BEL                  (Rows 10..15: Combinational pass-through)
+//       1x AXI_M_BEL                   (Rows 0..9:   Combinational with tie-offs)
 //   - North Edge:
-//       1x NPU_CTRL_CFG_BEL    (Cols 3..4:   +1 cycle launch to NPU)
-//       1x NPU_ACCUM_SRAM_BEL  (Cols 5..9:   Bank A, +1 cyc launch, +1 cyc capture)
+//       1x EXT_PMOD_BEL                (Cols 1..2:   8-bit PMOD, TIE_OFF_OE_N=0 default all-in)
+//       1x NPU_CTRL_CFG_BEL            (Cols 3..4:   +1 cyc launch or BYPASS_OUT_REG)
+//       1x NPU_ACCUM_SRAM_BEL          (Cols 5..9:   Port A, 9b addr, BYPASS_IN/OUT_REG)
 //   - East Edge:
-//       8x NPU_SLICE_DATA_SRAM_BEL (Rows 0..15: Slices 0..7, +1 launch, +1 capture)
+//       8x NPU_SLICE_DATA_SRAM_BEL_1P  (ACT_DUAL_PORT=0: 10b addr, BYPASS_IN/OUT_REG)
+//       or NPU_SLICE_DATA_SRAM_BEL_2P  (ACT_DUAL_PORT=1: 10b raddr + 10b waddr)
 //   - South Edge:
-//       1x NPU_ACCUM_SRAM_BEL  (Cols 5..9:   Bank B, +1 cyc launch, +1 cyc capture)
-//       4x SOC_DEBUG_CTRL_BEL  (Cols 1..4:   Slots 0..3, soft reset & user IRQ)
+//       1x NPU_ACCUM_SRAM_BEL          (Cols 5..9:   Port B, 9b addr, BYPASS_IN/OUT_REG)
+//       4x SOC_DEBUG_CTRL_BEL          (Cols 1..4:   Slots 0..3, BYPASS_RST/IRQ/IN/OUT)
 // =============================================================================
 
 `timescale 1ns / 1ps
@@ -29,14 +31,16 @@ module efpga_boundary_harness #(
     parameter int ACTIVATION_WIDTH = 8,
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
+    parameter bit ACT_DUAL_PORT    = 1'b0,
 
-    // Static BEL Configuration Words
-    parameter bit [11:0] CFG_AXI_M       = 12'h000,
-    parameter bit [47:0] CFG_SLICE       = 48'h0,
-    parameter bit [7:0]  CFG_ACCUM_A     = 8'h00,
-    parameter bit [7:0]  CFG_ACCUM_B     = 8'h00,
-    parameter bit [0:0]  CFG_NPU_CTRL    = 1'b0,
-    parameter bit [15:0] CFG_DEBUG       = 16'h0
+    // Static BEL Configuration Words (all default to 0: registered, unlocked, safe)
+    parameter bit [11:0] CFG_AXI_M    = 12'h000,
+    parameter bit [71:0] CFG_SLICE    = 72'h0,
+    parameter bit [9:0]  CFG_ACCUM_A  = 10'h000,
+    parameter bit [9:0]  CFG_ACCUM_B  = 10'h000,
+    parameter bit [11:0] CFG_NPU_CTRL = 12'h000,
+    parameter bit [23:0] CFG_DEBUG    = 24'h0,
+    parameter bit [12:0] CFG_PMOD     = 13'h0000
 ) (
     input  wire                                                          clk_i,
 
@@ -96,6 +100,11 @@ module efpga_boundary_harness #(
     input  wire                                                          m_axi_rvalid,
     output wire                                                          m_axi_rready,
 
+    // External Padring PMOD Interface (North Edge)
+    input  wire        [7:0]                                             pmod_io_i,
+    output wire        [7:0]                                             pmod_io_o,
+    output wire        [7:0]                                             pmod_io_oe_o,
+
     // SoC Debug & Control / IRQ
     input  wire        [3:0][7:0]                                        soc_debug_out_i,
     output wire        [3:0][7:0]                                        soc_debug_in_o,
@@ -103,7 +112,7 @@ module efpga_boundary_harness #(
     input  wire        [3:0]                                             soc_slot_soft_rst_n_i,
 
     // =========================================================================
-    // NPU Facing Ports (Connected to npu_wrapper / npu_top)
+    // NPU Facing Ports (Connected to npu_wrapper)
     // =========================================================================
     output wire        [ARRAY_HEIGHT-1:0]                                npu_act_clk,
     output wire                                                          npu_array_en,
@@ -114,24 +123,29 @@ module efpga_boundary_harness #(
     output wire                                                          npu_swap_weights,
     output wire        [29:0]                                            npu_quant_shift_in,
     output wire                                                          npu_quant_shift_en,
+    output wire                                                          npu_act_unsigned,
+    output wire                                                          npu_weight_unsigned,
+    output wire                                                          npu_act_int4_en,
+    output wire        [1:0]                                             npu_psum_in_shift,
+    output wire        [1:0]                                             npu_psum_rdata_mode,
 
     output wire        [ARRAY_HEIGHT-1:0][3:0]                           npu_crossbar_sel,
     output wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]              npu_weight_shift_in,
     output wire        [ARRAY_HEIGHT-1:0]                                npu_weight_shift_en,
 
     output wire        [ARRAY_HEIGHT-1:0]                                npu_ext_act_sram_we,
-    output wire        [ARRAY_HEIGHT-1:0][8:0]                           npu_ext_act_sram_addr,
+    output wire        [ARRAY_HEIGHT-1:0][9:0]                           npu_ext_act_sram_addr,
+    output wire        [ARRAY_HEIGHT-1:0][9:0]                           npu_ext_act_sram_waddr,
     output wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0]          npu_ext_act_sram_wdata,
     input  wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0]          npu_act_sram_rdata,
-    input  wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]           npu_out_act,
 
-    output wire        [7:0]                                             npu_psum_A_addr,
+    output wire        [8:0]                                             npu_psum_A_addr,
     output wire        [ARRAY_WIDTH-1:0]                                 npu_psum_A_we,
     output wire signed [PSUM_WIDTH-1:0]                                  npu_psum_A_wdata,
     output wire        [2:0]                                             npu_psum_A_read_bank_sel,
     input  wire signed [PSUM_WIDTH-1:0]                                  npu_psum_A_rdata,
 
-    output wire        [7:0]                                             npu_psum_B_addr,
+    output wire        [8:0]                                             npu_psum_B_addr,
     output wire        [ARRAY_WIDTH-1:0]                                 npu_psum_B_we,
     output wire signed [PSUM_WIDTH-1:0]                                  npu_psum_B_wdata,
     output wire        [2:0]                                             npu_psum_B_read_bank_sel,
@@ -193,6 +207,11 @@ module efpga_boundary_harness #(
     output wire                                                          fab_axi_rvalid,
     input  wire                                                          fab_axi_rready,
 
+    // Fabric PMOD Ports
+    output wire        [7:0]                                             fab_pmod_i,
+    input  wire        [7:0]                                             fab_pmod_o,
+    input  wire        [7:0]                                             fab_pmod_oe,
+
     // Fabric NPU Control (from DUT npu_*)
     input  wire                                                          fab_npu_array_en,
     input  wire                                                          fab_npu_psum_systolic_en,
@@ -202,24 +221,29 @@ module efpga_boundary_harness #(
     input  wire                                                          fab_npu_swap_weights,
     input  wire        [29:0]                                            fab_npu_quant_shift_in,
     input  wire                                                          fab_npu_quant_shift_en,
+    input  wire                                                          fab_npu_act_unsigned,
+    input  wire                                                          fab_npu_weight_unsigned,
+    input  wire                                                          fab_npu_act_int4_en,
+    input  wire        [1:0]                                             fab_npu_psum_in_shift,
+    input  wire        [1:0]                                             fab_npu_psum_rdata_mode,
 
     input  wire        [ARRAY_HEIGHT-1:0][3:0]                           fab_crossbar_sel,
     input  wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]              fab_weight_shift_in,
     input  wire        [ARRAY_HEIGHT-1:0]                                fab_weight_shift_en,
 
     input  wire        [ARRAY_HEIGHT-1:0]                                fab_ext_act_sram_we,
-    input  wire        [ARRAY_HEIGHT-1:0][8:0]                           fab_ext_act_sram_addr,
+    input  wire        [ARRAY_HEIGHT-1:0][9:0]                           fab_ext_act_sram_addr,
+    input  wire        [ARRAY_HEIGHT-1:0][9:0]                           fab_ext_act_sram_waddr,
     input  wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0]          fab_ext_act_sram_wdata,
     output wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0]          fab_act_sram_rdata,
-    output wire        [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]           fab_out_act,
 
-    input  wire        [7:0]                                             fab_psum_A_addr,
+    input  wire        [8:0]                                             fab_psum_A_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                 fab_psum_A_we,
     input  wire signed [PSUM_WIDTH-1:0]                                  fab_psum_A_wdata,
     input  wire        [2:0]                                             fab_psum_A_read_bank_sel,
     output wire signed [PSUM_WIDTH-1:0]                                  fab_psum_A_rdata,
 
-    input  wire        [7:0]                                             fab_psum_B_addr,
+    input  wire        [8:0]                                             fab_psum_B_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                 fab_psum_B_we,
     input  wire signed [PSUM_WIDTH-1:0]                                  fab_psum_B_wdata,
     input  wire        [2:0]                                             fab_psum_B_read_bank_sel,
@@ -233,7 +257,7 @@ module efpga_boundary_harness #(
 );
 
     // =========================================================================
-    // 1. West Edge: AXI-Lite Slave BEL (Rows 10..15)
+    // West Edge: AXI-Lite Slave BEL (Rows 10..15)
     // =========================================================================
     AXIL_S_BEL u_axil_s_bel (
         .SOC_AWADDR  (s_axil_awaddr),
@@ -278,7 +302,7 @@ module efpga_boundary_harness #(
     );
 
     // =========================================================================
-    // 2. West Edge: AXI4 Master BEL (Rows 0..9)
+    // West Edge: AXI4 Master BEL (Rows 0..9)
     // =========================================================================
     AXI_M_BEL #(
         .NoConfigBits(12)
@@ -347,10 +371,28 @@ module efpga_boundary_harness #(
     );
 
     // =========================================================================
-    // 3. North Edge: NPU Control & Quantization Config BEL (Cols 3..4)
+    // North Edge: External Padring PMOD BEL (Cols 1..2)
+    // =========================================================================
+    EXT_PMOD_BEL #(
+        .NoConfigBits(13)
+    ) u_ext_pmod_bel (
+        .PMOD_IO_I    (pmod_io_i),
+        .PMOD_IO_O    (pmod_io_o),
+        .PMOD_IO_OE_O (pmod_io_oe_o),
+
+        .FAB_PMOD_I   (fab_pmod_i),
+        .FAB_PMOD_O   (fab_pmod_o),
+        .FAB_PMOD_OE  (fab_pmod_oe),
+
+        .UserCLK      (clk_i),
+        .ConfigBits   (CFG_PMOD)
+    );
+
+    // =========================================================================
+    // North Edge: NPU Control & Quantization Config BEL (Cols 3..4)
     // =========================================================================
     NPU_CTRL_CFG_BEL #(
-        .NoConfigBits(1)
+        .NoConfigBits(12)
     ) u_npu_ctrl_cfg_bel (
         .NPU_QUANT_SHIFT_IN    (npu_quant_shift_in),
         .NPU_QUANT_SHIFT_EN    (npu_quant_shift_en),
@@ -360,10 +402,11 @@ module efpga_boundary_harness #(
         .NPU_SWAP_WEIGHTS      (npu_swap_weights),
         .NPU_PSUM_SKEW_EN      (npu_psum_skew_en),
         .NPU_COMPUTE_BANK_SWAP (npu_compute_bank_swap),
-        .NPU_ACT_UNSIGNED      (),
-        .NPU_WEIGHT_UNSIGNED   (),
-        .NPU_ACT_INT4_EN       (),
-        .NPU_PSUM_IN_SHIFT     (),
+        .NPU_ACT_UNSIGNED      (npu_act_unsigned),
+        .NPU_WEIGHT_UNSIGNED   (npu_weight_unsigned),
+        .NPU_ACT_INT4_EN       (npu_act_int4_en),
+        .NPU_PSUM_IN_SHIFT     (npu_psum_in_shift),
+        .NPU_PSUM_RDATA_MODE   (npu_psum_rdata_mode),
 
         .FAB_QUANT_SHIFT_IN    (fab_npu_quant_shift_in),
         .FAB_QUANT_SHIFT_EN    (fab_npu_quant_shift_en),
@@ -373,20 +416,21 @@ module efpga_boundary_harness #(
         .FAB_SWAP_WEIGHTS      (fab_npu_swap_weights),
         .FAB_PSUM_SKEW_EN      (fab_npu_psum_skew_en),
         .FAB_COMPUTE_BANK_SWAP (fab_npu_compute_bank_swap),
-        .FAB_ACT_UNSIGNED      (1'b0),
-        .FAB_WEIGHT_UNSIGNED   (1'b0),
-        .FAB_ACT_INT4_EN       (1'b0),
-        .FAB_PSUM_IN_SHIFT     (2'b00),
+        .FAB_ACT_UNSIGNED      (fab_npu_act_unsigned),
+        .FAB_WEIGHT_UNSIGNED   (fab_npu_weight_unsigned),
+        .FAB_ACT_INT4_EN       (fab_npu_act_int4_en),
+        .FAB_PSUM_IN_SHIFT     (fab_npu_psum_in_shift),
+        .FAB_PSUM_RDATA_MODE   (fab_npu_psum_rdata_mode),
 
         .UserCLK               (clk_i),
         .ConfigBits            (CFG_NPU_CTRL)
     );
 
     // =========================================================================
-    // 4. North & South Edges: PSUM Accumulator SRAM BELs (Cols 5..9)
+    // North & South Edges: PSUM Accumulator SRAM BELs (Cols 5..9)
     // =========================================================================
     NPU_ACCUM_SRAM_BEL #(
-        .NoConfigBits(8)
+        .NoConfigBits(10)
     ) u_accum_bel_a (
         .NPU_ADDR          (npu_psum_A_addr),
         .NPU_WE            (npu_psum_A_we),
@@ -405,7 +449,7 @@ module efpga_boundary_harness #(
     );
 
     NPU_ACCUM_SRAM_BEL #(
-        .NoConfigBits(8)
+        .NoConfigBits(10)
     ) u_accum_bel_b (
         .NPU_ADDR          (npu_psum_B_addr),
         .NPU_WE            (npu_psum_B_we),
@@ -424,45 +468,74 @@ module efpga_boundary_harness #(
     );
 
     // =========================================================================
-    // 5. East Edge: NPU Slice Data & Activation SRAM BELs (Rows 0..15)
+    // East Edge: NPU Slice Data & Activation SRAM BELs (1P or 2P)
     // =========================================================================
     generate
         for (genvar r = 0; r < ARRAY_HEIGHT; r = r + 1) begin : gen_slice
-            NPU_SLICE_DATA_SRAM_BEL #(
-                .NoConfigBits(6)
-            ) u_slice_bel (
-                .NPU_ACT_ADDR        (npu_ext_act_sram_addr[r]),
-                .NPU_ACT_WDATA       (npu_ext_act_sram_wdata[r]),
-                .NPU_ACT_RDATA       (npu_act_sram_rdata[r]),
-                .NPU_ACT_WE          (npu_ext_act_sram_we[r]),
-                .NPU_WEIGHT_IN       (npu_weight_shift_in[r]),
-                .NPU_WEIGHT_SHIFT_EN (npu_weight_shift_en[r]),
-                .NPU_XBAR_SEL        (npu_crossbar_sel[r]),
-                .NPU_OUT_ACT         (npu_out_act[r]),
-                .FAB_USER_CLK        (npu_act_clk[r]),
+            if (ACT_DUAL_PORT) begin : gen_2p_bel
+                NPU_SLICE_DATA_SRAM_BEL_2P #(
+                    .NoConfigBits(9)
+                ) u_slice_bel (
+                    .NPU_ACT_ADDR        (npu_ext_act_sram_addr[r]),
+                    .NPU_ACT_WADDR       (npu_ext_act_sram_waddr[r]),
+                    .NPU_ACT_WDATA       (npu_ext_act_sram_wdata[r]),
+                    .NPU_ACT_RDATA       (npu_act_sram_rdata[r]),
+                    .NPU_ACT_WE          (npu_ext_act_sram_we[r]),
+                    .NPU_WEIGHT_IN       (npu_weight_shift_in[r]),
+                    .NPU_WEIGHT_SHIFT_EN (npu_weight_shift_en[r]),
+                    .NPU_XBAR_SEL        (npu_crossbar_sel[r]),
+                    .FAB_USER_CLK        (npu_act_clk[r]),
 
-                .FAB_ACT_ADDR        (fab_ext_act_sram_addr[r]),
-                .FAB_ACT_WDATA       (fab_ext_act_sram_wdata[r]),
-                .FAB_ACT_RDATA       (fab_act_sram_rdata[r]),
-                .FAB_ACT_WE          (fab_ext_act_sram_we[r]),
-                .FAB_WEIGHT_IN       (fab_weight_shift_in[r]),
-                .FAB_WEIGHT_SHIFT_EN (fab_weight_shift_en[r]),
-                .FAB_XBAR_SEL        (fab_crossbar_sel[r]),
-                .FAB_OUT_ACT         (fab_out_act[r]),
+                    .FAB_ACT_ADDR        (fab_ext_act_sram_addr[r]),
+                    .FAB_ACT_WADDR       (fab_ext_act_sram_waddr[r]),
+                    .FAB_ACT_WDATA       (fab_ext_act_sram_wdata[r]),
+                    .FAB_ACT_RDATA       (fab_act_sram_rdata[r]),
+                    .FAB_ACT_WE          (fab_ext_act_sram_we[r]),
+                    .FAB_WEIGHT_IN       (fab_weight_shift_in[r]),
+                    .FAB_WEIGHT_SHIFT_EN (fab_weight_shift_en[r]),
+                    .FAB_XBAR_SEL        (fab_crossbar_sel[r]),
 
-                .UserCLK             (clk_i),
-                .ConfigBits          (CFG_SLICE[r*6 +: 6])
-            );
+                    .UserCLK             (clk_i),
+                    .ConfigBits          (CFG_SLICE[r*9 +: 9])
+                );
+            end else begin : gen_1p_bel
+                wire [9:0] unused_fab_waddr = fab_ext_act_sram_waddr[r];
+                assign npu_ext_act_sram_waddr[r] = 10'd0;
+
+                NPU_SLICE_DATA_SRAM_BEL_1P #(
+                    .NoConfigBits(9)
+                ) u_slice_bel (
+                    .NPU_ACT_ADDR        (npu_ext_act_sram_addr[r]),
+                    .NPU_ACT_WDATA       (npu_ext_act_sram_wdata[r]),
+                    .NPU_ACT_RDATA       (npu_act_sram_rdata[r]),
+                    .NPU_ACT_WE          (npu_ext_act_sram_we[r]),
+                    .NPU_WEIGHT_IN       (npu_weight_shift_in[r]),
+                    .NPU_WEIGHT_SHIFT_EN (npu_weight_shift_en[r]),
+                    .NPU_XBAR_SEL        (npu_crossbar_sel[r]),
+                    .FAB_USER_CLK        (npu_act_clk[r]),
+
+                    .FAB_ACT_ADDR        (fab_ext_act_sram_addr[r]),
+                    .FAB_ACT_WDATA       (fab_ext_act_sram_wdata[r]),
+                    .FAB_ACT_RDATA       (fab_act_sram_rdata[r]),
+                    .FAB_ACT_WE          (fab_ext_act_sram_we[r]),
+                    .FAB_WEIGHT_IN       (fab_weight_shift_in[r]),
+                    .FAB_WEIGHT_SHIFT_EN (fab_weight_shift_en[r]),
+                    .FAB_XBAR_SEL        (fab_crossbar_sel[r]),
+
+                    .UserCLK             (clk_i),
+                    .ConfigBits          (CFG_SLICE[r*9 +: 9])
+                );
+            end
         end
     endgenerate
 
     // =========================================================================
-    // 6. South Edge: SoC Debug & Control BELs (Cols 1..4)
+    // South Edge: SoC Debug & Control BELs (Cols 1..4)
     // =========================================================================
     generate
         for (genvar s = 0; s < 4; s = s + 1) begin : gen_debug
             SOC_DEBUG_CTRL_BEL #(
-                .NoConfigBits(4)
+                .NoConfigBits(6)
             ) u_debug_bel (
                 .DEBUG_OUT           (soc_debug_out_i[s]),
                 .DEBUG_IN            (soc_debug_in_o[s]),
@@ -475,7 +548,7 @@ module efpga_boundary_harness #(
                 .FAB_SLOT_SOFT_RST_N (fab_slot_soft_rst_n_o[s]),
 
                 .UserCLK             (clk_i),
-                .ConfigBits          (CFG_DEBUG[s*4 +: 4])
+                .ConfigBits          (CFG_DEBUG[s*6 +: 6])
             );
         end
     endgenerate

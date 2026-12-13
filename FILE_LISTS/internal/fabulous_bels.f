@@ -10,5 +10,7 @@ FABulousProject/CrocoScale_Fabric/Tile/EXT_PMOD/EXT_PMOD_BEL.v
 FABulousProject/CrocoScale_Fabric/Tile/NPU_CTRL_CFG/NPU_CTRL_CFG_BEL.v
 FABulousProject/CrocoScale_Fabric/Tile/NPU_ACCUM_N/NPU_ACCUM_SRAM_BEL.v
 FABulousProject/CrocoScale_Fabric/Tile/NPU_SLICE/NPU_SLICE_DATA_SRAM_BEL.v
+FABulousProject/CrocoScale_Fabric/Tile/NPU_SLICE/NPU_SLICE_DATA_SRAM_BEL_1P.v
+FABulousProject/CrocoScale_Fabric/Tile/NPU_SLICE/NPU_SLICE_DATA_SRAM_BEL_2P.v
 FABulousProject/CrocoScale_Fabric/Tile/SOC_DEBUG_IO/SOC_DEBUG_CTRL_BEL.v
 

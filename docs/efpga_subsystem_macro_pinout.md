@@ -20,6 +20,7 @@ module efpga_subsystem_top #(
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
     parameter bit          ENABLE_INT4_MAC         = 1'b1,
+    parameter bit          ACT_DUAL_PORT           = 1'b0,
     parameter bit          ENABLE_CFG_LED          = 1'b1,
     parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (

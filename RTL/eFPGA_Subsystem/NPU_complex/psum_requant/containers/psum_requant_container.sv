@@ -2,7 +2,7 @@
 
 module psum_requant_container #(
     parameter int PSUM_WIDTH       = 32,
-    parameter int PSUM_WORDS       = 256,
+    parameter int PSUM_WORDS       = 512,
     parameter int SCALE_WIDTH      = 16,
     parameter int ACTIVATION_WIDTH = 8,
 
@@ -41,11 +41,13 @@ module psum_requant_container #(
     // -------------------------------------------------------------------------
     sram_bank #(
         .DATA_WIDTH(PSUM_WIDTH),
-        .DEPTH     (PSUM_WORDS)
+        .DEPTH     (PSUM_WORDS),
+        .DUAL_PORT (1'b0)
     ) bank_A_sram (
         .clk_i(clk_i),
         .we   (bank_A_we),
         .addr (bank_A_addr),
+        .waddr({PSUM_ADDR_WIDTH{1'b0}}),
         .wdata(bank_A_wdata),
         .rdata(bank_A_rdata)
     );
@@ -86,11 +88,13 @@ module psum_requant_container #(
 
     sram_bank #(
         .DATA_WIDTH(PSUM_WIDTH),
-        .DEPTH     (PSUM_WORDS)
+        .DEPTH     (PSUM_WORDS),
+        .DUAL_PORT (1'b0)
     ) bank_B_sram (
         .clk_i(clk_i),
         .we   (internal_bank_B_we),
         .addr (internal_bank_B_addr),
+        .waddr({PSUM_ADDR_WIDTH{1'b0}}),
         .wdata(bank_B_wdata),
         .rdata(bank_B_rdata)
     );

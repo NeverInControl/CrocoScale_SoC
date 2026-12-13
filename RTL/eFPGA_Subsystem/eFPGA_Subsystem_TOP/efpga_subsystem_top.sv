@@ -19,6 +19,7 @@ module efpga_subsystem_top #(
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
     parameter bit          ENABLE_INT4_MAC         = 1'b1,
+    parameter bit          ACT_DUAL_PORT           = 1'b0,
     parameter bit          ENABLE_CFG_LED          = 1'b1,
     parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (
@@ -378,7 +379,13 @@ module efpga_subsystem_top #(
     wire        [63:0] npu_wdata;
     wire        [15:0] npu_we;
     wire signed [63:0] npu_weight_in;
-    wire signed [63:0] npu_out_act;
+    logic       [7:0][9:0] npu_act_addr_ext;
+
+    always_comb begin
+        for (int r = 0; r < 8; r++) begin
+            npu_act_addr_ext[r] = {1'b0, npu_act_addr[r*9 +: 9]};
+        end
+    end
 
     wire               npu_array_en;
     wire               npu_psum_systolic_en;
@@ -505,7 +512,7 @@ module efpga_subsystem_top #(
         .NPU_ACT_WE          (npu_act_we),
         .NPU_ACT_WDATA       (npu_act_wdata),
         .NPU_ACT_RDATA       (npu_act_rdata),
-        .NPU_OUT_ACT         (npu_out_act)
+        .NPU_OUT_ACT         (64'd0)
     );
 
     // -------------------------------------------------------------------------
@@ -516,11 +523,14 @@ module efpga_subsystem_top #(
         .ARRAY_WIDTH         (8),
         .TILE_SIZE           (16),
         .ACT_HALO_PAD        (2),
+        .PSUM_WORDS          (512),
+        .ACT_WORDS           (1024),
         .ACTIVATION_WIDTH    (8),
         .WEIGHT_WIDTH        (8),
         .PSUM_WIDTH          (32),
         .SCALE_WIDTH         (16),
         .ENABLE_INT4_MAC     (ENABLE_INT4_MAC),
+        .ACT_DUAL_PORT       (ACT_DUAL_PORT),
         .USE_LADDER_CLOCKS   (USE_LADDER_CLOCKS)
     ) npu_inst (
         .clk_i               (clk_i),
@@ -536,6 +546,7 @@ module efpga_subsystem_top #(
         .weight_unsigned     (1'b0),
         .act_int4_en         (1'b0),
         .psum_in_shift       (2'b00),
+        .psum_rdata_mode     (2'b00),
         .weight_shift_en     (npu_weight_shift_en),
         .swap_weights        (npu_swap_weights),
         .psum_skew_en        (npu_psum_skew_en),
@@ -547,24 +558,23 @@ module efpga_subsystem_top #(
 
         // North (Tile_X5Y0_NPU_ACCUM_N) occupies the upper slice of eFPGA_top;
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
-        .psum_A_addr         (npu_addr[15:8]),
+        .psum_A_addr         ({1'b0, npu_addr[15:8]}),
         .psum_A_we           (npu_we[15:8]),
         .psum_A_wdata        (npu_wdata[63:32]),
         .psum_A_read_bank_sel(npu_read_bank_sel[5:3]),
         .psum_A_rdata        (npu_rdata[63:32]),
 
-        .psum_B_addr         (npu_addr[7:0]),
+        .psum_B_addr         ({1'b0, npu_addr[7:0]}),
         .psum_B_we           (npu_we[7:0]),
         .psum_B_wdata        (npu_wdata[31:0]),
         .psum_B_read_bank_sel(npu_read_bank_sel[2:0]),
         .psum_B_rdata        (npu_rdata[31:0]),
 
         .ext_act_sram_we     (npu_act_we),
-        .ext_act_sram_addr   (npu_act_addr),
+        .ext_act_sram_addr   (npu_act_addr_ext),
+        .ext_act_sram_waddr  ('0),
         .ext_act_sram_wdata  (npu_act_wdata),
-        .act_sram_rdata      (npu_act_rdata),
-
-        .out_act             (npu_out_act)
+        .act_sram_rdata      (npu_act_rdata)
     );
 
     // Multi-slot termination for slots > 0
