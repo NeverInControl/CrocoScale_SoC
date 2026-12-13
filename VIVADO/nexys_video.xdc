@@ -58,14 +58,13 @@ set_property IOSTANDARD LVCMOS33 [get_ports {ja[6]}]
 set_property PACKAGE_PIN AA18 [get_ports {ja[7]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {ja[7]}]
 
-## Pmod Header JB (eFPGA BitBang Configuration: s_clk on jb[0], s_data on jb[1])
+## Pmod Header JB (eFPGA UART Configuration: Rx input on jb[0], Config-Active LED output on jb[1])
 set_property PACKAGE_PIN V8 [get_ports {jb[0]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {jb[0]}]
-set_property PULLDOWN true [get_ports {jb[0]}]
+set_property PULLUP true [get_ports {jb[0]}]
 
 set_property PACKAGE_PIN V9 [get_ports {jb[1]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {jb[1]}]
-set_property PULLDOWN true [get_ports {jb[1]}]
 
 set_property PACKAGE_PIN W7 [get_ports {jb[2]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {jb[2]}]

@@ -37,8 +37,14 @@ module tb_efpga_manager;
     // Global eFPGA Interfacing Signals
     logic [31:0] efpga_config_data_o;
     logic        efpga_config_we_o;
-    logic        efpga_com_active_i;
-    logic        efpga_bitbang_active_i;
+    logic        efpga_axi_cfg_clr_o;
+    logic        efpga_uart_cfg_clr_o;
+    logic        efpga_axi_cfg_in_progress_i;
+    logic        efpga_uart_cfg_in_progress_i;
+    logic        efpga_axi_configured_i;
+    logic        efpga_uart_configured_i;
+    logic        efpga_last_cfg_src_i;
+    logic [1:0]  efpga_cfg_fsm_state_i;
 
     // Per-Slot Control Arrays
     logic [NUM_SLOTS-1:0][31:0] slot_debug_in_i;
@@ -120,8 +126,14 @@ module tb_efpga_manager;
 
         .efpga_config_data_o(efpga_config_data_o),
         .efpga_config_we_o(efpga_config_we_o),
-        .efpga_com_active_i(efpga_com_active_i),
-        .efpga_bitbang_active_i(efpga_bitbang_active_i),
+        .efpga_axi_cfg_clr_o(efpga_axi_cfg_clr_o),
+        .efpga_uart_cfg_clr_o(efpga_uart_cfg_clr_o),
+        .efpga_axi_cfg_in_progress_i(efpga_axi_cfg_in_progress_i),
+        .efpga_uart_cfg_in_progress_i(efpga_uart_cfg_in_progress_i),
+        .efpga_axi_configured_i(efpga_axi_configured_i),
+        .efpga_uart_configured_i(efpga_uart_configured_i),
+        .efpga_last_cfg_src_i(efpga_last_cfg_src_i),
+        .efpga_cfg_fsm_state_i(efpga_cfg_fsm_state_i),
 
         .slot_debug_in_i(slot_debug_in_i),
         .slot_debug_out_o(slot_debug_out_o),
@@ -239,8 +251,12 @@ module tb_efpga_manager;
         s_axil_araddr = 0; s_axil_arprot = 0; s_axil_arvalid = 0;
         s_axil_rready = 0;
 
-        efpga_com_active_i = 0;
-        efpga_bitbang_active_i = 0;
+        efpga_axi_cfg_in_progress_i  = 0;
+        efpga_uart_cfg_in_progress_i = 0;
+        efpga_axi_configured_i       = 0;
+        efpga_uart_configured_i      = 0;
+        efpga_last_cfg_src_i         = 0;
+        efpga_cfg_fsm_state_i        = 2'd0;
         slot_debug_in_i = 0;
         decoupler_is_decoupled_i = 0;
         decoupler_host_act_i = 0;
@@ -268,16 +284,62 @@ module tb_efpga_manager;
         end
 
         // ---------------------------------------------------------------------
-        // TEST 2: GLOBAL_CTRL @ 0x0004 & Legacy Reserved SLOT_RESET @ 0x1000
+        // TEST 2: GLOBAL_CTRL @ 0x0004, GLOBAL_CLR @ 0x0010 & Legacy SLOT_RESET @ 0x1000
         // ---------------------------------------------------------------------
-        axi_write(32'h0004, 32'h00000005); // Write legacy bit 0 & USER_DESIGN_LOADED (bit 2)
+        efpga_axi_cfg_in_progress_i  = 1'b1;
+        efpga_uart_cfg_in_progress_i = 1'b0;
+        efpga_axi_configured_i       = 1'b1;
+        efpga_uart_configured_i      = 1'b1;
+        efpga_last_cfg_src_i         = 1'b1;
+        efpga_cfg_fsm_state_i        = 2'd2;
         #10;
         axi_read(32'h0004, rdata);
-        if (rdata[2] !== 1'b1 || rdata[0] !== 1'b0) begin
-            $display("[FAIL] GLOBAL_CTRL: Expected rdata[2]=1 and reserved rdata[0]=0! Got rdata=0x%08X", rdata);
+        if (rdata[6:0] !== 7'b10_1_1_1_0_1 || rdata[31:7] !== 25'd0) begin
+            $display("[FAIL] GLOBAL_CTRL: Expected 0x0000005D, got 0x%08X", rdata);
             errors++;
         end else begin
-            $display("[PASS] GLOBAL_CTRL (0x0004): USER_DESIGN_LOADED set, vacant bit 0 reads 0");
+            $display("[PASS] GLOBAL_CTRL (0x0004): Hardware status bits [6:0]=0x5D reflected cleanly");
+        end
+
+        // Verify GLOBAL_CTRL is read-only (writes accepted without mutating status wires)
+        axi_write(32'h0004, 32'h00000000);
+        axi_read(32'h0004, rdata);
+        if (rdata[6:0] !== 7'b10_1_1_1_0_1) begin
+            $display("[FAIL] GLOBAL_CTRL mutated on write! Got 0x%08X", rdata);
+            errors++;
+        end
+        efpga_axi_cfg_in_progress_i = 1'b0;
+        efpga_axi_configured_i      = 1'b0;
+        efpga_uart_configured_i     = 1'b0;
+        efpga_last_cfg_src_i        = 1'b0;
+        efpga_cfg_fsm_state_i       = 2'd0;
+
+        // Verify GLOBAL_CLR @ 0x0010 pulses clear strobes for 1 cycle and reads back 0
+        begin
+            logic saw_axi_clr, saw_uart_clr;
+            saw_axi_clr  = 1'b0;
+            saw_uart_clr = 1'b0;
+            fork
+                axi_write(32'h0010, 32'h0000000C); // bits [3:2] = UART + AXI configured clear
+                begin
+                    repeat (8) begin
+                        @(posedge clk);
+                        if (efpga_axi_cfg_clr_o)  saw_axi_clr  = 1'b1;
+                        if (efpga_uart_cfg_clr_o) saw_uart_clr = 1'b1;
+                    end
+                end
+            join
+            if (!saw_axi_clr || !saw_uart_clr || efpga_axi_cfg_clr_o || efpga_uart_cfg_clr_o) begin
+                $display("[FAIL] GLOBAL_CLR (0x0010): Clear pulses not observed cleanly! axi=%b uart=%b", saw_axi_clr, saw_uart_clr);
+                errors++;
+            end else begin
+                $display("[PASS] GLOBAL_CLR (0x0010): 1-cycle clear strobes pulsed cleanly on bits [3:2]");
+            end
+        end
+        axi_read(32'h0010, rdata);
+        if (rdata !== 32'h00000000) begin
+            $display("[FAIL] GLOBAL_CLR (0x0010) readback expected 0x00000000, got 0x%08X", rdata);
+            errors++;
         end
 
         // Write to legacy SLOT_RESET @ 0x1000 and verify clean AXI handshake + 0 readback

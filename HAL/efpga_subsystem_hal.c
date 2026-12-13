@@ -82,13 +82,20 @@ int efpga_subsystem_get_capabilities(uintptr_t mgr_base, efpga_subsystem_capabil
     }
 
     mmio_efpga_manager_t *dev = EFPGA_MGR(mgr_base);
+    bool was_decoupled = (dev->SLOT_STATUS & EFPGA_SLOT_STATUS_IS_DECOUPLED) != 0;
+    if (!was_decoupled) {
+        if (efpga_subsystem_decouple(mgr_base, false, 100000) != 0) {
+            return -2;
+        }
+    }
+
     uint32_t orig_val = dev->SLOT_CTRL;
     uint32_t probe_mask = EFPGA_SLOT_CTRL_PMP_EN | EFPGA_SLOT_CTRL_WB_SLAVE_EN |
                           EFPGA_SLOT_CTRL_WB_MASTER_EN | EFPGA_SLOT_CTRL_WDOG_DM_EN |
                           EFPGA_SLOT_CTRL_WDOG_CS_EN | EFPGA_SLOT_CTRL_WDOG_DS_EN |
                           EFPGA_SLOT_CTRL_WDOG_CM_EN;
 
-    /* Write probe mask to read back synthesizable feature presence */
+    /* Write probe mask while decoupled so write-locked WB bridge enables can be probed */
     dev->SLOT_CTRL = orig_val | probe_mask;
     uint32_t probed = dev->SLOT_CTRL;
     dev->SLOT_CTRL = orig_val;
@@ -103,13 +110,17 @@ int efpga_subsystem_get_capabilities(uintptr_t mgr_base, efpga_subsystem_capabil
 
     caps->num_pmp_regions = 0;
     if (caps->has_pmp) {
-        for (uint32_t r = 0; r < EFPGA_PMP_NUM_REGIONS; r++) {
-            uint32_t val = dev->PMP[r].BASE;
-            if (val == 0xBAD00002) {
+        for (uint32_t r = 0; r < 16U; r++) {
+            volatile uint32_t *pmp_base_reg = (volatile uint32_t *)((uintptr_t)mgr_base + EFPGA_REG_PMP_BASE(r));
+            if (*pmp_base_reg == 0xBAD00002U) {
                 break;
             }
             caps->num_pmp_regions++;
         }
+    }
+
+    if (!was_decoupled) {
+        efpga_subsystem_recouple(mgr_base);
     }
 
     return 0;
@@ -126,9 +137,6 @@ int efpga_subsystem_load_bitstream(uintptr_t mgr_base, const uint8_t *bitstream_
     if (efpga_subsystem_decouple(mgr_base, false, 100000) != 0) {
         return -2;
     }
-
-    /* Hold fabric in soft reset during bitstream loading */
-    efpga_subsystem_set_soft_reset(mgr_base, true);
 
     uint32_t initial_count = dev->CONFIG_COUNT;
     size_t words = (byte_count + 3) / 4;
@@ -154,13 +162,18 @@ int efpga_subsystem_load_bitstream(uintptr_t mgr_base, const uint8_t *bitstream_
     /* Verify written word count against hardware monitor */
     uint32_t words_written = dev->CONFIG_COUNT - initial_count;
     if (words_written != words) {
-        efpga_subsystem_set_soft_reset(mgr_base, false);
         efpga_subsystem_recouple(mgr_base);
         return -3;
     }
 
-    /* Release reset and recouple fabric to interconnect */
-    efpga_subsystem_set_soft_reset(mgr_base, false);
+    /* Wait for final 2-cycle LongFrameStrobe latch pulse to finish before recoupling */
+    for (uint32_t spin = 0; spin < 64U; spin++) {
+        if ((dev->GLOBAL_CTRL & EFPGA_GLOBAL_CTRL_AXI_CFG_IN_PROGRESS) == 0U) {
+            break;
+        }
+    }
+
+    /* Recouple fabric to interconnect */
     efpga_subsystem_recouple(mgr_base);
 
     return 0;
@@ -178,8 +191,6 @@ int efpga_subsystem_load_fragments(uintptr_t mgr_base,
     if (efpga_subsystem_decouple(mgr_base, false, 100000) != 0) {
         return -2;
     }
-
-    efpga_subsystem_set_soft_reset(mgr_base, true);
 
     uint32_t initial_count = dev->CONFIG_COUNT;
     uint32_t total_words = 0;
@@ -212,12 +223,16 @@ int efpga_subsystem_load_fragments(uintptr_t mgr_base,
 
     uint32_t words_written = dev->CONFIG_COUNT - initial_count;
     if (words_written != total_words) {
-        efpga_subsystem_set_soft_reset(mgr_base, false);
         efpga_subsystem_recouple(mgr_base);
         return -3;
     }
 
-    efpga_subsystem_set_soft_reset(mgr_base, false);
+    for (uint32_t spin = 0; spin < 64U; spin++) {
+        if ((dev->GLOBAL_CTRL & EFPGA_GLOBAL_CTRL_AXI_CFG_IN_PROGRESS) == 0U) {
+            break;
+        }
+    }
+
     efpga_subsystem_recouple(mgr_base);
 
     return 0;
@@ -324,4 +339,24 @@ int efpga_subsystem_get_dma_prot(uintptr_t mgr_base, uint8_t *awprot, uint8_t *a
     *arprot = (uint8_t)((ctrl & EFPGA_SLOT_CTRL_ARPROT_MASK) >> EFPGA_SLOT_CTRL_ARPROT_SHIFT);
     return 0;
 }
+
+void efpga_subsystem_clear_config_status(uintptr_t mgr_base,
+                                         bool clear_axi_configured,
+                                         bool clear_uart_configured,
+                                         bool clear_config_count) {
+    if (mgr_base == 0) {
+        return;
+    }
+
+    mmio_efpga_manager_t *dev = EFPGA_MGR(mgr_base);
+    uint32_t clr_mask = 0U;
+    if (clear_axi_configured)  clr_mask |= EFPGA_GLOBAL_CLR_AXI_CONFIGURED;
+    if (clear_uart_configured) clr_mask |= EFPGA_GLOBAL_CLR_UART_CONFIGURED;
+    if (clear_config_count)    clr_mask |= EFPGA_GLOBAL_CLR_CONFIG_COUNT;
+
+    if (clr_mask != 0U) {
+        dev->GLOBAL_CLR = clr_mask;
+    }
+}
+
 

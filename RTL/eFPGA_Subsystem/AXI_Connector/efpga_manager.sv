@@ -7,9 +7,10 @@
 
    Register Map Highlights (18-bit Aperture, 0x00000 - 0x3FFFF):
      0x00000       : HW_VERSION       (RO)
-     0x00004       : GLOBAL_CTRL      (RW: [4] BB sticky W1C, [3] BB active, [2] Loaded, [1] ComActive)
-     0x00008       : CONFIG_DATA      (WO: LE->BE bitstream word; auto-forces slot isolation)
+     0x00004       : GLOBAL_CTRL      (RO: [6:5] FSM State, [4] LastSrc, [3] UartCfgd, [2] AxiCfgd, [1] UartInProg, [0] AxiInProg)
+     0x00008       : CONFIG_DATA      (WO: LE->BE bitstream word)
      0x0000C       : CONFIG_COUNT     (RO: bitstream word counter)
+     0x00010       : GLOBAL_CLR       (WO: [7] CountClr, [3] UartCfgdClr, [2] AxiCfgdClr)
      0x01000+s*4K  : SLOT_RESET       (RO 0: reserved; external reset controller owns resets)
      +0x004        : SLOT_CTRL        ([25:24] WB M/S En*,
                                        [19:16] Wdog En [CM,DS,CS,DM], [15:10] AR/AWPROT,
@@ -53,8 +54,14 @@ module efpga_manager #(
     // Global eFPGA Configuration Interface
     output logic [31:0] efpga_config_data_o,
     output logic        efpga_config_we_o,
-    input  logic        efpga_com_active_i,
-    input  logic        efpga_bitbang_active_i,
+    output logic        efpga_axi_cfg_clr_o,
+    output logic        efpga_uart_cfg_clr_o,
+    input  logic        efpga_axi_cfg_in_progress_i,
+    input  logic        efpga_uart_cfg_in_progress_i,
+    input  logic        efpga_axi_configured_i,
+    input  logic        efpga_uart_configured_i,
+    input  logic        efpga_last_cfg_src_i,
+    input  logic [1:0]  efpga_cfg_fsm_state_i,
 
     // Per-Slot Debug & Isolation Status
     input  logic [NUM_SLOTS-1:0][31:0] slot_debug_in_i,
@@ -148,10 +155,6 @@ module efpga_manager #(
     wire is_slot_write       = wr_fire && is_low_64k_write && (wr_addr[15:0] >= 16'h1000) && (wr_s_idx < 4'(NUM_SLOTS));
     wire [11:0] slot_wr_off  = wr_addr[11:0] & 12'hFFC;
 
-    wire is_bstream_write    = wr_fire && (is_config_dma_write ||
-                                           (is_low_64k_write && (wr_addr[15:0] < 16'h1000) && ((wr_addr[11:0] & 12'hFFC) == 12'h008)));
-    wire auto_isolate_cfg    = is_bstream_write || efpga_com_active_i || efpga_bitbang_active_i;
-
     wire [11:0] pmp_wr_off        = slot_wr_off - 12'h018;
     wire [7:0]  pmp_wr_region_idx = pmp_wr_off[10:3];
     wire [11:0] pmp_ar_off        = (local_araddr[11:0] & 12'hFFC) - 12'h018;
@@ -159,15 +162,13 @@ module efpga_manager #(
 
     // Global & Per-Slot Core Control Registers
     logic [31:0]                config_count_reg;
-    logic                       user_design_loaded_reg;
-    logic                       bitbang_active_q, bitbang_sticky_reg;
     logic [NUM_SLOTS-1:0]       dec_req_reg, dec_force_reg;
     logic [NUM_SLOTS-1:0]       usr_irq_en_reg, pmod_en_reg;
     logic [NUM_SLOTS-1:0][31:0] slot_debug_out_reg;
     logic [NUM_SLOTS-1:0][2:0]  dma_awprot_reg, dma_arprot_reg;
 
     assign slot_debug_out_o  = slot_debug_out_reg;
-    assign decoupler_req_o   = dec_req_reg | {NUM_SLOTS{auto_isolate_cfg}};
+    assign decoupler_req_o   = dec_req_reg;
     assign slot_usr_irq_en_o = usr_irq_en_reg;
     assign slot_pmod_en_o    = pmod_en_reg;
     assign slot_dma_awprot_o = dma_awprot_reg;
@@ -504,8 +505,8 @@ module efpga_manager #(
                                      pmp_r_flag_wire[i] | pmp_w_flag_wire[i];
             wire slave_side_fault  = wdog_cs_pr_wire[i] | wdog_cs_to_wire[i];
 
-            assign decoupler_force_m_o[i] = dec_force_reg[i] | auto_isolate_cfg | master_side_fault | wdog_soc_wire[i];
-            assign decoupler_force_s_o[i] = dec_force_reg[i] | auto_isolate_cfg | slave_side_fault  | wdog_soc_wire[i];
+            assign decoupler_force_m_o[i] = dec_force_reg[i] | master_side_fault | wdog_soc_wire[i];
+            assign decoupler_force_s_o[i] = dec_force_reg[i] | slave_side_fault  | wdog_soc_wire[i];
             assign decoupler_force_o[i]   = decoupler_force_m_o[i] | decoupler_force_s_o[i];
 
             assign slot_fault_irq_o[i]    = pmp_r_flag_wire[i]  | pmp_w_flag_wire[i]  |
@@ -528,9 +529,8 @@ module efpga_manager #(
             config_count_reg       <= 32'd0;
             efpga_config_data_o    <= 32'd0;
             efpga_config_we_o      <= 1'b0;
-            user_design_loaded_reg <= 1'b0;
-            bitbang_active_q       <= 1'b0;
-            bitbang_sticky_reg     <= 1'b0;
+            efpga_axi_cfg_clr_o    <= 1'b0;
+            efpga_uart_cfg_clr_o   <= 1'b0;
             dec_req_reg            <= '1;
             dec_force_reg          <= '1;
             usr_irq_en_reg         <= '0;
@@ -539,18 +539,9 @@ module efpga_manager #(
             dma_awprot_reg         <= '0;
             dma_arprot_reg         <= '0;
         end else begin
-            efpga_config_we_o <= 1'b0;
-            bitbang_active_q  <= efpga_bitbang_active_i;
-
-            if (efpga_bitbang_active_i && !bitbang_active_q) begin
-                bitbang_sticky_reg <= 1'b1;
-            end
-
-            // Auto-latch isolation if bitstream configuration starts while coupled
-            if (auto_isolate_cfg) begin
-                dec_req_reg   <= '1;
-                dec_force_reg <= '1;
-            end
+            efpga_config_we_o    <= 1'b0;
+            efpga_axi_cfg_clr_o  <= 1'b0;
+            efpga_uart_cfg_clr_o <= 1'b0;
 
             if (axi_bvalid_q && s_axil_bready) begin
                 axi_bvalid_q <= 1'b0;
@@ -562,30 +553,29 @@ module efpga_manager #(
                 axi_bvalid_q <= 1'b1;
 
                 if (is_config_dma_write) begin
-                    config_count_reg       <= config_count_reg + 32'd1;
-                    efpga_config_data_o    <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
-                    efpga_config_we_o      <= 1'b1;
-                    user_design_loaded_reg <= 1'b1;
+                    config_count_reg    <= config_count_reg + 32'd1;
+                    efpga_config_data_o <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
+                    efpga_config_we_o   <= 1'b1;
                 end else if (is_low_64k_write && (wr_addr[15:0] < 16'h1000)) begin
                     case (wr_addr[11:0] & 12'hFFC)
-                        12'h004: begin
-                            if (wr_strb[0]) begin
-                                user_design_loaded_reg <= wr_data[2];
-                                if (wr_data[4]) bitbang_sticky_reg <= 1'b0;
-                            end
-                        end
                         12'h008: begin
-                            config_count_reg       <= config_count_reg + 32'd1;
-                            efpga_config_data_o    <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
-                            efpga_config_we_o      <= 1'b1;
-                            user_design_loaded_reg <= 1'b1;
+                            config_count_reg    <= config_count_reg + 32'd1;
+                            efpga_config_data_o <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
+                            efpga_config_we_o   <= 1'b1;
+                        end
+                        12'h010: begin
+                            if (wr_strb[0]) begin
+                                efpga_axi_cfg_clr_o  <= wr_data[2];
+                                efpga_uart_cfg_clr_o <= wr_data[3];
+                                if (wr_data[7]) config_count_reg <= 32'd0;
+                            end
                         end
                         default: ;
                     endcase
                 end else if (is_low_64k_write && (wr_s_idx < 4'(NUM_SLOTS))) begin
                     case (slot_wr_off)
                         12'h004: begin
-                            if (wr_strb[0] && !auto_isolate_cfg) begin
+                            if (wr_strb[0]) begin
                                 dec_req_reg[wr_s_sel]    <= wr_data[0];
                                 dec_force_reg[wr_s_sel]  <= wr_data[1];
                                 usr_irq_en_reg[wr_s_sel] <= wr_data[2];
@@ -639,9 +629,18 @@ module efpga_manager #(
                 end else if (is_low_64k_read && (local_araddr[15:0] < 16'h1000)) begin
                     case (local_araddr[11:0] & 12'hFFC)
                         12'h000: axi_rdata_q <= HW_VERSION;
-                        12'h004: axi_rdata_q <= {27'd0, bitbang_sticky_reg, efpga_bitbang_active_i, user_design_loaded_reg, efpga_com_active_i, 1'b0};
+                        12'h004: axi_rdata_q <= {
+                            25'd0,
+                            efpga_cfg_fsm_state_i,
+                            efpga_last_cfg_src_i,
+                            efpga_uart_configured_i,
+                            efpga_axi_configured_i,
+                            efpga_uart_cfg_in_progress_i,
+                            efpga_axi_cfg_in_progress_i
+                        };
                         12'h008: axi_rdata_q <= 32'd0;
                         12'h00C: axi_rdata_q <= config_count_reg;
+                        12'h010: axi_rdata_q <= 32'd0;
                         default: axi_rdata_q <= 32'hBAD00000;
                     endcase
                 end else if (is_low_64k_read && (ar_slot_idx < 4'(NUM_SLOTS))) begin

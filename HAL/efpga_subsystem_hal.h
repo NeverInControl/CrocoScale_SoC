@@ -5,6 +5,18 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+/**
+ * @brief Clear latched global configuration status flags and/or bitstream word counter.
+ * @param mgr_base Interconnect base address of the eFPGA Subsystem Manager.
+ * @param clear_axi_configured Clear latched AXI_CONFIGURED flag.
+ * @param clear_uart_configured Clear latched UART_CONFIGURED flag.
+ * @param clear_config_count Reset CONFIG_COUNT word counter to 0.
+ */
+void efpga_subsystem_clear_config_status(uintptr_t mgr_base,
+                                         bool clear_axi_configured,
+                                         bool clear_uart_configured,
+                                         bool clear_config_count);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -16,8 +28,8 @@ extern "C" {
  *    --------------------------------------------------------------------------------------------
  *    Offset Range     | Region Name            | Description
  *    --------------------------------------------------------------------------------------------
- *    0x0000 - 0x000C  | Global Management      | Identification, status flags, bitstream streaming
- *    0x0010 - 0x0FFF  | Reserved Gap           | Unused (padding to slot boundary)
+ *    0x0000 - 0x0010  | Global Management      | Identification, config FSM status/clears, bitstream streaming
+ *    0x0014 - 0x0FFF  | Reserved Gap           | Unused (padding to slot boundary)
  *    0x1000 - 0x1014  | Slot Control & Status  | Soft resets, decoupling, status flags, fault clears, debug I/O
  *    0x1018 - 0x1027  | PMP Regions 0..1       | 2 Base/Limit pairs (8 bytes per region, 16B total)
  *                       - Region 0 Base        : mgr_base + 0x1018 (PFN [31:12], bits [11:2] trunc)
@@ -59,19 +71,20 @@ extern "C" {
  * Register Offset Definitions (Relative to mgr_base)
  * =============================================================================================== */
 
-/* Global Management Registers (0x0000 - 0x000C) */
+/* Global Management Registers (0x0000 - 0x0010) */
 #define EFPGA_REG_HW_VERSION                  0x0000U  /**< Hardware version ID & magic (RO) */
-#define EFPGA_REG_GLOBAL_CTRL                 0x0004U  /**< Global control & status flags (RW) */
+#define EFPGA_REG_GLOBAL_CTRL                 0x0004U  /**< Global configuration FSM status flags (RO) */
 #define EFPGA_REG_CONFIG_DATA                 0x0008U  /**< Bitstream stream port (WO, translates LE CPU words to BE frames) */
 #define EFPGA_REG_CONFIG_COUNT                0x000CU  /**< Bitstream word count monitor (RO) */
+#define EFPGA_REG_GLOBAL_CLR                  0x0010U  /**< Global configured status & counter clear strobe (WO) */
 
 /* Slot Control & Status Registers (0x1000 - 0x1014) */
-#define EFPGA_REG_SLOT_RESET                  0x1000U  /**< Slot soft reset register (RW) */
-#define EFPGA_REG_SLOT_CTRL                   0x1004U  /**< Slot isolation & module enables (RW) */
+#define EFPGA_REG_SLOT_RESET                  0x1000U  /**< Reserved slot reset aperture (RO 0; external SoC reset controller owns resets) */
+#define EFPGA_REG_SLOT_CTRL                   0x1004U  /**< Slot isolation & module enables (RW; WB bridge bits [25:24] require decoupled slot) */
 #define EFPGA_REG_SLOT_STATUS                 0x1008U  /**< Slot activity & fault flags (RO) */
-#define EFPGA_REG_FAULT_CLEAR                 0x100CU  /**< Latched fault clear strobe (WO) */
+#define EFPGA_REG_FAULT_CLEAR                 0x100CU  /**< Latched fault clear strobe (WO W1C matching SLOT_STATUS fault bits) */
 #define EFPGA_REG_DEBUG_OUT                   0x1010U  /**< Static debug output to fabric (RW) */
-#define EFPGA_REG_DEBUG_IN                    0x1014U  /**< Static debug input from fabric (RO) */
+#define EFPGA_REG_DEBUG_IN                    0x1014U  /**< Static debug input from fabric (RO; clamped to 0 while decoupled) */
 
 /* Physical Memory Protection (PMP) Region Offsets (0x1018 - 0x1024) */
 #define EFPGA_REG_PMP_BASE(region)            (0x1018U + ((uint32_t)(region) * 0x08U))
@@ -90,22 +103,23 @@ extern "C" {
  * Provides direct struct-based access with explicit hardware address offsets.
  */
 typedef volatile struct __attribute__((packed, aligned(4))) {
-    /* Global Management Registers (0x0000 - 0x000C) */
+    /* Global Management Registers (0x0000 - 0x0010) */
     uint32_t HW_VERSION;            /* mgr_base + 0x0000: Hardware Version ID & Magic (RO) */
-    uint32_t GLOBAL_CTRL;           /* mgr_base + 0x0004: Global Control & Status Flags (RW) */
+    uint32_t GLOBAL_CTRL;           /* mgr_base + 0x0004: Global Configuration Status Flags (RO) */
     uint32_t CONFIG_DATA;           /* mgr_base + 0x0008: Bitstream Stream FIFO Data (WO, LE to BE auto-translation) */
     uint32_t CONFIG_COUNT;          /* mgr_base + 0x000C: Bitstream Word Counter (RO) */
+    uint32_t GLOBAL_CLR;            /* mgr_base + 0x0010: Global Configured Flags & Counter Clear Strobe (WO) */
 
-    /* Reserved Gap to Slot 0 (0x0010 - 0x0FFF) */
-    const uint32_t __res0[1020];    /* mgr_base + 0x0010: 4,080 bytes padding to 0x1000 */
+    /* Reserved Gap to Slot 0 (0x0014 - 0x0FFF) */
+    const uint32_t __res0[1019];    /* mgr_base + 0x0014: 4,076 bytes padding to 0x1000 */
 
     /* Slot Control & Status (0x1000 - 0x1014) */
-    uint32_t SLOT_RESET;            /* mgr_base + 0x1000: Slot Soft Reset Register (RW) */
+    uint32_t SLOT_RESET;            /* mgr_base + 0x1000: Reserved Slot Reset Aperture (RO 0; external reset controller owns resets) */
     uint32_t SLOT_CTRL;             /* mgr_base + 0x1004: Slot Control & Feature Enables (RW) */
     uint32_t SLOT_STATUS;           /* mgr_base + 0x1008: Slot Status & Activity Flags (RO) */
-    uint32_t FAULT_CLEAR;           /* mgr_base + 0x100C: Fault Clear Strobe (WO) */
+    uint32_t FAULT_CLEAR;           /* mgr_base + 0x100C: Fault Clear Strobe (WO W1C) */
     uint32_t DEBUG_OUT;             /* mgr_base + 0x1010: Static Debug Output to Fabric (RW) */
-    uint32_t DEBUG_IN;              /* mgr_base + 0x1014: Static Debug Input from Fabric (RO) */
+    uint32_t DEBUG_IN;              /* mgr_base + 0x1014: Static Debug Input from Fabric (RO, 0 while decoupled) */
 
     /* Physical Memory Protection (PMP) Regions 0..1 (0x1018 - 0x1027) */
     struct {
@@ -140,16 +154,31 @@ typedef volatile struct __attribute__((packed, aligned(4))) {
  * =============================================================================================== */
 
 /**
- * @brief GLOBAL_CTRL register bit positions (mgr_base + 0x0004).
+ * @brief GLOBAL_CTRL register bit positions (mgr_base + 0x0004, RO).
  */
 enum efpga_global_ctrl_bits {
-    EFPGA_GLOBAL_CTRL_SOFT_RESET       = (1U << 0),  /**< Global soft reset request bit (RW) */
-    EFPGA_GLOBAL_CTRL_COM_ACTIVE       = (1U << 1),
-    EFPGA_GLOBAL_CTRL_DESIGN_LOADED    = (1U << 2)
+    EFPGA_GLOBAL_CTRL_AXI_CFG_IN_PROGRESS  = (1U << 0),  /**< AXI parallel configuration in progress (RO) */
+    EFPGA_GLOBAL_CTRL_UART_CFG_IN_PROGRESS = (1U << 1),  /**< External UART configuration in progress (RO) */
+    EFPGA_GLOBAL_CTRL_AXI_CONFIGURED       = (1U << 2),  /**< At least one valid AXI bitstream completed since reset/clear (RO) */
+    EFPGA_GLOBAL_CTRL_UART_CONFIGURED      = (1U << 3),  /**< At least one valid UART bitstream completed since reset/clear (RO) */
+    EFPGA_GLOBAL_CTRL_LAST_CFG_SRC_UART    = (1U << 4),  /**< Source of last completed bitstream: 0 = AXI, 1 = UART (RO) */
+    EFPGA_GLOBAL_CTRL_CFG_FSM_STATE_SHIFT  = 5U,         /**< Direct ConfigFSM state shift (0=UNSYNCED, 1=SYNC_HDR, 2=WRITE_DATA) */
+    EFPGA_GLOBAL_CTRL_CFG_FSM_STATE_MASK   = (0x3U << 5) /**< Direct ConfigFSM state bitmask (RO) */
 };
 
 /**
- * @brief SLOT_RESET register bit positions and masks (mgr_base + 0x1000).
+ * @brief GLOBAL_CLR register bit positions (mgr_base + 0x0010, WO clear strobe).
+ */
+enum efpga_global_clr_bits {
+    EFPGA_GLOBAL_CLR_AXI_CONFIGURED        = (1U << 2),  /**< Clear latched AXI_CONFIGURED flag */
+    EFPGA_GLOBAL_CLR_UART_CONFIGURED       = (1U << 3),  /**< Clear latched UART_CONFIGURED flag */
+    EFPGA_GLOBAL_CLR_CONFIG_COUNT          = (1U << 7)   /**< Reset CONFIG_COUNT word counter to 0 */
+};
+
+/**
+ * @brief Legacy SLOT_RESET bit definitions (mgr_base + 0x1000).
+ * Retained for source compatibility; hardware reads back 0x00000000 and ignores writes
+ * because slot, fabric, and NPU resets are driven by the external SoC reset controller.
  */
 enum efpga_slot_reset_bits {
     EFPGA_SLOT_RESET_FABRIC_0          = (1U << 0),  /**< Fabric soft reset line 0 */
@@ -289,7 +318,7 @@ void efpga_subsystem_recouple(uintptr_t mgr_base);
 
 /**
  * @brief Stream a contiguous binary bitstream into configuration memory.
- * Isolates the fabric, asserts soft reset, streams the configuration words, and restores coupling.
+ * Isolates the fabric, streams the configuration words (verifying CONFIG_COUNT), and restores coupling.
  * @param mgr_base Interconnect base address of the eFPGA Subsystem Manager.
  * @param bitstream_bytes Pointer to raw bitstream bytes.
  * @param byte_count Total size of the bitstream in bytes.
@@ -309,9 +338,9 @@ int efpga_subsystem_load_fragments(uintptr_t mgr_base,
                                    size_t num_fragments);
 
 /**
- * @brief Assert or release the fabric soft reset line.
+ * @brief Legacy slot soft-reset helper (no-op on hardware where external SoC reset controller owns resets).
  * @param mgr_base Interconnect base address of the eFPGA Subsystem Manager.
- * @param assert_reset True to hold fabric in reset, False to release reset.
+ * @param assert_reset True to write reset mask to 0x1000, False to clear.
  */
 void efpga_subsystem_set_soft_reset(uintptr_t mgr_base, bool assert_reset);
 
@@ -400,6 +429,18 @@ int efpga_subsystem_set_dma_prot(uintptr_t mgr_base, uint8_t awprot, uint8_t arp
  * @return 0 on success, negative error code on invalid parameters.
  */
 int efpga_subsystem_get_dma_prot(uintptr_t mgr_base, uint8_t *awprot, uint8_t *arprot);
+
+/**
+ * @brief Clear latched global configuration status flags and/or bitstream word counter.
+ * @param mgr_base Interconnect base address of the eFPGA Subsystem Manager.
+ * @param clear_axi_configured Clear latched AXI_CONFIGURED flag.
+ * @param clear_uart_configured Clear latched UART_CONFIGURED flag.
+ * @param clear_config_count Reset CONFIG_COUNT word counter to 0.
+ */
+void efpga_subsystem_clear_config_status(uintptr_t mgr_base,
+                                         bool clear_axi_configured,
+                                         bool clear_uart_configured,
+                                         bool clear_config_count);
 
 #ifdef __cplusplus
 }

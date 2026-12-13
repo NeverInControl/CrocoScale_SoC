@@ -22,6 +22,7 @@ Features:
 """
 
 import os
+import re
 import sys
 import shutil
 import argparse
@@ -244,6 +245,58 @@ def discover_test_directories(target_name: str, repo_root: Path) -> list:
     return matched
 
 
+def detect_required_axi_lib_files(raw_files: list, repo_root: Path, target: str) -> list:
+    """
+    Scans the target's RTL dependency list to determine which modules in RTL/AXI_LIB/
+    (if any) are actually instantiated, resolving transitive AXI_LIB dependencies.
+    """
+    axi_lib_src = repo_root / "RTL" / "AXI_LIB"
+    if not axi_lib_src.exists():
+        return []
+
+    lib_files = sorted(axi_lib_src.glob("*.v"))
+    if target == "soc":
+        return lib_files
+
+    mod_to_file = {vf.stem: vf for vf in lib_files}
+    if not mod_to_file:
+        return []
+
+    def strip_comments(text: str) -> str:
+        text = re.sub(r"/\*.*?\*/", " ", text, flags=re.DOTALL)
+        return re.sub(r"//.*$", " ", text, flags=re.MULTILINE)
+
+    mod_pattern = re.compile(
+        r"\b(" + "|".join(re.escape(m) for m in sorted(mod_to_file.keys(), key=len, reverse=True)) + r")\b"
+    )
+
+    needed = set()
+    queue = []
+
+    for rel_path in raw_files:
+        src_p = repo_root / rel_path
+        if not src_p.exists():
+            continue
+        content = strip_comments(src_p.read_text(encoding="utf-8", errors="replace"))
+        for match in mod_pattern.finditer(content):
+            mname = match.group(1)
+            if mname not in needed:
+                needed.add(mname)
+                queue.append(mname)
+
+    while queue:
+        curr = queue.pop(0)
+        vf = mod_to_file[curr]
+        content = strip_comments(vf.read_text(encoding="utf-8", errors="replace"))
+        for match in mod_pattern.finditer(content):
+            mname = match.group(1)
+            if mname not in needed:
+                needed.add(mname)
+                queue.append(mname)
+
+    return [mod_to_file[m] for m in sorted(needed)]
+
+
 def get_git_commit(repo_root: Path) -> str:
     """Safely retrieves current git commit hash if available, without modifying state."""
     try:
@@ -413,32 +466,27 @@ def export_subsystem(
     rtl_out_dir = output_dir / "RTL"
     rtl_out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Optionally bundle external AXI library (RTL/AXI_LIB) for backend macro synthesis
+    # Detect whether the target actually instantiates any modules from RTL/AXI_LIB
+    req_axi_lib_files = detect_required_axi_lib_files(raw_files, repo_root, target)
+    needs_external_axi_lib = bool(req_axi_lib_files) and not include_lib
+
     copied_lib_entries = []
     if include_lib:
-        axi_lib_src = repo_root / "RTL" / "AXI_LIB"
-        axi_lib_dst = rtl_out_dir / "AXI_LIB"
-        if axi_lib_src.exists():
+        if req_axi_lib_files:
+            axi_lib_src = repo_root / "RTL" / "AXI_LIB"
+            axi_lib_dst = rtl_out_dir / "AXI_LIB"
             axi_lib_dst.mkdir(parents=True, exist_ok=True)
-            for v_file in sorted(axi_lib_src.glob("*.v")):
-                shutil.copy2(v_file, axi_lib_dst / v_file.name)
-            # Determine which AXI_LIB modules are needed in the flat synthesis filelist
             if target == "soc":
-                for v_file in sorted(axi_lib_src.glob("*.v")):
-                    copied_lib_entries.append((axi_lib_dst / v_file.name).relative_to(output_dir).as_posix())
+                files_to_copy = sorted(axi_lib_src.glob("*.v"))
             else:
-                req_axi_mods = [
-                    "axil_register_wr.v",
-                    "axil_register_rd.v",
-                    "axil_register.v",
-                    "axi_register_wr.v",
-                    "axi_register_rd.v",
-                    "axi_register.v",
-                ]
-                for mod_name in req_axi_mods:
-                    if (axi_lib_dst / mod_name).exists():
-                        copied_lib_entries.append((axi_lib_dst / mod_name).relative_to(output_dir).as_posix())
-            print(f"[INFO] Bundled RTL/AXI_LIB ({len(list(axi_lib_dst.glob('*.v')))} files; {len(copied_lib_entries)} in global filelist).")
+                files_to_copy = req_axi_lib_files
+            for v_file in files_to_copy:
+                shutil.copy2(v_file, axi_lib_dst / v_file.name)
+            for v_file in req_axi_lib_files:
+                copied_lib_entries.append((axi_lib_dst / v_file.name).relative_to(output_dir).as_posix())
+            print(f"[INFO] Bundled RTL/AXI_LIB ({len(files_to_copy)} files; {len(copied_lib_entries)} in global filelist).")
+        else:
+            print(f"[INFO] Target '{target}' has zero RTL/AXI_LIB dependencies (skipped AXI_LIB bundling).")
 
     # Copy RTL source modules preserving directory hierarchy
     copied_rtl_entries = list(copied_lib_entries)
@@ -575,7 +623,12 @@ def export_subsystem(
     global_flist_path = output_dir / global_flist_name
     print(f"[INFO] Writing standalone flat filelist: {global_flist_path}")
 
-    lib_note = "Includes AXI_LIB" if include_lib else "External AXI_LIB decoupled"
+    if copied_lib_entries:
+        lib_note = "Includes AXI_LIB"
+    elif needs_external_axi_lib:
+        lib_note = "External AXI_LIB decoupled"
+    else:
+        lib_note = "Self-contained (no AXI_LIB dependencies)"
     with open(global_flist_path, "w", encoding="utf-8", newline="\n") as gf:
         gf.write("# =============================================================================\n")
         gf.write(f"# CrocoScale SoC — Standalone IP Export: {target}\n")
@@ -661,7 +714,7 @@ def export_subsystem(
         mf.write(f"* **RTL Modules**: {len(copied_rtl_entries)} files in `{global_flist_name}`\n\n")
         mf.write("## Package Layout\n\n")
         mf.write(f"* `{global_flist_name}`: Flat, standalone filelist (all paths relative to package root).\n")
-        mf.write(f"* `RTL/`: Synthesizable module sources{' (including `RTL/AXI_LIB/`)' if include_lib else ''}.\n")
+        mf.write(f"* `RTL/`: Synthesizable module sources{' (including `RTL/AXI_LIB/`)' if copied_lib_entries else ''}.\n")
         if include_macros or any(e.startswith("MACROS/") for e in copied_rtl_entries):
             mf.write(f"* `MACROS/`: Foundry hard macro wrappers, blackbox models, and cell collaterals.\n")
         if any(e.startswith("VIVADO/") for e in copied_rtl_entries):
@@ -682,7 +735,7 @@ def export_subsystem(
             mf.write("| **ASIC (Flat / Tier-1)** | `+define+TARGET_ASIC` | IHP 130nm `sg13cmos5l_lgcp_1` `cg_cell`, `RM_IHPSG13_1P_*` SRAM macros, blackbox `eFPGA_top` |\n")
             mf.write("| **ASIC (Tier-2 Subsystem)** | `+define+TARGET_ASIC +define+TARGET_ASIC_CONTAINERS` | Same as `TARGET_ASIC`, plus hardened Tier-1 blackboxes for `act_bank_container` & `psum_requant_container` |\n\n")
             mf.write("```bash\n")
-            lib_flag = "" if include_lib else "-y <path/to/axi_lib> "
+            lib_flag = "-y <path/to/axi_lib> " if needs_external_axi_lib else ""
             mf.write("# Behavioral Simulation (Default):\n")
             mf.write(f"iverilog -g2012 {lib_flag}-f {global_flist_name} -o sim.vvp\n\n")
             mf.write("# Vivado FPGA Emulation Flow:\n")
@@ -694,12 +747,12 @@ def export_subsystem(
             mf.write("```\n")
         else:
             mf.write("```bash\n")
-            if include_lib:
-                mf.write("# Standalone compilation (AXI_LIB included in package):\n")
-                mf.write(f"iverilog -g2012 -f {global_flist_name} -o sim.vvp\n")
-            else:
+            if needs_external_axi_lib:
                 mf.write("# Pass external AXI library via -y <path/to/axi_lib>:\n")
                 mf.write(f"iverilog -g2012 -y <path/to/axi_lib> -f {global_flist_name} -o sim.vvp\n")
+            else:
+                mf.write("# Standalone compilation:\n")
+                mf.write(f"iverilog -g2012 -f {global_flist_name} -o sim.vvp\n")
             mf.write("```\n")
 
     print(f"[INFO] Generated manifest: {manifest_path}")
@@ -735,12 +788,12 @@ Common Export Recipes:
   python3 scripts/export_subsystem.py --target act_bank_container --flow asic --format sv
   python3 scripts/export_subsystem.py --target psum_requant_container --flow asic --format sv
 
-  # Tier-2 ASIC eFPGA Subsystem Package (SystemVerilog + bundled AXI_LIB + testbenches):
-  python3 scripts/export_subsystem.py --target efpga_subsystem --flow asic --format sv --include-tb --include-lib
+  # Tier-2 ASIC eFPGA Subsystem Package (SystemVerilog + testbenches):
+  python3 scripts/export_subsystem.py --target efpga_subsystem --flow asic --format sv --include-tb
 
   # Unified Multi-Target Package (all flows via +define+, in SystemVerilog or Verilog-2001):
-  python3 scripts/export_subsystem.py --target efpga_subsystem --flow unified --format sv --include-tb --include-hal --include-lib
-  python3 scripts/export_subsystem.py --target efpga_subsystem --flow unified --format v  --include-tb --include-hal --include-lib
+  python3 scripts/export_subsystem.py --target efpga_subsystem --flow unified --format sv --include-tb --include-hal
+  python3 scripts/export_subsystem.py --target efpga_subsystem --flow unified --format v  --include-tb --include-hal
 
   # Export any custom .f filelist to a custom directory:
   python3 scripts/export_subsystem.py --filelist FILE_LISTS/internal/soft_logic_flex.f --format sv --output-dir exports/soft_sequencer

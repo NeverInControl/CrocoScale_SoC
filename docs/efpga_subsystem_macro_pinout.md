@@ -2,23 +2,39 @@
 
 ```systemverilog
 module efpga_subsystem_top #(
-    parameter int NUM_SLOTS        = 1,
-    parameter int AXI_ID_WIDTH     = 8,
-    parameter logic [31:0] HW_VERSION = 32'hFAB00001,
-    parameter int WEIGHT_SPLIT      = 8,
-    parameter int USE_LADDER_CLOCKS = target_config_pkg::TARGET_USE_LADDER_CLOCKS
+    parameter int          NUM_SLOTS               = 1,
+    parameter int          NUM_PMP_REGIONS         = 2,
+    parameter int          AXI_ID_WIDTH            = 8,
+    parameter logic [31:0] HW_VERSION              = 32'hFAB00001,
+    parameter bit          PAGE_GRANULARITY        = 1'b1,
+    parameter int          ADDR_WIDTH              = 32,
+    parameter int          WATCHDOG_LIMIT          = 512,
+    parameter int          MAX_OUTSTANDING         = 1,
+    parameter bit          ENABLE_PMP              = 1'b1,
+    parameter bit          ENABLE_WDOG_CTRL_SLAVE  = 1'b1,
+    parameter bit          ENABLE_WDOG_DMA_MASTER  = 1'b1,
+    parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
+    parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
+    parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
+    parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
+    parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
+    parameter bit          ENABLE_INT4_MAC         = 1'b1,
+    parameter bit          ENABLE_CFG_LED          = 1'b1,
+    parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (
     // #########################################################################
     // # NORTH (26 Pins — Chip I/O Padring Facing)
-    // #   1. North of AXI Slice (2p): BitBang Config (efpga_cfg_*)
+    // #   1. North of AXI Slice (2p): UART Config Rx & Optional Activity LED (efpga_cfg_*)
     // #   2. North Routing Channel above Fabric Cols 1..2 (24p): PMOD (pmod_io_*)
     // #########################################################################
 
     // =========================================================================
-    // External BitBang Configuration Interface (2 Pins — North of AXI Slice)
+    // External UART Configuration & Activity LED Interface (2 Pins — North of AXI Slice)
+    // Note: efpga_cfg_led_o may be omitted / tied off (ENABLE_CFG_LED=0) on pad-limited nodes
     // =========================================================================
-    input  logic                                efpga_cfg_sclk_i,
-    input  logic                                efpga_cfg_sdata_i,
+    input  logic                                efpga_cfg_rx_i,
+    output logic                                efpga_cfg_led_o,
 
     // =========================================================================
     // External Padring PMOD Interface (24 Pins — Left North Routing Channel)

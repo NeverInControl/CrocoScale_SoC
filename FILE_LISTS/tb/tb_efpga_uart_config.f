@@ -1,0 +1,6 @@
+CrocoScale_BusKit/rtl/common/security/pmp_math.sv
+RTL/eFPGA_Subsystem/AXI_Connector/efpga_manager.sv
+FABulousProject/CrocoScale_Fabric/Fabric/ConfigFSM.v
+FABulousProject/CrocoScale_Fabric/Fabric/config_UART.v
+FABulousProject/CrocoScale_Fabric/Fabric/eFPGA_Config.v
+TEST/eFPGA_Subsystem/TestBenches/tb_efpga_uart_config.sv

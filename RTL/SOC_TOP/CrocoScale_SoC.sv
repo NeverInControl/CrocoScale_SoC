@@ -12,26 +12,62 @@ module crocoscale_soc #(
     output logic       uart0_txd_o,
     input  logic       uart0_rxd_i,
     inout  wire  [7:0] ja,          // External PMOD Header JA (eFPGA Fabric User I/O)
-    inout  wire  [7:0] jb           // External PMOD Header JB (eFPGA BitBang Config)
+    inout  wire  [7:0] jb           // External PMOD Header JB (eFPGA UART Config Rx & Activity LED)
 );
 
     // ===========================================================================
-    // Global Control, Clock Generation & Reset Synchronization
+    // Global Control, Clock Generation & Two-Tier Active-Low AASD Reset Tree
     // ===========================================================================
-    logic [7:0] con_gpio_out;
-    assign gpio_o = con_gpio_out;
+    logic [15:0] con_gpio_out;
+    assign gpio_o = con_gpio_out[7:0];
 
     logic clk_10mhz;
-    logic sys_rstn; // Safe Active-Low
-    logic sys_rst;  // Safe Active-High
 
     soc_clk_rst_gen u_soc_clk_rst_gen (
-        .clk_i      (clk_i),
-        .rstn_i     (rstn_i),
-        .sys_clk_o  (clk_10mhz),
-        .sys_rstn_o (sys_rstn),
-        .sys_rst_o  (sys_rst)
+        .clk_i     (clk_i),
+        .sys_clk_o (clk_10mhz)
     );
+
+    logic                      rst_cpu_n;
+    logic                      rst_bus_n;
+    logic                      rst_mem_n;
+    logic                      rst_efpga_connector_n;
+    logic                      rst_efpga_fabric_n;
+    logic [NUM_SLOTS-1:0]      rst_efpga_npu_n;
+    logic [NUM_SLOTS-1:0][3:0] rst_efpga_slot_n;
+
+    logic [NUM_SLOTS-1:0][3:0] sw_rst_efpga_slot;
+    logic [NUM_SLOTS-1:0]      sw_rst_efpga_npu;
+
+    always_comb begin
+        sw_rst_efpga_slot    = '0;
+        sw_rst_efpga_npu     = '0;
+        sw_rst_efpga_slot[0] = con_gpio_out[11:8];
+        sw_rst_efpga_npu[0]  = con_gpio_out[12];
+    end
+
+    soc_rst_ctrl #(
+        .NUM_SLOTS (NUM_SLOTS)
+    ) u_soc_rst_ctrl (
+        .clk_i                   (clk_10mhz),
+        .por_rstn_i              (rstn_i),
+        .sw_rst_mem_i            (con_gpio_out[15]),
+        .sw_rst_efpga_conn_i     (con_gpio_out[14]),
+        .sw_rst_efpga_fabric_i   (con_gpio_out[13]),
+        .sw_rst_efpga_npu_i      (sw_rst_efpga_npu),
+        .sw_rst_efpga_slot_i     (sw_rst_efpga_slot),
+        .rst_cpu_n_o             (rst_cpu_n),
+        .rst_bus_n_o             (rst_bus_n),
+        .rst_mem_n_o             (rst_mem_n),
+        .rst_efpga_connector_n_o (rst_efpga_connector_n),
+        .rst_efpga_fabric_n_o    (rst_efpga_fabric_n),
+        .rst_efpga_npu_n_o       (rst_efpga_npu_n),
+        .rst_efpga_slot_n_o      (rst_efpga_slot_n)
+    );
+
+    // Local active-high synchronous reset inverters for Forencich AXI_LIB blocks
+    wire rst_bus = ~rst_bus_n;
+    wire rst_mem = ~rst_mem_n;
 
     // ===========================================================================
     // AXI Crossbar Sizing & Routing Map
@@ -155,7 +191,7 @@ module crocoscale_soc #(
 
     neorv32_axi_wrapper cpu_complex_inst (
         .clk_i         (clk_10mhz),
-        .rstn_i        (sys_rstn),
+        .rstn_i        (rst_cpu_n),
         .gpio_o        (con_gpio_out),
         .gpio_i        (cpu_gpio_in),
         .uart0_txd_o   (uart0_txd_o),
@@ -222,7 +258,7 @@ module crocoscale_soc #(
         .M_R_REG_TYPE ({M_COUNT{2'd2}})
     ) axi_crossbar_inst (
         .clk            (clk_10mhz),    
-        .rst            (sys_rst), 
+        .rst            (rst_bus), 
         
         .s_axi_awid     (s_axi_awid),    .s_axi_awaddr   (s_axi_awaddr),
         .s_axi_awlen    (s_axi_awlen),   .s_axi_awsize   (s_axi_awsize),
@@ -279,7 +315,7 @@ module crocoscale_soc #(
     axi_ram #(
         .DATA_WIDTH (32), .ADDR_WIDTH ($clog2(MEM_SIZE)), .ID_WIDTH (M_ID_WIDTH) 
     ) ext_mem_inst (
-        .clk            (clk_10mhz),                                .rst            (sys_rst), 
+        .clk            (clk_10mhz),                                .rst            (rst_mem), 
         .s_axi_awid     (m_axi_awid[0*M_ID_WIDTH +: M_ID_WIDTH]),   .s_axi_awaddr   (m_axi_awaddr[0*32 +: $clog2(MEM_SIZE)]), 
         .s_axi_awlen    (m_axi_awlen[0*8 +: 8]),                    .s_axi_awsize   (m_axi_awsize[0*3 +: 3]),
         .s_axi_awburst  (m_axi_awburst[0*2 +: 2]),                  .s_axi_awlock   (m_axi_awlock[0]),
@@ -320,7 +356,7 @@ module crocoscale_soc #(
     // Manager Bridge -> M1
     axi_axil_adapter #(.ADDR_WIDTH(32), .AXI_DATA_WIDTH(32), .AXIL_DATA_WIDTH(32), .AXI_ID_WIDTH(M_ID_WIDTH))
     manager_bridge (
-        .clk(clk_10mhz), .rst(sys_rst), 
+        .clk(clk_10mhz), .rst(rst_bus), 
         .s_axi_awid(m_axi_awid[1*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_awaddr(m_axi_awaddr[1*32 +: 32]), .s_axi_awlen(m_axi_awlen[1*8 +: 8]), .s_axi_awsize(m_axi_awsize[1*3 +: 3]), .s_axi_awburst(m_axi_awburst[1*2 +: 2]), .s_axi_awlock(m_axi_awlock[1]), .s_axi_awcache(m_axi_awcache[1*4 +: 4]), .s_axi_awprot(m_axi_awprot[1*3 +: 3]), .s_axi_awvalid(m_axi_awvalid[1]), .s_axi_awready(m_axi_awready[1]), .s_axi_wdata(m_axi_wdata[1*32 +: 32]), .s_axi_wstrb(m_axi_wstrb[1*4 +: 4]), .s_axi_wlast(m_axi_wlast[1]), .s_axi_wvalid(m_axi_wvalid[1]), .s_axi_wready(m_axi_wready[1]), .s_axi_bid(m_axi_bid[1*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_bresp(m_axi_bresp[1*2 +: 2]), .s_axi_bvalid(m_axi_bvalid[1]), .s_axi_bready(m_axi_bready[1]), .s_axi_arid(m_axi_arid[1*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_araddr(m_axi_araddr[1*32 +: 32]), .s_axi_arlen(m_axi_arlen[1*8 +: 8]), .s_axi_arsize(m_axi_arsize[1*3 +: 3]), .s_axi_arburst(m_axi_arburst[1*2 +: 2]), .s_axi_arlock(m_axi_arlock[1]), .s_axi_arcache(m_axi_arcache[1*4 +: 4]), .s_axi_arprot(m_axi_arprot[1*3 +: 3]), .s_axi_arvalid(m_axi_arvalid[1]), .s_axi_arready(m_axi_arready[1]), .s_axi_rid(m_axi_rid[1*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_rdata(m_axi_rdata[1*32 +: 32]), .s_axi_rresp(m_axi_rresp[1*2 +: 2]), .s_axi_rlast(m_axi_rlast[1]), .s_axi_rvalid(m_axi_rvalid[1]), .s_axi_rready(m_axi_rready[1]),
         .m_axil_awaddr(axil_mgr_awaddr), .m_axil_awprot(axil_mgr_awprot), .m_axil_awvalid(axil_mgr_awvalid), .m_axil_awready(axil_mgr_awready), .m_axil_wdata(axil_mgr_wdata), .m_axil_wstrb(axil_mgr_wstrb), .m_axil_wvalid(axil_mgr_wvalid), .m_axil_wready(axil_mgr_wready), .m_axil_bresp(axil_mgr_bresp), .m_axil_bvalid(axil_mgr_bvalid), .m_axil_bready(axil_mgr_bready), .m_axil_araddr(axil_mgr_araddr), .m_axil_arprot(axil_mgr_arprot), .m_axil_arvalid(axil_mgr_arvalid), .m_axil_arready(axil_mgr_arready), .m_axil_rdata(axil_mgr_rdata), .m_axil_rresp(axil_mgr_rresp), .m_axil_rvalid(axil_mgr_rvalid), .m_axil_rready(axil_mgr_rready)
     );
@@ -331,7 +367,7 @@ module crocoscale_soc #(
         for (i = 0; i < NUM_SLOTS; i++) begin : gen_ctrl_bridges
             axi_axil_adapter #(.ADDR_WIDTH(32), .AXI_DATA_WIDTH(32), .AXIL_DATA_WIDTH(32), .AXI_ID_WIDTH(M_ID_WIDTH))
             ctrl_bridge (
-                .clk(clk_10mhz), .rst(sys_rst), 
+                .clk(clk_10mhz), .rst(rst_bus), 
                 .s_axi_awid(m_axi_awid[(2+i)*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_awaddr(m_axi_awaddr[(2+i)*32 +: 32]), .s_axi_awlen(m_axi_awlen[(2+i)*8 +: 8]), .s_axi_awsize(m_axi_awsize[(2+i)*3 +: 3]), .s_axi_awburst(m_axi_awburst[(2+i)*2 +: 2]), .s_axi_awlock(m_axi_awlock[2+i]), .s_axi_awcache(m_axi_awcache[(2+i)*4 +: 4]), .s_axi_awprot(m_axi_awprot[(2+i)*3 +: 3]), .s_axi_awvalid(m_axi_awvalid[2+i]), .s_axi_awready(m_axi_awready[2+i]), .s_axi_wdata(m_axi_wdata[(2+i)*32 +: 32]), .s_axi_wstrb(m_axi_wstrb[(2+i)*4 +: 4]), .s_axi_wlast(m_axi_wlast[2+i]), .s_axi_wvalid(m_axi_wvalid[2+i]), .s_axi_wready(m_axi_wready[2+i]), .s_axi_bid(m_axi_bid[(2+i)*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_bresp(m_axi_bresp[(2+i)*2 +: 2]), .s_axi_bvalid(m_axi_bvalid[2+i]), .s_axi_bready(m_axi_bready[2+i]), .s_axi_arid(m_axi_arid[(2+i)*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_araddr(m_axi_araddr[(2+i)*32 +: 32]), .s_axi_arlen(m_axi_arlen[(2+i)*8 +: 8]), .s_axi_arsize(m_axi_arsize[(2+i)*3 +: 3]), .s_axi_arburst(m_axi_arburst[(2+i)*2 +: 2]), .s_axi_arlock(m_axi_arlock[2+i]), .s_axi_arcache(m_axi_arcache[(2+i)*4 +: 4]), .s_axi_arprot(m_axi_arprot[(2+i)*3 +: 3]), .s_axi_arvalid(m_axi_arvalid[2+i]), .s_axi_arready(m_axi_arready[2+i]), .s_axi_rid(m_axi_rid[(2+i)*M_ID_WIDTH +: M_ID_WIDTH]), .s_axi_rdata(m_axi_rdata[(2+i)*32 +: 32]), .s_axi_rresp(m_axi_rresp[(2+i)*2 +: 2]), .s_axi_rlast(m_axi_rlast[2+i]), .s_axi_rvalid(m_axi_rvalid[2+i]), .s_axi_rready(m_axi_rready[2+i]),
                 .m_axil_awaddr(axil_ctrl_s_awaddr[i*32 +: 32]), .m_axil_awprot(axil_ctrl_s_awprot[i*3 +: 3]), .m_axil_awvalid(axil_ctrl_s_awvalid[i]), .m_axil_awready(axil_ctrl_s_awready[i]), .m_axil_wdata(axil_ctrl_s_wdata[i*32 +: 32]), .m_axil_wstrb(axil_ctrl_s_wstrb[i*4 +: 4]), .m_axil_wvalid(axil_ctrl_s_wvalid[i]), .m_axil_wready(axil_ctrl_s_wready[i]), .m_axil_bresp(axil_ctrl_s_bresp[i*2 +: 2]), .m_axil_bvalid(axil_ctrl_s_bvalid[i]), .m_axil_bready(axil_ctrl_s_bready[i]), .m_axil_araddr(axil_ctrl_s_araddr[i*32 +: 32]), .m_axil_arprot(axil_ctrl_s_arprot[i*3 +: 3]), .m_axil_arvalid(axil_ctrl_s_arvalid[i]), .m_axil_arready(axil_ctrl_s_arready[i]), .m_axil_rdata(axil_ctrl_s_rdata[i*32 +: 32]), .m_axil_rresp(axil_ctrl_s_rresp[i*2 +: 2]), .m_axil_rvalid(axil_ctrl_s_rvalid[i]), .m_axil_rready(axil_ctrl_s_rready[i])
             );
@@ -351,13 +387,15 @@ module crocoscale_soc #(
     end
 
     // ===========================================================================
-    // External BitBang Configuration Interface (Header JB)
+    // External UART Configuration & Activity LED Interface (Header JB)
     // ===========================================================================
-    logic efpga_cfg_sclk;
-    logic efpga_cfg_sdata;
+    logic efpga_cfg_rx;
+    logic efpga_cfg_led;
 
-    assign efpga_cfg_sclk  = jb[0];
-    assign efpga_cfg_sdata = jb[1];
+    assign jb[0]        = 1'bz;
+    assign efpga_cfg_rx = jb[0];
+    assign jb[1]        = efpga_cfg_led;
+    assign jb[7:2]      = 6'bz;
 
     // ===========================================================================
     // eFPGA Subsystem (Encapsulated Connector & eFPGA Fabric)
@@ -368,10 +406,10 @@ module crocoscale_soc #(
         .HW_VERSION  (HW_VERSION)
     ) efpga_subsystem_top_inst (
         .clk_i                   (clk_10mhz),
-        .rst_efpga_connector_n_i (sys_rstn),
-        .rst_efpga_fabric_n_i    (sys_rstn),
-        .rst_efpga_slot_n_i      ({(4*NUM_SLOTS){sys_rstn}}),
-        .rst_efpga_npu_n_i       ({NUM_SLOTS{sys_rstn}}),
+        .rst_efpga_connector_n_i (rst_efpga_connector_n),
+        .rst_efpga_fabric_n_i    (rst_efpga_fabric_n),
+        .rst_efpga_slot_n_i      (rst_efpga_slot_n),
+        .rst_efpga_npu_n_i       (rst_efpga_npu_n),
 
         // Global Management Interface (from Manager Bridge M1)
         .s_axil_mgr_awaddr  (axil_mgr_awaddr),
@@ -457,9 +495,9 @@ module crocoscale_soc #(
         .pmod_io_o          (pmod_io_o),
         .pmod_io_oe_o       (pmod_io_oe_o),
 
-        // External BitBang Configuration Interface
-        .efpga_cfg_sclk_i   (efpga_cfg_sclk),
-        .efpga_cfg_sdata_i  (efpga_cfg_sdata),
+        // External UART Configuration & Activity LED Interface
+        .efpga_cfg_rx_i     (efpga_cfg_rx),
+        .efpga_cfg_led_o    (efpga_cfg_led),
 
         // Interrupt Lines to CPU / SoC (5 Lines)
         .efpga_usr_irq_o    (efpga_usr_irq),

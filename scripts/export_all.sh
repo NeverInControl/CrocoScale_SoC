@@ -12,7 +12,7 @@ set -euo pipefail
 #     * exports/act_bank_container_asic_sv/ (with SRAM macros)
 #     * exports/psum_requant_container_asic_sv/ (with SRAM macros + requantizer lane)
 #   - Exports Tier-2 ASIC eFPGA Subsystem Macro (exports/efpga_subsystem_asic_sv/)
-#     * Uses the hardened Tier-1 container blackboxes + eFPGA_top blackbox + AXI_LIB
+#     * Uses the hardened Tier-1 container blackboxes + eFPGA_top blackbox + BusKit IP
 #   - Exports Unified Compiler-Directive Packages:
 #     * exports/efpga_subsystem_unified_sv/ (SystemVerilog + pure Verilog UNIFIED/ switches)
 #     * exports/efpga_subsystem_unified_v/  (Pure Verilog-2001 + pure Verilog UNIFIED/ switches)
@@ -38,9 +38,9 @@ Pipeline Steps:
   [3/8] exports/efpga_subsystem_simulation_v/ (Simulation flow, Verilog-2001, TBs, HAL)
   [4/8] exports/act_bank_container_asic_sv/   (Tier-1 ASIC Container, SystemVerilog)
   [5/8] exports/psum_requant_container_asic_sv/ (Tier-1 ASIC Container, SystemVerilog)
-  [6/8] exports/efpga_subsystem_asic_sv/      (Tier-2 ASIC Subsystem, SystemVerilog, TBs, AXI_LIB)
-  [7/8] exports/efpga_subsystem_unified_sv/   (Unified +define+ flow, SystemVerilog, TBs, HAL, AXI_LIB)
-  [8/8] exports/efpga_subsystem_unified_v/    (Unified +define+ flow, Verilog-2001, TBs, HAL, AXI_LIB)
+  [6/8] exports/efpga_subsystem_asic_sv/      (Tier-2 ASIC Subsystem, SystemVerilog, TBs)
+  [7/8] exports/efpga_subsystem_unified_sv/   (Unified +define+ flow, SystemVerilog, TBs, HAL)
+  [8/8] exports/efpga_subsystem_unified_v/    (Unified +define+ flow, Verilog-2001, TBs, HAL)
 
 Options (passed through to generate_verilog_mirror.sh):
   -e, --equiv <mode>   Formal equivalence checking mode during Step [2/8]:
@@ -116,8 +116,7 @@ python3 "${SCRIPT_DIR}/export_subsystem.py" \
     --target efpga_subsystem \
     --flow asic \
     --format sv \
-    --include-tb \
-    --include-lib
+    --include-tb
 
 echo ""
 echo "================================================================================"
@@ -128,8 +127,7 @@ python3 "${SCRIPT_DIR}/export_subsystem.py" \
     --flow unified \
     --format sv \
     --include-tb \
-    --include-hal \
-    --include-lib
+    --include-hal
 
 echo ""
 echo "================================================================================"
@@ -140,8 +138,7 @@ python3 "${SCRIPT_DIR}/export_subsystem.py" \
     --flow unified \
     --format v \
     --include-tb \
-    --include-hal \
-    --include-lib
+    --include-hal
 
 echo ""
 echo "================================================================================"
@@ -149,7 +146,7 @@ echo "All exports complete:"
 echo "  - Icarus Simulation (Verilog-2001, TBs, HAL):  ${REPO_ROOT}/exports/efpga_subsystem_simulation_v/"
 echo "  - ASIC Tier-1 Container (Activation Bank):     ${REPO_ROOT}/exports/act_bank_container_asic_sv/"
 echo "  - ASIC Tier-1 Container (PSUM + Requantizer):  ${REPO_ROOT}/exports/psum_requant_container_asic_sv/"
-echo "  - ASIC Tier-2 Subsystem (eFPGA + NPU + Lib):   ${REPO_ROOT}/exports/efpga_subsystem_asic_sv/"
+echo "  - ASIC Tier-2 Subsystem (eFPGA + NPU + BusKit):${REPO_ROOT}/exports/efpga_subsystem_asic_sv/"
 echo "  - Unified All-Flows Package (SystemVerilog):   ${REPO_ROOT}/exports/efpga_subsystem_unified_sv/"
 echo "  - Unified All-Flows Package (Verilog-2001):    ${REPO_ROOT}/exports/efpga_subsystem_unified_v/"
 echo "  - Vivado Emulation: Uses original RTL/ + VIVADO/ tree directly."

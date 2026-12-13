@@ -98,10 +98,15 @@ module eFPGA_top #(
     input           SelfWriteStrobe,
     input  [31:0]   SelfWriteData,
     input           Rx,
-    output          ComActive,
-    output          ReceiveLED,
-    input           s_clk,
-    input           s_data
+    input           AxiCfgClr,
+    input           UartCfgClr,
+    output          CfgInProgressLED,
+    output          AxiCfgInProgress,
+    output          UartCfgInProgress,
+    output          AxiConfigured,
+    output          UartConfigured,
+    output          LastCfgSrc,
+    output [1:0]    CfgFsmState
 );
 
     /* Stub default assignments for macro elaboration */
@@ -156,7 +161,12 @@ module eFPGA_top #(
     assign PMOD_IO_O             = 8'h0;
     assign PMOD_IO_OE_O          = 8'h0;
     assign USR_IRQ               = 4'h0;
-    assign ComActive             = 1'b0;
-    assign ReceiveLED            = 1'b0;
+    assign CfgInProgressLED      = 1'b0;
+    assign AxiCfgInProgress      = 1'b0;
+    assign UartCfgInProgress     = 1'b0;
+    assign AxiConfigured         = 1'b0;
+    assign UartConfigured        = 1'b0;
+    assign LastCfgSrc            = 1'b0;
+    assign CfgFsmState           = 2'b00;
 
 endmodule

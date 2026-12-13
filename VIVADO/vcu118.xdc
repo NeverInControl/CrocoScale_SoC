@@ -93,7 +93,7 @@ set_property IOSTANDARD  LVCMOS18 [get_ports {ja[6]}]
 set_property PACKAGE_PIN AT16     [get_ports {ja[7]}]
 set_property IOSTANDARD  LVCMOS18 [get_ports {ja[7]}]
 
-## Pmod Header J53 (PMOD1, Male Vertical: eFPGA BitBang Config s_clk on jb[0], s_data on jb[1], Bank 47, SLR1 X2Y8)
+## Pmod Header J53 (PMOD1, Male Vertical: eFPGA UART Config Rx on jb[0], Config-Active LED on jb[1], Bank 47, SLR1 X2Y8)
 ## Note: Internal pull-downs omitted to avoid fighting onboard U42 pass-gate level translator
 set_property PACKAGE_PIN N28      [get_ports {jb[0]}]
 set_property IOSTANDARD  LVCMOS12 [get_ports {jb[0]}]
@@ -132,6 +132,7 @@ resize_pblock [get_pblocks pblock_soc_west] -add {CLOCKREGION_X0Y6:CLOCKREGION_X
 set_property IS_SOFT TRUE [get_pblocks pblock_soc_west]
 add_cells_to_pblock [get_pblocks pblock_soc_west] [get_cells -quiet [list \
     u_crocoscale_soc/u_soc_clk_rst_gen \
+    u_crocoscale_soc/u_soc_rst_ctrl \
     u_crocoscale_soc/cpu_complex_inst \
     u_crocoscale_soc/axi_crossbar_inst \
     u_crocoscale_soc/manager_bridge \

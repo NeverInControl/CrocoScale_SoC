@@ -90,11 +90,17 @@ module efpga_connector #(
     input  logic [NUM_SLOTS-1:0]              dma_m_arready, input  logic [NUM_SLOTS*AXI_ID_WIDTH-1:0] dma_m_rid, input  logic [NUM_SLOTS*32-1:0] dma_m_rdata,  input  logic [NUM_SLOTS*2-1:0] dma_m_rresp,
     input  logic [NUM_SLOTS-1:0]              dma_m_rlast,   input  logic [NUM_SLOTS-1:0]    dma_m_rvalid,  output logic [NUM_SLOTS-1:0]    dma_m_rready,
 
-    // Direct eFPGA Control Wires
+    // Direct eFPGA Control & Configuration Status Wires
     output logic                       efpga_config_we_o,
     output logic [31:0]                efpga_config_data_o,
-    input  logic                       efpga_com_active_i,
-    input  logic                       efpga_bitbang_active_i,
+    output logic                       efpga_axi_cfg_clr_o,
+    output logic                       efpga_uart_cfg_clr_o,
+    input  logic                       efpga_axi_cfg_in_progress_i,
+    input  logic                       efpga_uart_cfg_in_progress_i,
+    input  logic                       efpga_axi_configured_i,
+    input  logic                       efpga_uart_configured_i,
+    input  logic                       efpga_last_cfg_src_i,
+    input  logic [1:0]                 efpga_cfg_fsm_state_i,
     input  logic [NUM_SLOTS-1:0][31:0] slot_debug_in_i,
     output logic [NUM_SLOTS-1:0][31:0] slot_debug_out_o,
 
@@ -157,10 +163,16 @@ module efpga_connector #(
         .s_axil_araddr           (mgr_s_araddr), .s_axil_arprot (mgr_s_arprot), .s_axil_arvalid (mgr_s_arvalid), .s_axil_arready (mgr_s_arready),
         .s_axil_rdata            (mgr_s_rdata),  .s_axil_rresp  (mgr_s_rresp),  .s_axil_rvalid  (mgr_s_rvalid),  .s_axil_rready  (mgr_s_rready),
 
-        .efpga_config_data_o     (efpga_config_data_o),
-        .efpga_config_we_o       (efpga_config_we_o),
-        .efpga_com_active_i      (efpga_com_active_i),
-        .efpga_bitbang_active_i  (efpga_bitbang_active_i),
+        .efpga_config_data_o         (efpga_config_data_o),
+        .efpga_config_we_o           (efpga_config_we_o),
+        .efpga_axi_cfg_clr_o         (efpga_axi_cfg_clr_o),
+        .efpga_uart_cfg_clr_o        (efpga_uart_cfg_clr_o),
+        .efpga_axi_cfg_in_progress_i (efpga_axi_cfg_in_progress_i),
+        .efpga_uart_cfg_in_progress_i(efpga_uart_cfg_in_progress_i),
+        .efpga_axi_configured_i      (efpga_axi_configured_i),
+        .efpga_uart_configured_i     (efpga_uart_configured_i),
+        .efpga_last_cfg_src_i        (efpga_last_cfg_src_i),
+        .efpga_cfg_fsm_state_i       (efpga_cfg_fsm_state_i),
         .slot_debug_in_i         (slot_debug_in_i),
         .slot_debug_out_o        (slot_debug_out_o),
 
