@@ -17,7 +17,7 @@ entity neorv32_axi_wrapper is
     rstn_i        : in  std_ulogic; -- Active-Low
     
     -- IO
-    gpio_o        : out std_ulogic_vector(7 downto 0);
+    gpio_o        : out std_ulogic_vector(15 downto 0);
     gpio_i        : in  std_ulogic_vector(7 downto 0) := (others => '0');
     uart0_txd_o   : out std_ulogic;
     uart0_rxd_i   : in  std_ulogic;
@@ -71,7 +71,7 @@ begin
 
   con_gpio_in(31 downto 8) <= (others => '0');
   con_gpio_in(7 downto 0)  <= gpio_i;
-  gpio_o      <= con_gpio_out(7 downto 0);
+  gpio_o      <= con_gpio_out(15 downto 0);
 
   -- -------------------------------------------------------------------------------------------
   -- NEORV32 CPU Complex Instantiation
@@ -120,7 +120,7 @@ begin
     XBUS_TIMEOUT      => 2048,
 
     -- Peripherals --
-    IO_GPIO_NUM       => 8,
+    IO_GPIO_NUM       => 16,
     IO_CLINT_EN       => true,
     IO_UART0_EN       => true,
     IO_UART0_RX_FIFO  => 1024,
