@@ -120,10 +120,15 @@ module eFPGA_top #(
     input  wire         SelfWriteStrobe,
     input  wire  [31:0] SelfWriteData,
     input  wire         Rx,
-    output wire         ComActive,
-    output wire         ReceiveLED,
-    input  wire         s_clk,
-    input  wire         s_data
+    input  wire         AxiCfgClr,
+    input  wire         UartCfgClr,
+    output wire         CfgInProgressLED,
+    output wire         AxiCfgInProgress,
+    output wire         UartCfgInProgress,
+    output wire         AxiConfigured,
+    output wire         UartConfigured,
+    output wire         LastCfgSrc,
+    output wire  [1:0]  CfgFsmState
 );
 
     localparam int ARRAY_HEIGHT     = 8;
@@ -132,10 +137,15 @@ module eFPGA_top #(
     localparam int WEIGHT_WIDTH     = 8;
     localparam int PSUM_WIDTH       = 32;
 
-    wire unused_cfg_ok = &{1'b0, PMOD_IO_I, resetn, SelfWriteStrobe, SelfWriteData, Rx, s_clk, s_data};
+    wire unused_cfg_ok = &{1'b0, PMOD_IO_I, resetn, SelfWriteStrobe, SelfWriteData, Rx, AxiCfgClr, UartCfgClr};
 
-    assign ComActive    = 1'b0;
-    assign ReceiveLED   = 1'b0;
+    assign CfgInProgressLED  = 1'b0;
+    assign AxiCfgInProgress  = 1'b0;
+    assign UartCfgInProgress = 1'b0;
+    assign AxiConfigured     = 1'b1;
+    assign UartConfigured    = 1'b0;
+    assign LastCfgSrc        = 1'b0;
+    assign CfgFsmState       = 2'd0;
     assign PMOD_IO_O    = 8'h00;
     assign PMOD_IO_OE_O = 8'h00;
 

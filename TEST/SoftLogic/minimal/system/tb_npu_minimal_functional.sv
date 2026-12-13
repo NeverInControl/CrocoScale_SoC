@@ -199,8 +199,7 @@ module tb_npu_minimal_functional;
         .ACTIVATION_WIDTH(8),
         .WEIGHT_WIDTH    (8),
         .PSUM_WIDTH      (32),
-        .SCALE_WIDTH     (16),
-        .WEIGHT_SPLIT    (8)
+        .SCALE_WIDTH     (16)
     ) npu_wrapper_inst (
         .clk_i              (clk),
         .act_clk_i          (npu_act_clk),
@@ -211,7 +210,6 @@ module tb_npu_minimal_functional;
         .psum_lut_en        (npu_psum_lut_en),
         .act_unsigned       (1'b0),
         .weight_unsigned    (1'b0),
-        .w_int4_en          (1'b0),
         .act_int4_en        (1'b0),
         .psum_in_shift      (2'b00),
         .crossbar_sel       (npu_crossbar_sel),

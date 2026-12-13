@@ -9,7 +9,7 @@ module compute_core_top #(
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
     parameter int SCALE_WIDTH      = 16,
-    parameter int WEIGHT_SPLIT     = 8,
+    parameter bit ENABLE_INT4_MAC  = 1'b1,
 
     localparam int PSUM_WORDS      = TILE_SIZE * TILE_SIZE,
     localparam int ACT_WORDS       = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD,
@@ -30,16 +30,15 @@ module compute_core_top #(
     input  wire                                                              psum_systolic_en,
     input  wire                                                              act_unsigned,
     input  wire                                                              weight_unsigned,
-    input  wire                                                              w_int4_en,
     input  wire                                                              act_int4_en,
     input  wire        [1:0]                                                 psum_in_shift,
 
     // Crossbar Routing
     input  wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]                crossbar_sel,
 
-    // Parameterized Weight Interface
+    // Per-Row Weight Shift Interface
     input  wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]                  weight_shift_in,
-    input  wire        [WEIGHT_SPLIT-1:0]                                    weight_shift_en,
+    input  wire        [ARRAY_HEIGHT-1:0]                                    weight_shift_en,
     input  wire                                                              swap_weights,
 
     // Quantizer Shift Chain Configuration
@@ -110,26 +109,30 @@ module compute_core_top #(
     );
 
     // =========================================================================
-    // Weight Nibble Unpacker (W4A8 Mode) & Systolic Array Core
+    // Precision & Pre-Shift Control Input Pipeline
     // =========================================================================
-    localparam int NIBBLE_WIDTH = WEIGHT_WIDTH / 2;
+    logic       act_unsigned_reg;
+    logic       weight_unsigned_reg;
+    logic       act_int4_en_reg;
+    logic [1:0] psum_in_shift_reg;
 
-    wire        [ARRAY_HEIGHT*NIBBLE_WIDTH-1:0]      w_int4_packed;
-    wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0] array_weight_shift_in;
-
-    generate
-        for (genvar b = 0; b < (ARRAY_HEIGHT / 2); b++) begin : gen_w_int4_pack
-            assign w_int4_packed[b*WEIGHT_WIDTH +: WEIGHT_WIDTH] = weight_shift_in[b];
+    always_ff @(posedge clk_i or negedge rst_n) begin
+        if (!rst_n) begin
+            act_unsigned_reg    <= 1'b0;
+            weight_unsigned_reg <= 1'b0;
+            act_int4_en_reg     <= 1'b0;
+            psum_in_shift_reg   <= 2'b00;
+        end else begin
+            act_unsigned_reg    <= act_unsigned;
+            weight_unsigned_reg <= weight_unsigned;
+            act_int4_en_reg     <= ENABLE_INT4_MAC ? act_int4_en : 1'b0;
+            psum_in_shift_reg   <= psum_in_shift;
         end
-        for (genvar r_w = 0; r_w < ARRAY_HEIGHT; r_w++) begin : gen_w_int4_unpack
-            wire [NIBBLE_WIDTH-1:0] nib      = w_int4_packed[r_w*NIBBLE_WIDTH +: NIBBLE_WIDTH];
-            wire                    nib_sign = (~weight_unsigned) & nib[NIBBLE_WIDTH-1];
-            assign array_weight_shift_in[r_w] = (w_int4_en & ~act_int4_en)
-                ? {{(WEIGHT_WIDTH-NIBBLE_WIDTH){nib_sign}}, nib}
-                : weight_shift_in[r_w];
-        end
-    endgenerate
+    end
 
+    // =========================================================================
+    // Systolic Array Core
+    // =========================================================================
     logic signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] array_psum_in;
     wire  signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] array_psum_out;
 
@@ -139,32 +142,34 @@ module compute_core_top #(
         .ACTIVATION_WIDTH(ACTIVATION_WIDTH),
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
-        .WEIGHT_SPLIT    (WEIGHT_SPLIT)
+        .ENABLE_INT4_MAC (ENABLE_INT4_MAC)
     ) array_inst (
         .clk_i          (clk_i),
         .rst_n          (rst_n),
         .array_en       (array_en),
-        .act_unsigned   (act_unsigned),
-        .weight_unsigned(weight_unsigned),
-        .act_int4_en    (act_int4_en),
+        .act_unsigned   (act_unsigned_reg),
+        .weight_unsigned(weight_unsigned_reg),
+        .act_int4_en    (act_int4_en_reg),
         .act_in         (xbar_out),
         .psum_in        (array_psum_in),
         .psum_out       (array_psum_out),
-        .weight_shift_in(array_weight_shift_in),
+        .weight_shift_in(weight_shift_in),
         .weight_shift_en(weight_shift_en),
         .swap_weights   (swap_weights)
     );
 
     // =========================================================================
-    // Address & Bank Swap Skew Pipeline Registers
+    // Address, Bank Swap & Pre-Shift Skew Pipeline Registers
     // =========================================================================
     logic [PSUM_ADDR_WIDTH-1:0] psum_A_addr_col [ARRAY_WIDTH];
     logic [PSUM_ADDR_WIDTH-1:0] psum_B_addr_col [ARRAY_WIDTH];
     logic                       bank_swap_col   [ARRAY_WIDTH];
+    logic [1:0]                 psum_shift_col  [ARRAY_WIDTH];
 
     reg   [PSUM_ADDR_WIDTH-1:0] pipe_A_addr     [1:ARRAY_WIDTH-1];
     reg   [PSUM_ADDR_WIDTH-1:0] pipe_B_addr     [1:ARRAY_WIDTH-1];
     reg                         pipe_bank_swap  [1:ARRAY_WIDTH-1];
+    reg   [1:0]                 pipe_psum_shift [1:ARRAY_WIDTH-1];
 
     logic compute_bank_swap_reg;
 
@@ -179,23 +184,27 @@ module compute_core_top #(
     assign psum_A_addr_col[0] = psum_A_addr;
     assign psum_B_addr_col[0] = psum_B_addr;
     assign bank_swap_col[0]   = compute_bank_swap_reg;
+    assign psum_shift_col[0]  = psum_in_shift_reg;
 
     always_ff @(posedge clk_i or negedge rst_n) begin
         if (!rst_n) begin
             for (int col = 1; col < ARRAY_WIDTH; col++) begin
-                pipe_A_addr[col]    <= '0;
-                pipe_B_addr[col]    <= '0;
-                pipe_bank_swap[col] <= 1'b0;
+                pipe_A_addr[col]     <= '0;
+                pipe_B_addr[col]     <= '0;
+                pipe_bank_swap[col]  <= 1'b0;
+                pipe_psum_shift[col] <= 2'b00;
             end
         end else begin
-            pipe_A_addr[1]    <= psum_A_addr_col[0];
-            pipe_B_addr[1]    <= psum_B_addr_col[0];
-            pipe_bank_swap[1] <= bank_swap_col[0];
+            pipe_A_addr[1]     <= psum_A_addr;
+            pipe_B_addr[1]     <= psum_B_addr;
+            pipe_bank_swap[1]  <= compute_bank_swap_reg;
+            pipe_psum_shift[1] <= psum_in_shift_reg;
 
             for (int col = 2; col < ARRAY_WIDTH; col++) begin
-                pipe_A_addr[col]    <= psum_A_addr_col[col-1];
-                pipe_B_addr[col]    <= psum_B_addr_col[col-1];
-                pipe_bank_swap[col] <= bank_swap_col[col-1];
+                pipe_A_addr[col]     <= pipe_A_addr[col-1];
+                pipe_B_addr[col]     <= pipe_B_addr[col-1];
+                pipe_bank_swap[col]  <= pipe_bank_swap[col-1];
+                pipe_psum_shift[col] <= pipe_psum_shift[col-1];
             end
         end
     end
@@ -203,27 +212,40 @@ module compute_core_top #(
     genvar col;
     generate
         for (col = 1; col < ARRAY_WIDTH; col++) begin : gen_col_skew_mux
-            assign psum_A_addr_col[col] = psum_skew_en ? pipe_A_addr[col]    : psum_A_addr;
-            assign psum_B_addr_col[col] = psum_skew_en ? pipe_B_addr[col]    : psum_B_addr;
-            assign bank_swap_col[col]   = psum_skew_en ? pipe_bank_swap[col] : compute_bank_swap_reg;
+            assign psum_A_addr_col[col] = psum_skew_en ? pipe_A_addr[col]     : psum_A_addr;
+            assign psum_B_addr_col[col] = psum_skew_en ? pipe_B_addr[col]     : psum_B_addr;
+            assign bank_swap_col[col]   = psum_skew_en ? pipe_bank_swap[col]  : compute_bank_swap_reg;
+            assign psum_shift_col[col]  = psum_skew_en ? pipe_psum_shift[col] : psum_in_shift_reg;
         end
     endgenerate
 
     // =========================================================================
     // Memory Routing & Multi-Precision PSum Pre-Shift Multiplexers
     // =========================================================================
+    localparam int HA_SHIFT = (ACTIVATION_WIDTH >= 2) ? (ACTIVATION_WIDTH / 2) : 1;
+
     logic signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0] raw_psum_in;
+    wire use_half_shift = ENABLE_INT4_MAC && act_int4_en_reg;
 
     always_comb begin : blk_mem_routing
         for (int i = 0; i < ARRAY_WIDTH; i++) begin
             raw_psum_in[i] = (!bank_swap_col[i]) ? psum_A_sram_rdata[i] : psum_B_sram_rdata[i];
 
-            case (psum_in_shift)
-                2'b00:   array_psum_in[i] = raw_psum_in[i];
-                2'b01:   array_psum_in[i] = {raw_psum_in[i][PSUM_WIDTH-9:0], 8'h00};
-                2'b10:   array_psum_in[i] = {{8{raw_psum_in[i][PSUM_WIDTH-1]}}, raw_psum_in[i][PSUM_WIDTH-1:8]};
-                default: array_psum_in[i] = {8'h00, raw_psum_in[i][PSUM_WIDTH-1:8]};
-            endcase
+            if (use_half_shift) begin
+                case (psum_shift_col[i])
+                    2'b00:   array_psum_in[i] = raw_psum_in[i];
+                    2'b01:   array_psum_in[i] = {raw_psum_in[i][PSUM_WIDTH-HA_SHIFT-1:0], {HA_SHIFT{1'b0}}};
+                    2'b10:   array_psum_in[i] = {{HA_SHIFT{raw_psum_in[i][PSUM_WIDTH-1]}}, raw_psum_in[i][PSUM_WIDTH-1:HA_SHIFT]};
+                    default: array_psum_in[i] = {{HA_SHIFT{1'b0}}, raw_psum_in[i][PSUM_WIDTH-1:HA_SHIFT]};
+                endcase
+            end else begin
+                case (psum_shift_col[i])
+                    2'b00:   array_psum_in[i] = raw_psum_in[i];
+                    2'b01:   array_psum_in[i] = {raw_psum_in[i][PSUM_WIDTH-ACTIVATION_WIDTH-1:0], {ACTIVATION_WIDTH{1'b0}}};
+                    2'b10:   array_psum_in[i] = {{ACTIVATION_WIDTH{raw_psum_in[i][PSUM_WIDTH-1]}}, raw_psum_in[i][PSUM_WIDTH-1:ACTIVATION_WIDTH]};
+                    default: array_psum_in[i] = {{ACTIVATION_WIDTH{1'b0}}, raw_psum_in[i][PSUM_WIDTH-1:ACTIVATION_WIDTH]};
+                endcase
+            end
 
             if (psum_systolic_en) begin
                 if (!bank_swap_col[i]) begin

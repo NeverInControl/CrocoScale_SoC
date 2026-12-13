@@ -31,8 +31,8 @@ module act_buffer_top #(
     input  wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         out_act_east
 );
 
-    // Forward the unified core clock from the middle container (Row 3)
-    assign npu_clk_core = clk_o[3];
+    // Forward the unified core clock from the middle container
+    assign npu_clk_core = clk_o[(NUM_ACT_BANKS - 1) / 2];
 
     genvar i;
     generate

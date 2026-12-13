@@ -362,7 +362,6 @@ module efpga_boundary_harness #(
         .NPU_COMPUTE_BANK_SWAP (npu_compute_bank_swap),
         .NPU_ACT_UNSIGNED      (),
         .NPU_WEIGHT_UNSIGNED   (),
-        .NPU_W_INT4_EN         (),
         .NPU_ACT_INT4_EN       (),
         .NPU_PSUM_IN_SHIFT     (),
 
@@ -376,7 +375,6 @@ module efpga_boundary_harness #(
         .FAB_COMPUTE_BANK_SWAP (fab_npu_compute_bank_swap),
         .FAB_ACT_UNSIGNED      (1'b0),
         .FAB_WEIGHT_UNSIGNED   (1'b0),
-        .FAB_W_INT4_EN         (1'b0),
         .FAB_ACT_INT4_EN       (1'b0),
         .FAB_PSUM_IN_SHIFT     (2'b00),
 

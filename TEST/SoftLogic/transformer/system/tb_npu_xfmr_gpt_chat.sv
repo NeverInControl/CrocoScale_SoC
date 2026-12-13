@@ -569,8 +569,7 @@ module tb_npu_xfmr_gpt_chat;
 
     efpga_subsystem_top #(
         .NUM_SLOTS   (1),
-        .AXI_ID_WIDTH(AXI_ID_WIDTH),
-        .WEIGHT_SPLIT(WEIGHT_SPLIT)
+        .AXI_ID_WIDTH(AXI_ID_WIDTH)
     ) u_efpga_subsystem (
         .clk_i                   (clk),
         .rst_efpga_connector_n_i (rst_n),
@@ -656,8 +655,8 @@ module tb_npu_xfmr_gpt_chat;
         .pmod_io_i               (8'h00),
         .pmod_io_o               (),
         .pmod_io_oe_o            (),
-        .efpga_cfg_sclk_i        (1'b0),
-        .efpga_cfg_sdata_i       (1'b0),
+        .efpga_cfg_rx_i          (1'b1),
+        .efpga_cfg_led_o         (),
         .efpga_usr_irq_o         (soc_usr_irq),
         .efpga_fault_irq_o       (soc_fault_irq)
     );

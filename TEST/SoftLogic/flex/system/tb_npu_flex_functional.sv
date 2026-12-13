@@ -559,8 +559,7 @@ module tb_npu_flex_functional;
         .ACTIVATION_WIDTH(ACTIVATION_WIDTH),
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
-        .SCALE_WIDTH     (SCALE_WIDTH),
-        .WEIGHT_SPLIT    (WEIGHT_SPLIT)
+        .SCALE_WIDTH     (SCALE_WIDTH)
     ) npu_inst (
         .clk_i               (clk),
         .act_clk_i           (npu_act_clk),
@@ -570,7 +569,6 @@ module tb_npu_flex_functional;
         .psum_lut_en         (npu_psum_lut_en),
         .act_unsigned        (1'b0),
         .weight_unsigned     (1'b0),
-        .w_int4_en           (1'b0),
         .act_int4_en         (1'b0),
         .psum_in_shift       (2'b00),
         .psum_skew_en        (npu_psum_skew_en),

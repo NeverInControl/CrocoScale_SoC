@@ -9,7 +9,7 @@ module npu_wrapper #(
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
     parameter int SCALE_WIDTH       = 16,
-    parameter int WEIGHT_SPLIT      = 8,
+    parameter bit ENABLE_INT4_MAC   = 1'b1,
     parameter int USE_LADDER_CLOCKS = target_config_pkg::TARGET_USE_LADDER_CLOCKS,
 
     localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE,
@@ -31,14 +31,13 @@ module npu_wrapper #(
     input  wire                                                          psum_lut_en,
     input  wire                                                          act_unsigned,
     input  wire                                                          weight_unsigned,
-    input  wire                                                          w_int4_en,
     input  wire                                                          act_int4_en,
     input  wire        [1:0]                                             psum_in_shift,
 
     input  wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]            crossbar_sel,
 
     input  wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]              weight_shift_in,
-    input  wire        [WEIGHT_SPLIT-1:0]                                weight_shift_en,
+    input  wire        [ARRAY_HEIGHT-1:0]                                weight_shift_en,
     input  wire                                                          swap_weights,
 
     input  wire        [QUANT_CFG_WIDTH-1:0]                             quant_shift_in,
@@ -81,7 +80,7 @@ module npu_wrapper #(
 
     wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] act_rdata_core;
     wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]      weight_shift_in_core;
-    wire        [WEIGHT_SPLIT-1:0]                        weight_shift_en_core;
+    wire        [ARRAY_HEIGHT-1:0]                        weight_shift_en_core;
     wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]    crossbar_sel_core;
     wire signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]   requant_out_act;
 
@@ -134,7 +133,7 @@ module npu_wrapper #(
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
         .SCALE_WIDTH     (SCALE_WIDTH),
-        .WEIGHT_SPLIT    (WEIGHT_SPLIT)
+        .ENABLE_INT4_MAC (ENABLE_INT4_MAC)
     ) npu_compute_core (
         .clk_i               (npu_clk_core),
         .rst_n               (rst_n),
@@ -142,7 +141,6 @@ module npu_wrapper #(
         .psum_systolic_en    (psum_systolic_en),
         .act_unsigned        (act_unsigned),
         .weight_unsigned     (weight_unsigned),
-        .w_int4_en           (w_int4_en),
         .act_int4_en         (act_int4_en),
         .psum_in_shift       (psum_in_shift),
         .crossbar_sel        (crossbar_sel_core),

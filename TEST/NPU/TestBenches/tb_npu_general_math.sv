@@ -10,7 +10,6 @@ module tb_npu_general_math;
     parameter int WEIGHT_WIDTH     = 8;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
-    parameter int WEIGHT_SPLIT     = 2;
 
     localparam int PSUM_WORDS       = TILE_SIZE * TILE_SIZE;
     localparam int ACT_WORDS        = (TILE_SIZE * TILE_SIZE) * ACT_HALO_PAD;
@@ -40,7 +39,7 @@ module tb_npu_general_math;
     logic [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0] crossbar_sel;
     
     logic signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0] weight_shift_in;
-    logic [WEIGHT_SPLIT-1:0]                          weight_shift_en;
+    logic [ARRAY_HEIGHT-1:0]                          weight_shift_en;
     logic swap_weights;
 
     logic [QUANT_CFG_WIDTH-1:0] quant_shift_in;
@@ -121,8 +120,7 @@ module tb_npu_general_math;
         .ACTIVATION_WIDTH (ACTIVATION_WIDTH),
         .WEIGHT_WIDTH     (WEIGHT_WIDTH),
         .PSUM_WIDTH       (PSUM_WIDTH),
-        .SCALE_WIDTH      (SCALE_WIDTH),
-        .WEIGHT_SPLIT     (WEIGHT_SPLIT)
+        .SCALE_WIDTH      (SCALE_WIDTH)
     ) dut (
         .clk_i              (clk_i),
         .act_clk_i          ({NUM_ACT_BANKS{clk_i}}),
@@ -132,7 +130,6 @@ module tb_npu_general_math;
         .psum_lut_en        (psum_lut_en),
         .act_unsigned       (1'b0),
         .weight_unsigned    (1'b0),
-        .w_int4_en          (1'b0),
         .act_int4_en        (1'b0),
         .psum_in_shift      (2'b00),
         .crossbar_sel       (crossbar_sel),
@@ -330,7 +327,7 @@ module tb_npu_general_math;
         automatic int s, r;
         start_c = global_cycle_count;
         @(negedge clk_i);
-        weight_shift_en = {WEIGHT_SPLIT{1'b1}};
+        weight_shift_en = {ARRAY_HEIGHT{1'b1}};
         for (s = 0; s < 8; s++) begin
             for (r = 0; r < 8; r++) begin
                 weight_shift_in[r] = w[r][7 - s];
@@ -589,7 +586,7 @@ module tb_npu_general_math;
                         psum_skew_en      = 1;
                         compute_bank_swap = swap_val;
 
-                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH; k++) begin
+                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH + 1; k++) begin
                             @(negedge clk_i);
                             for (r = 0; r < ARRAY_HEIGHT; r++) begin
                                 if ((k >= r) && ((k - r) < 256)) ext_act_sram_addr[r] = (ACT_ADDR_WIDTH)'(k - r);
@@ -597,18 +594,18 @@ module tb_npu_general_math;
                             end
 
                             if (!swap_val) begin
-                                psum_A_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                psum_A_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                 psum_A_we   = 8'h00;
                                 for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                 end
                             end else begin
-                                psum_B_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                psum_A_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                psum_B_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                 psum_B_we   = 8'h00;
                                 for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_A_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                 end
                             end
                         end
@@ -727,7 +724,7 @@ module tb_npu_general_math;
                         psum_skew_en      = 1;
                         compute_bank_swap = swap_val;
 
-                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH; k++) begin
+                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH + 1; k++) begin
                             @(negedge clk_i);
                             for (r = 0; r < ARRAY_HEIGHT; r++) begin
                                 if ((k >= r) && ((k - r) < 256)) ext_act_sram_addr[r] = (ACT_ADDR_WIDTH)'(k - r);
@@ -735,18 +732,18 @@ module tb_npu_general_math;
                             end
 
                             if (!swap_val) begin
-                                psum_A_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                psum_A_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                 psum_A_we   = 8'h00;
                                 for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                    psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                 end
                             end else begin
-                                psum_B_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                psum_A_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                psum_B_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                 psum_B_we   = 8'h00;
                                 for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                    psum_A_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                    psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                 end
                             end
                         end
@@ -919,7 +916,7 @@ module tb_npu_general_math;
                                     psum_skew_en      = 1;
                                     compute_bank_swap = swap_val;
 
-                                    for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH; k++) begin
+                                    for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH + 1; k++) begin
                                         @(negedge clk_i);
                                         for (r = 0; r < ARRAY_HEIGHT; r++) begin
                                             if ((k >= r) && ((k - r) < 256)) begin
@@ -931,18 +928,18 @@ module tb_npu_general_math;
                                         end
 
                                         if (!swap_val) begin
-                                            psum_A_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                            psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                            psum_A_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                             psum_A_we   = 8'h00;
                                             for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                                psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                             end
                                         end else begin
-                                            psum_B_addr = (hold_zero) ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
-                                            psum_A_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
+                                            psum_B_addr = (hold_zero) ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                                            psum_A_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
                                             psum_B_we   = 8'h00;
                                             for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                                psum_A_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
+                                                psum_A_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
                                             end
                                         end
                                     end
