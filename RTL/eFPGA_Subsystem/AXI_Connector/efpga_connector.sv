@@ -1,4 +1,4 @@
-sdfsdf/* ==============================================================================
+/* ==============================================================================
    Module: efpga_connector
    Description:
      AXI4 / AXI4-Lite eFPGA Slot Connector for CrocoScale SoC.
