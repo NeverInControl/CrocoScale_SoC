@@ -37,7 +37,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from flatten_filelists import parse_flist
+from filelist_utils import parse_flist
 
 TIMESCALE_RE = re.compile(r"^\s*`timescale\b.*$", re.MULTILINE)
 

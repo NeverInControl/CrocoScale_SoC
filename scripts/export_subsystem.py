@@ -33,39 +33,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-try:
-    from flatten_filelists import parse_flist
-except ImportError:
-    def parse_flist(flist_path: Path, repo_root: Path, visited: set = None) -> list:
-        if visited is None:
-            visited = set()
-        real_path = flist_path.resolve()
-        if real_path in visited or not flist_path.exists():
-            return []
-        visited.add(real_path)
-        files = []
-        with open(flist_path, "r", encoding="utf-8", errors="replace") as f:
-            for line in f:
-                clean = line.strip().rstrip("\r\n")
-                if not clean or clean.startswith(("#", "//")):
-                    continue
-                parts = clean.split()
-                if parts[0] in ("-f", "-c") and len(parts) >= 2:
-                    sub_name = parts[1]
-                    sub_path = flist_path.parent / sub_name
-                    if not sub_path.exists():
-                        sub_path = repo_root / "FILE_LISTS" / sub_name
-                    if not sub_path.exists():
-                        sub_path = repo_root / sub_name
-                    sub_files = parse_flist(sub_path, repo_root, visited)
-                    for sf in sub_files:
-                        if sf not in files:
-                            files.append(sf)
-                else:
-                    norm = clean.replace("\\", "/")
-                    if norm not in files:
-                        files.append(norm)
-        return files
+from filelist_utils import parse_flist
 
 
 # -----------------------------------------------------------------------------

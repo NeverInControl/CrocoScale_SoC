@@ -11,69 +11,11 @@ import sys
 import argparse
 from pathlib import Path
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-def parse_flist(flist_path: Path, repo_root: Path, visited: set = None) -> list[str]:
-    """Recursively parses a filelist and returns an ordered list of unique files."""
-    if visited is None:
-        visited = set()
-
-    real_path = flist_path.resolve()
-    if real_path in visited:
-        return []
-    visited.add(real_path)
-
-    if not flist_path.exists():
-        raise FileNotFoundError(f"File list not found: {flist_path}")
-
-    files = []
-    with open(flist_path, "r", encoding="utf-8", errors="replace") as f:
-        for line in f:
-            # Strip whitespace and Windows CRLF
-            clean_line = line.strip().rstrip("\r\n")
-
-            # Skip comments and empty lines
-            if not clean_line or clean_line.startswith("#") or clean_line.startswith("//"):
-                continue
-
-            # Check for recursive include (-f or -c)
-            parts = clean_line.split()
-            if parts[0] in ("-f", "-c"):
-                if len(parts) < 2:
-                    continue
-                sub_name = parts[1]
-
-                # Resolve include path relative to current flist dir, then FILE_LISTS, then FILE_LISTS/internal, then repo root
-                sub_path = flist_path.parent / sub_name
-                if not sub_path.exists():
-                    sub_path = repo_root / "FILE_LISTS" / sub_name
-                if not sub_path.exists():
-                    sub_path = repo_root / "FILE_LISTS" / "internal" / Path(sub_name).name
-                if not sub_path.exists():
-                    sub_path = repo_root / sub_name
-
-                sub_files = parse_flist(sub_path, repo_root, visited)
-                for sf in sub_files:
-                    if sf not in files:
-                        files.append(sf)
-            else:
-                # Regular file entry
-                file_rel = clean_line.replace("\\", "/")
-                # Normalize relative to repo root if path exists
-                full_test = repo_root / file_rel
-                if full_test.exists():
-                    entry = file_rel
-                else:
-                    # Check relative to flist location
-                    from_flist = flist_path.parent / file_rel
-                    if from_flist.exists():
-                        entry = os.path.relpath(from_flist, repo_root).replace("\\", "/")
-                    else:
-                        entry = file_rel
-
-                if entry not in files:
-                    files.append(entry)
-
-    return files
+from filelist_utils import parse_flist, write_flist
 
 
 def generate_flat_filelist(
@@ -82,15 +24,12 @@ def generate_flat_filelist(
     """Parses input_flist and writes the flattened list to output_flist."""
     files = parse_flist(input_flist, repo_root)
 
-    output_flist.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_flist, "w", encoding="utf-8", newline="\n") as f:
-        if not no_header and input_flist.resolve() != output_flist.resolve():
-            f.write(
-                f"# Flattened from: {os.path.relpath(input_flist, repo_root).replace(chr(92), '/')}\n\n"
-            )
-        for file_path in files:
-            f.write(f"{file_path}\n")
+    header = None
+    if not no_header and input_flist.resolve() != output_flist.resolve():
+        rel_src = os.path.relpath(input_flist, repo_root).replace("\\", "/")
+        header = f"# Flattened from: {rel_src}"
 
+    write_flist(output_flist, files, header=header)
     print(f"Generated flat file list: {output_flist} ({len(files)} files)")
 
 

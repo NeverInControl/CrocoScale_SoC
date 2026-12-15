@@ -24,7 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from flatten_filelists import parse_flist
+from filelist_utils import parse_flist
 from generate_bitstream import convert_bin_to_hex, MAX_BITBYTES
 
 

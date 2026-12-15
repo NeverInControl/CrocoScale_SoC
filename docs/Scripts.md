@@ -143,9 +143,9 @@ python3 scripts/run_fabric_sim.py --tb tb_npu_flex_crossbar_stress
 
 ---
 
-### 8. `flatten_filelists.py` — Recursive Filelist Flattener
+### 8. `flatten_filelists.py` & `filelist_utils.py` — Filelist Parser & Flattener
 
-Resolves nested `-f` / `-c` directives into a single deduplicated flat filelist.
+`filelist_utils.py` provides the shared `parse_flist()` and `write_flist()` helpers imported by `export_subsystem.py`, `generate_unified_switches.py`, `run_fabric_sim.py`, and `flatten_filelists.py`. `flatten_filelists.py` is the CLI wrapper that resolves nested `-f` / `-c` directives into a single deduplicated flat filelist.
 
 ```bash
 python3 scripts/flatten_filelists.py --help
