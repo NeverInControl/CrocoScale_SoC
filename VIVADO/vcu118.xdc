@@ -57,7 +57,7 @@ set_property IOSTANDARD  LVCMOS18 [get_ports uart0_txd_o]
 set_property PACKAGE_PIN AW25     [get_ports uart0_rxd_i]
 set_property IOSTANDARD  LVCMOS18 [get_ports uart0_rxd_i]
 
-## User GPIO LEDs (DS6..DS13)
+## User GPIO LEDs (DS6..DS12) & eFPGA Config-Active LED (DS13)
 set_property PACKAGE_PIN AT32     [get_ports {gpio_o[0]}]
 set_property IOSTANDARD  LVCMOS12 [get_ports {gpio_o[0]}]
 set_property PACKAGE_PIN AV34     [get_ports {gpio_o[1]}]
@@ -72,8 +72,8 @@ set_property PACKAGE_PIN AU37     [get_ports {gpio_o[5]}]
 set_property IOSTANDARD  LVCMOS12 [get_ports {gpio_o[5]}]
 set_property PACKAGE_PIN AV36     [get_ports {gpio_o[6]}]
 set_property IOSTANDARD  LVCMOS12 [get_ports {gpio_o[6]}]
-set_property PACKAGE_PIN BA37     [get_ports {gpio_o[7]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {gpio_o[7]}]
+set_property PACKAGE_PIN BA37     [get_ports efpga_cfg_led_o]
+set_property IOSTANDARD  LVCMOS12 [get_ports efpga_cfg_led_o]
 
 ## Pmod Header J52 (PMOD0, Female Right-Angle: 8-bit Bidirectional eFPGA Fabric I/O, Bank 67, SLR1 X4Y8)
 set_property PACKAGE_PIN AY14     [get_ports {ja[0]}]
@@ -93,24 +93,10 @@ set_property IOSTANDARD  LVCMOS18 [get_ports {ja[6]}]
 set_property PACKAGE_PIN AT16     [get_ports {ja[7]}]
 set_property IOSTANDARD  LVCMOS18 [get_ports {ja[7]}]
 
-## Pmod Header J53 (PMOD1, Male Vertical: eFPGA UART Config Rx on jb[0], Config-Active LED on jb[1], Bank 47, SLR1 X2Y8)
+## Pmod Header J53 (PMOD1 Pin 1: eFPGA Auto-Baud UART Config Rx, Bank 47, SLR1 X2Y8)
 ## Note: Internal pull-downs omitted to avoid fighting onboard U42 pass-gate level translator
-set_property PACKAGE_PIN N28      [get_ports {jb[0]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[0]}]
-set_property PACKAGE_PIN M30      [get_ports {jb[1]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[1]}]
-set_property PACKAGE_PIN N30      [get_ports {jb[2]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[2]}]
-set_property PACKAGE_PIN P30      [get_ports {jb[3]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[3]}]
-set_property PACKAGE_PIN P29      [get_ports {jb[4]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[4]}]
-set_property PACKAGE_PIN L31      [get_ports {jb[5]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[5]}]
-set_property PACKAGE_PIN M31      [get_ports {jb[6]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[6]}]
-set_property PACKAGE_PIN R29      [get_ports {jb[7]}]
-set_property IOSTANDARD  LVCMOS12 [get_ports {jb[7]}]
+set_property PACKAGE_PIN N28      [get_ports efpga_cfg_rx_i]
+set_property IOSTANDARD  LVCMOS12 [get_ports efpga_cfg_rx_i]
 
 ## ------------------------------------------------------------------------------
 ## Compact Bitstream-Agnostic Manhattan Floorplan (SLR1: Y5..Y8)

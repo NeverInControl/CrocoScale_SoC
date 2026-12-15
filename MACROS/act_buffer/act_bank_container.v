@@ -8,15 +8,16 @@
 (* blackbox *)
 module act_bank_container #(
     parameter integer ACTIVATION_WIDTH = 8,
-    parameter integer ACT_WORDS        = 1024,
+    parameter         ACT_DUAL_PORT    = 1'b1,
+    parameter integer ACT_WORDS        = ACT_DUAL_PORT ? 512 : 1024,
     parameter integer WEIGHT_WIDTH     = 8,
     parameter integer XBAR_SEL_WIDTH   = 4,
-    parameter         ACT_DUAL_PORT    = 1'b0,
     parameter integer ACT_ADDR_WIDTH   = $clog2(ACT_WORDS)
 )(
     // West Interface (facing Slice 2 / eFPGA Fabric)
     input  wire                                           clk_i,
     input  wire                                           act_we,
+    input  wire                                           act_re,
     input  wire        [ACT_ADDR_WIDTH-1:0]               act_addr,
     input  wire        [ACT_ADDR_WIDTH-1:0]               act_waddr,
     input  wire signed [ACTIVATION_WIDTH-1:0]             act_wdata,

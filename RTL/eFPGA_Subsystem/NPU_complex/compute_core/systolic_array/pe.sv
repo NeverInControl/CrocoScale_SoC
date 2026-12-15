@@ -9,7 +9,8 @@
 //
 // Parameter ENABLE_INT4_MAC:
 //   - 1'b1: Dual-mode shared Baugh-Wooley partial-product matrix with operand-
-//           level cross-quadrant gating, balanced 3:2 Wallace CSA trees, folded
+//           level cross-quadrant gating, unified PSUM_WIDTH-bit balanced 3:2
+//           Wallace CSA reduction (including psum_in at level 0), folded
 //           sign/bias correction, and a single PSUM_WIDTH-bit final CPA.
 //           Supports both full-width and packed dual half-width (W4A4) MACs
 //           without duplicating multiplier hardware.
@@ -30,7 +31,6 @@ module pe #(
 )(
     input  wire                                clk_i,
     input  wire                                clk_compute,
-    input  wire                                rst_n,
 
     // Operand Precision & Signedness Controls
     input  wire                                act_unsigned,
@@ -99,20 +99,16 @@ module pe #(
     reg signed [WEIGHT_WIDTH-1:0] shadow_weight;
     reg signed [WEIGHT_WIDTH-1:0] active_weight;
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            shadow_weight <= '0;
-        end else if (weight_shift_en) begin
+    always_ff @(posedge clk_i) begin
+        if (weight_shift_en) begin
             shadow_weight <= weight_shift_in;
         end
     end
 
     assign weight_shift_out = shadow_weight;
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            active_weight <= '0;
-        end else if (swap_weights) begin
+    always_ff @(posedge clk_i) begin
+        if (swap_weights) begin
             active_weight <= shadow_weight;
         end
     end
@@ -127,11 +123,11 @@ module pe #(
 
     generate
         if (ENABLE_INT4_MAC) begin : gen_bw_shared
-            localparam logic [FULL_W-1:0] FW_ONE    = {{(FULL_W-1){1'b0}}, 1'b1};
-            localparam int                PROD_N    = (HA == HW) ? 6 : 7;
-            localparam int                PROD_LVLS = (HA == HW) ? 3 : 4;
+            localparam logic [PSUM_WIDTH-1:0] PSUM_ONE  = {{(PSUM_WIDTH-1){1'b0}}, 1'b1};
+            localparam int                    PROD_N    = (HA == HW) ? 7 : 8;
+            localparam int                    PROD_LVLS = 4; // Both 7->5->4->3->2 and 8->6->4->3->2 reduce in 4 CSA levels
 
-            wire [ACTIVATION_WIDTH-1:0] a = act_out;
+            wire [ACTIVATION_WIDTH-1:0] a = act_in;
             wire [WEIGHT_WIDTH-1:0]     w = active_weight;
 
             wire m8     = ~act_int4_en;
@@ -235,17 +231,17 @@ module pe #(
             wire [PP_W-1:0] lo_s = lo_stg[STRIP_LVLS][0];
             wire [PP_W-1:0] lo_c = lo_stg[STRIP_LVLS][1];
 
-            // Local FULL_W-bit product reduction with analytic positive bias offset (+2^PP_W)
-            wire [FULL_W-1:0] v0 = {1'b0, lo_s};
-            wire [FULL_W-1:0] v1 = {1'b0, lo_c};
-            wire [FULL_W-1:0] v2 = act_int4_en
-                ? {{(FULL_W-Q_W){1'b0}}, hh_s}
-                : (({{(FULL_W-Q_W){1'b0}}, hh_s} << Q_W) | ({{(FULL_W-HA){1'b0}}, lh_s[HA-1:0]} << HW));
-            wire [FULL_W-1:0] v3 = act_int4_en
-                ? {{(FULL_W-Q_W){1'b0}}, hh_c}
-                : (({{(FULL_W-Q_W){1'b0}}, hh_c} << Q_W) | ({{(FULL_W-HA){1'b0}}, lh_c[HA-1:0]} << HW));
+            // Unified PSUM_WIDTH-bit balanced Wallace reduction (psum_in enters at level 0)
+            wire [PSUM_WIDTH-1:0] v0 = {{(PSUM_WIDTH-PP_W){1'b0}}, lo_s};
+            wire [PSUM_WIDTH-1:0] v1 = {{(PSUM_WIDTH-PP_W){1'b0}}, lo_c};
+            wire [PSUM_WIDTH-1:0] v2 = act_int4_en
+                ? {{(PSUM_WIDTH-Q_W){1'b0}}, hh_s}
+                : (({{(PSUM_WIDTH-Q_W){1'b0}}, hh_s} << Q_W) | ({{(PSUM_WIDTH-HA){1'b0}}, lh_s[HA-1:0]} << HW));
+            wire [PSUM_WIDTH-1:0] v3 = act_int4_en
+                ? {{(PSUM_WIDTH-Q_W){1'b0}}, hh_c}
+                : (({{(PSUM_WIDTH-Q_W){1'b0}}, hh_c} << Q_W) | ({{(PSUM_WIDTH-HA){1'b0}}, lh_c[HA-1:0]} << HW));
 
-            wire [FULL_W-1:0] prod_stg [0:PROD_LVLS][0:PROD_N-1];
+            wire [PSUM_WIDTH-1:0] prod_stg [0:PROD_LVLS][0:PROD_N-1];
 
             assign prod_stg[0][0] = v0;
             assign prod_stg[0][1] = v1;
@@ -253,33 +249,34 @@ module pe #(
             assign prod_stg[0][3] = v3;
 
             if (HA == HW) begin : gen_fold_bias
-                // For symmetric widths, Baugh-Wooley bias bits fold into unused lanes of v4/v5
-                wire [FULL_W-1:0] c_half_a = {1'b0, {(PP_W-Q_W){any_s}}, {Q_W{1'b0}}}
-                                           | (s_a ? (FW_ONE << HA) : {FULL_W{1'b0}});
-                wire [FULL_W-1:0] c_half_w = (s_w ? (FW_ONE << HW) : {FULL_W{1'b0}});
+                // Symmetric widths: fold Baugh-Wooley two's-complement bias into unused lanes of v4/v5
+                wire [PSUM_WIDTH-1:0] c_half_a = {{(PSUM_WIDTH-Q_W){any_s}}, {Q_W{1'b0}}}
+                                               | (s_a ? (PSUM_ONE << HA) : {PSUM_WIDTH{1'b0}});
+                wire [PSUM_WIDTH-1:0] c_half_w = (s_w ? (PSUM_ONE << HW) : {PSUM_WIDTH{1'b0}});
 
-                wire [FULL_W-1:0] v4_full  = {1'b0, any_s, {(PP_W-1){1'b0}}}
-                                           | ({{(FULL_W-HW){1'b0}}, lh_s[Q_W-1:HA]} << Q_W)
-                                           | (s_a ? (FW_ONE << (ACTIVATION_WIDTH - 1)) : {FULL_W{1'b0}});
-                wire [FULL_W-1:0] v5_full  = ({{(FULL_W-HW){1'b0}}, lh_c[Q_W-1:HA]} << Q_W)
-                                           | (s_w ? (FW_ONE << (WEIGHT_WIDTH - 1)) : {FULL_W{1'b0}});
+                wire [PSUM_WIDTH-1:0] v4_full  = {{(PSUM_WIDTH-PP_W+1){any_s}}, {(PP_W-1){1'b0}}}
+                                               | ({{(PSUM_WIDTH-HW){1'b0}}, lh_s[Q_W-1:HA]} << Q_W)
+                                               | (s_a ? (PSUM_ONE << (ACTIVATION_WIDTH - 1)) : {PSUM_WIDTH{1'b0}});
+                wire [PSUM_WIDTH-1:0] v5_full  = ({{(PSUM_WIDTH-HW){1'b0}}, lh_c[Q_W-1:HA]} << Q_W)
+                                               | (s_w ? (PSUM_ONE << (WEIGHT_WIDTH - 1)) : {PSUM_WIDTH{1'b0}});
 
                 assign prod_stg[0][4] = act_int4_en ? c_half_a : v4_full;
                 assign prod_stg[0][5] = act_int4_en ? c_half_w : v5_full;
+                assign prod_stg[0][6] = psum_in;
             end else begin : gen_general_bias
-                wire [FULL_W-1:0] c_full = {1'b0, any_s, {(PP_W-1){1'b0}}}
-                                         | (s_a ? (FW_ONE << (ACTIVATION_WIDTH - 1)) : {FULL_W{1'b0}})
-                                         | (s_w ? (FW_ONE << (WEIGHT_WIDTH - 1))     : {FULL_W{1'b0}});
-                wire [FULL_W-1:0] c_half = {1'b0, {(PP_W-Q_W){any_s}}, {Q_W{1'b0}}}
-                                         | (s_a ? (FW_ONE << HA)                     : {FULL_W{1'b0}})
-                                         | (s_w ? (FW_ONE << HW)                     : {FULL_W{1'b0}});
+                wire [PSUM_WIDTH-1:0] c_full = {{(PSUM_WIDTH-PP_W+1){any_s}}, {(PP_W-1){1'b0}}}
+                                             | (s_a ? (PSUM_ONE << (ACTIVATION_WIDTH - 1)) : {PSUM_WIDTH{1'b0}})
+                                             | (s_w ? (PSUM_ONE << (WEIGHT_WIDTH - 1))     : {PSUM_WIDTH{1'b0}});
+                wire [PSUM_WIDTH-1:0] c_half = {{(PSUM_WIDTH-Q_W){any_s}}, {Q_W{1'b0}}}
+                                             | (s_a ? (PSUM_ONE << HA)                     : {PSUM_WIDTH{1'b0}})
+                                             | (s_w ? (PSUM_ONE << HW)                     : {PSUM_WIDTH{1'b0}});
 
-                assign prod_stg[0][4] = {{(FULL_W-HW){1'b0}}, lh_s[Q_W-1:HA]} << Q_W;
-                assign prod_stg[0][5] = {{(FULL_W-HW){1'b0}}, lh_c[Q_W-1:HA]} << Q_W;
+                assign prod_stg[0][4] = {{(PSUM_WIDTH-HW){1'b0}}, lh_s[Q_W-1:HA]} << Q_W;
+                assign prod_stg[0][5] = {{(PSUM_WIDTH-HW){1'b0}}, lh_c[Q_W-1:HA]} << Q_W;
                 assign prod_stg[0][6] = act_int4_en ? c_half : c_full;
+                assign prod_stg[0][7] = psum_in;
             end
 
-            // Balanced FULL_W-bit Wallace 3:2 reduction (zero high-order sign-extension gates)
             for (k = 0; k < PROD_LVLS; k = k + 1) begin : gen_prod_tree
                 localparam int CUR_N  = csa_lvl_n(PROD_N, k);
                 localparam int GROUPS = (CUR_N >= 3) ? (CUR_N / 3) : 0;
@@ -287,9 +284,9 @@ module pe #(
                 localparam int NEXT_N = 2 * GROUPS + REM;
 
                 for (g = 0; g < GROUPS; g = g + 1) begin : gen_csa
-                    wire [FULL_W-1:0] xa = prod_stg[k][3*g + 0];
-                    wire [FULL_W-1:0] xb = prod_stg[k][3*g + 1];
-                    wire [FULL_W-1:0] xc = prod_stg[k][3*g + 2];
+                    wire [PSUM_WIDTH-1:0] xa = prod_stg[k][3*g + 0];
+                    wire [PSUM_WIDTH-1:0] xb = prod_stg[k][3*g + 1];
+                    wire [PSUM_WIDTH-1:0] xc = prod_stg[k][3*g + 2];
                     assign prod_stg[k+1][2*g + 0] = xa ^ xb ^ xc;
                     assign prod_stg[k+1][2*g + 1] = ((xa & xb) | (xa & xc) | (xb & xc)) << 1;
                 end
@@ -297,38 +294,23 @@ module pe #(
                     assign prod_stg[k+1][2*GROUPS + g] = prod_stg[k][3*GROUPS + g];
                 end
                 for (g = NEXT_N; g < PROD_N; g = g + 1) begin : gen_zero
-                    assign prod_stg[k+1][g] = {FULL_W{1'b0}};
+                    assign prod_stg[k+1][g] = {PSUM_WIDTH{1'b0}};
                 end
             end
 
-            wire [FULL_W-1:0] ms = prod_stg[PROD_LVLS][0];
-            wire [FULL_W-1:0] mc = prod_stg[PROD_LVLS][1];
-
-            // Analytic (-any_s << PP_W) sign recovery, late psum_in 3:2 merge, and single final CPA
-            wire                  ext_neg = any_s & ~ms[PP_W];
-            wire [PSUM_WIDTH-1:0] ms_ext  = {{(PSUM_WIDTH-FULL_W){ext_neg}}, (ms[PP_W] ^ any_s), ms[PP_W-1:0]};
-            wire [PSUM_WIDTH-1:0] mc_ext  = {{(PSUM_WIDTH-FULL_W){1'b0}}, mc};
-            wire [PSUM_WIDTH-1:0] fin_s   = ms_ext ^ mc_ext ^ psum_in;
-            wire [PSUM_WIDTH-1:0] fin_c   = ((ms_ext & mc_ext) | (ms_ext & psum_in) | (mc_ext & psum_in)) << 1;
-
-            assign mac_next = fin_s + fin_c;
+            assign mac_next = prod_stg[PROD_LVLS][0] + prod_stg[PROD_LVLS][1];
         end else begin : gen_no_int4
             // Compact (A+1)x(W+1) signed/unsigned multiplier (map with Yosys synth -booth)
-            wire signed [ACTIVATION_WIDTH:0] act_ext    = {s_a & act_out[ACTIVATION_WIDTH-1],       act_out};
+            wire signed [ACTIVATION_WIDTH:0] act_ext    = {s_a & act_in[ACTIVATION_WIDTH-1],        act_in};
             wire signed [WEIGHT_WIDTH:0]     weight_ext = {s_w & active_weight[WEIGHT_WIDTH-1], active_weight};
             wire signed [FULL_W-1:0]         prod       = act_ext * weight_ext;
             assign mac_next = psum_in + {{(PSUM_WIDTH-FULL_W){prod[FULL_W-1]}}, prod};
         end
     endgenerate
 
-    always_ff @(posedge clk_compute or negedge rst_n) begin
-        if (!rst_n) begin
-            act_out  <= '0;
-            psum_out <= '0;
-        end else begin
-            act_out  <= act_in;
-            psum_out <= mac_next;
-        end
+    always_ff @(posedge clk_compute) begin
+        act_out  <= act_in;
+        psum_out <= mac_next;
     end
 
 endmodule

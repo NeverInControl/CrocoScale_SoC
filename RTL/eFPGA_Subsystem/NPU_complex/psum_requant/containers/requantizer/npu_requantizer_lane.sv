@@ -6,7 +6,6 @@ module npu_requantizer_lane #(
     parameter int ACTIVATION_WIDTH = 8
 )(
     input  wire                                               clk_i,
-    input  wire                                               rst_n,
 
     // Mathematical Configuration
     input  wire signed [PSUM_WIDTH-1:0]                      psum_in,
@@ -34,16 +33,10 @@ module npu_requantizer_lane #(
     reg        [SHIFT_WIDTH-1:0]      stage1_shift;
     reg signed [ACTIVATION_WIDTH-1:0] stage1_zp;
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            stage1_prod  <= '0;
-            stage1_shift <= '0;
-            stage1_zp    <= '0;
-        end else begin
-            stage1_prod  <= psum_in * scale_m0;
-            stage1_shift <= shift_n;
-            stage1_zp    <= zero_point;
-        end
+    always_ff @(posedge clk_i) begin
+        stage1_prod  <= psum_in * scale_m0;
+        stage1_shift <= shift_n;
+        stage1_zp    <= zero_point;
     end
 
     // -------------------------------------------------------------------------
@@ -102,12 +95,8 @@ module npu_requantizer_lane #(
             clamped_val = sum_10b[ACTIVATION_WIDTH-1:0];
     end
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            act_out <= '0;
-        end else begin
-            act_out <= clamped_val;
-        end
+    always_ff @(posedge clk_i) begin
+        act_out <= clamped_val;
     end
 
 endmodule

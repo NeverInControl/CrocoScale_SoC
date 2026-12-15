@@ -2,17 +2,18 @@
 
 module act_buffer_top #(
     parameter int NUM_ACT_BANKS    = 8,
-    parameter int ACT_WORDS        = 1024,
+    parameter bit ACT_DUAL_PORT    = 1'b1,
+    parameter int ACT_WORDS        = ACT_DUAL_PORT ? 512 : 1024,
     parameter int ACTIVATION_WIDTH = 8,
     parameter int WEIGHT_WIDTH     = 8,
     parameter int XBAR_SEL_WIDTH   = 4,
-    parameter bit ACT_DUAL_PORT    = 1'b0,
 
     localparam int ACT_ADDR_WIDTH  = $clog2(ACT_WORDS)
 )(
     // West Interface (facing Slice 2 / eFPGA Fabric)
     input  wire        [NUM_ACT_BANKS-1:0]                               act_clk_i,
     input  wire        [NUM_ACT_BANKS-1:0]                               ext_act_sram_we,
+    input  wire        [NUM_ACT_BANKS-1:0]                               ext_act_sram_re,
     input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_addr,
     input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_waddr,
     input  wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         ext_act_sram_wdata,
@@ -46,6 +47,7 @@ module act_buffer_top #(
             ) container_inst (
                 .clk_i               (act_clk_i[i]),
                 .act_we              (ext_act_sram_we[i]),
+                .act_re              (ext_act_sram_re[i]),
                 .act_addr            (ext_act_sram_addr[i]),
                 .act_waddr           (ext_act_sram_waddr[i]),
                 .act_wdata           (ext_act_sram_wdata[i]),

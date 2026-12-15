@@ -9,8 +9,9 @@ module systolic_array #(
     parameter bit ENABLE_INT4_MAC  = 1'b1
 )(
     input  wire                                                          clk_i,
-    input  wire                                                          rst_n,
     input  wire                                                          array_en,
+    input  wire                                                          swap_step_en,
+    output wire                                                          clk_compute_o,
     input  wire                                                          act_unsigned,
     input  wire                                                          weight_unsigned,
     input  wire                                                          act_int4_en,
@@ -34,6 +35,8 @@ module systolic_array #(
         .clk_o    (clk_compute)
     );
 
+    assign clk_compute_o = clk_compute;
+
     wire signed [ACTIVATION_WIDTH-1:0] act_wire   [ARRAY_HEIGHT][ARRAY_WIDTH+1];
     wire signed [PSUM_WIDTH-1:0]       psum_wire  [ARRAY_HEIGHT+1][ARRAY_WIDTH];
     wire signed [WEIGHT_WIDTH-1:0]     w_chain    [ARRAY_HEIGHT][ARRAY_WIDTH+1];
@@ -45,10 +48,8 @@ module systolic_array #(
     localparam int NUM_DIAGS = ARRAY_HEIGHT + ARRAY_WIDTH - 1;
     logic [NUM_DIAGS-1:0] swap_diag;
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            swap_diag <= '0;
-        end else begin
+    always_ff @(posedge clk_i) begin
+        if (swap_step_en) begin
             swap_diag[0] <= swap_weights;
             for (int d = 1; d < NUM_DIAGS; d++) begin
                 swap_diag[d] <= swap_diag[d-1];
@@ -80,7 +81,6 @@ module systolic_array #(
                 ) pe_inst (
                     .clk_i           (clk_i),
                     .clk_compute     (clk_compute),
-                    .rst_n           (rst_n),
                     .act_unsigned    (act_unsigned),
                     .weight_unsigned (weight_unsigned),
                     .act_int4_en     (act_int4_en),
@@ -91,7 +91,7 @@ module systolic_array #(
                     .weight_shift_in (w_chain[r][c]),
                     .weight_shift_out(w_chain[r][c+1]),
                     .weight_shift_en (weight_shift_en[r]),
-                    .swap_weights    (swap_diag[r + c]) // Systolic per-PE swap trigger
+                    .swap_weights    (swap_diag[r + c] & swap_step_en) // Systolic per-PE swap trigger
                 );
             end
         end

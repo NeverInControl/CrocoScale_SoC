@@ -44,7 +44,6 @@ module tb_npu_flex_crossbar_stress;
     parameter int WEIGHT_WIDTH     = 8;
     parameter int PSUM_WIDTH       = 32;
     parameter int SCALE_WIDTH      = 16;
-    parameter int WEIGHT_SPLIT     = 8;
     parameter int TOTAL_PASSES     = 6;
     parameter int CIN              = 5;
     parameter int COUT             = 8;
@@ -571,7 +570,6 @@ module tb_npu_flex_crossbar_stress;
         .rst_efpga_connector_n_i (rst_n),
         .rst_efpga_fabric_n_i    (rst_n),
         .rst_efpga_slot_n_i      ({4{rst_n}}),
-        .rst_efpga_npu_n_i       (rst_n),
 
         // Global Manager Interface (from u_mgr_bridge M1 @ 0x1000_0000)
         .s_axil_mgr_awaddr       (axil_mgr_awaddr),

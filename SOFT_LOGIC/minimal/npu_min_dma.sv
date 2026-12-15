@@ -29,7 +29,6 @@ module npu_min_dma #(
     parameter int PSUM_WIDTH       = 32,
     parameter int AXI_ADDR_WIDTH   = 32,
     parameter int AXI_DATA_WIDTH   = 32,
-    parameter int WEIGHT_SPLIT     = 2,
 
     localparam int TOTAL_PIXELS    = (KERNEL_SIZE == 1) ? 256 : 324,
     localparam int NUM_ACT_BANKS   = ARRAY_HEIGHT,

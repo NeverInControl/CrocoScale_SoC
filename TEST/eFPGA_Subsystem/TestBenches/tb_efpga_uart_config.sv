@@ -131,10 +131,10 @@ module tb_efpga_uart_config;
         .slot_pmod_en_o               (slot_pmod_en),
         .slot_pmp_r_violation_i       (1'b0),
         .slot_pmp_w_violation_i       (1'b0),
-        .slot_wdog_cs_to_w_i          (1'b0), .slot_wdog_cs_to_r_i (1'b0), .slot_wdog_cs_pr_w_i (1'b0), .slot_wdog_cs_pr_r_i (1'b0),
-        .slot_wdog_dm_to_w_i          (1'b0), .slot_wdog_dm_to_r_i (1'b0), .slot_wdog_dm_pr_w_i (1'b0), .slot_wdog_dm_pr_r_i (1'b0),
-        .slot_wdog_cm_to_w_i          (1'b0), .slot_wdog_cm_to_r_i (1'b0), .slot_wdog_cm_pr_w_i (1'b0), .slot_wdog_cm_pr_r_i (1'b0),
-        .slot_wdog_ds_to_w_i          (1'b0), .slot_wdog_ds_to_r_i (1'b0), .slot_wdog_ds_pr_w_i (1'b0), .slot_wdog_ds_pr_r_i (1'b0),
+        .slot_wdog_dm_faults_i        (9'd0),
+        .slot_wdog_cs_faults_i        (6'd0),
+        .slot_wdog_cm_fault_i         (1'b0),
+        .slot_wdog_ds_fault_i         (1'b0),
         .pmp_g_en_o                   (pmp_g_en),
         .pmp_base_o                   (pmp_base),
         .pmp_limit_o                  (pmp_limit),
@@ -306,11 +306,16 @@ module tb_efpga_uart_config;
         // TEST 1: Cold-Reset Status & Software-Controlled Decoupler Independence
         // ---------------------------------------------------------------------
         axi_read(32'h0004, rdata);
+        if (rdata !== 32'h0000_0000) begin
+            $display("[FAIL] Reserved GLOBAL_CTRL (0x0004) expected 0x0, got 0x%08X", rdata);
+            errors++;
+        end
+        axi_read(32'h0010, rdata);
         if (rdata !== 32'h0000_0000 || efpga_cfg_led !== 1'b0) begin
-            $display("[FAIL] Cold-reset GLOBAL_CTRL expected 0x0, got 0x%08X (LED=%b)", rdata, efpga_cfg_led);
+            $display("[FAIL] Cold-reset CONFIG_STATUS expected 0x0, got 0x%08X (LED=%b)", rdata, efpga_cfg_led);
             errors++;
         end else begin
-            $display("[PASS] Cold-reset GLOBAL_CTRL=0x00000000 and CfgInProgressLED=0");
+            $display("[PASS] Cold-reset CONFIG_STATUS=0x00000000 and CfgInProgressLED=0");
         end
 
         // Explicitly recouple Slot 0 in software; verify active config does NOT force decoupler
@@ -328,17 +333,17 @@ module tb_efpga_uart_config;
         axi_write(32'h0008, be_to_le(32'h00AA_FF01));
         axi_write(32'h0008, be_to_le(32'hFAB0_FAB1)); // Sync word
 
-        // While synced in SYNC_HEADER, check GLOBAL_CTRL: AXI_CFG_IN_PROGRESS=1, FSM=2'd1, LED=1
-        axi_read(32'h0004, rdata);
+        // While synced in SYNC_HEADER, check CONFIG_STATUS (0x0010): AXI_CFG_IN_PROGRESS=1, FSM=2'd1, LED=1
+        axi_read(32'h0010, rdata);
         if (rdata[0] !== 1'b1 || rdata[1] !== 1'b0 || rdata[2] !== 1'b0 || rdata[6:5] !== 2'd1 || efpga_cfg_led !== 1'b1) begin
-            $display("[FAIL] Mid-AXI SYNC_HEADER GLOBAL_CTRL mismatch: 0x%08X LED=%b", rdata, efpga_cfg_led);
+            $display("[FAIL] Mid-AXI SYNC_HEADER CONFIG_STATUS mismatch: 0x%08X LED=%b", rdata, efpga_cfg_led);
             errors++;
         end
         if (decoupler_req[0] !== 1'b0 || decoupler_force[0] !== 1'b0) begin
             $display("[FAIL] Decoupler was unexpectedly auto-forced during AXI config!");
             errors++;
         end else begin
-            $display("[PASS] AXI SYNC_HEADER tracked (GLOBAL_CTRL=0x%02X, LED=1) with decoupler kept under SW control", rdata[7:0]);
+            $display("[PASS] AXI SYNC_HEADER tracked (CONFIG_STATUS=0x%02X, LED=1) with decoupler kept under SW control", rdata[7:0]);
         end
 
         // Write Frame Address + 4 Frame Words via CONFIG_DMA_WINDOW (0x10000+)
@@ -367,9 +372,9 @@ module tb_efpga_uart_config;
         end
         @(posedge clk);
 
-        axi_read(32'h0004, rdata);
+        axi_read(32'h0010, rdata);
         if (rdata[6:0] !== 7'b00_0_0_1_0_0 || efpga_cfg_led !== 1'b0) begin
-            $display("[FAIL] Post-AXI GLOBAL_CTRL expected 0x04 (AXI_CONFIGURED=1), got 0x%08X LED=%b", rdata, efpga_cfg_led);
+            $display("[FAIL] Post-AXI CONFIG_STATUS expected 0x04 (AXI_CONFIGURED=1), got 0x%08X LED=%b", rdata, efpga_cfg_led);
             errors++;
         end else if (captured_far !== 32'h0000_0012 ||
                      latched_frame[0] !== 32'hCAFE_0001 ||
@@ -399,7 +404,7 @@ module tb_efpga_uart_config;
         // Start an incomplete AXI session (missing desync); verify AXI_CONFIGURED stays 1 while FSM shows stuck state
         axi_write(32'h0008, be_to_le(32'hFAB0_FAB1));
         axi_write(32'h0008, be_to_le(32'h0000_0099));
-        axi_read(32'h0004, rdata);
+        axi_read(32'h0010, rdata);
         if (rdata[2] !== 1'b1 || rdata[0] !== 1'b1 || rdata[6:5] !== 2'd2) begin
             $display("[FAIL] Incomplete AXI session status mismatch: got 0x%08X", rdata);
             errors++;
@@ -451,9 +456,9 @@ module tb_efpga_uart_config;
             #(t_bit_fast * 60.0);
             repeat (10) @(posedge clk);
 
-            axi_read(32'h0004, rdata);
+            axi_read(32'h0010, rdata);
             if (rdata[6:0] !== 7'b00_1_1_1_0_0 || efpga_cfg_led !== 1'b0) begin
-                $display("[FAIL] Post-UART Binary GLOBAL_CTRL expected 0x1C (LAST=1, UART_CFGD=1, AXI_CFGD=1), got 0x%08X LED=%b",
+                $display("[FAIL] Post-UART Binary CONFIG_STATUS expected 0x1C (LAST=1, UART_CFGD=1, AXI_CFGD=1), got 0x%08X LED=%b",
                          rdata, efpga_cfg_led);
                 errors++;
             end else if (captured_far !== 32'h0000_0055 ||
@@ -463,21 +468,21 @@ module tb_efpga_uart_config;
                          captured_far, latched_frame[0], latched_frame[3]);
                 errors++;
             end else begin
-                $display("[PASS] Fractional 13.7-clk/bit Auto-Baud UART + 500-bit USB pause succeeded (GLOBAL_CTRL=0x1C)");
+                $display("[PASS] Fractional 13.7-clk/bit Auto-Baud UART + 500-bit USB pause succeeded (CONFIG_STATUS=0x1C)");
             end
         end
 
         // ---------------------------------------------------------------------
-        // TEST 5: Selective Clear via GLOBAL_CLR (0x0010) + 60x Slower Auto-Baud Re-Lock
+        // TEST 5: Selective Clear via CONFIG_CLR (0x0014) + 60x Slower Auto-Baud Re-Lock
         //         (8680 ns/bit = 868 clks/bit = 115,200 baud @ 100 MHz) in ASCII-HEX Mode!
         // ---------------------------------------------------------------------
-        axi_write(32'h0010, 32'h0000_0008); // Clear UART_CONFIGURED (bit 3) only
-        axi_read(32'h0004, rdata);
+        axi_write(32'h0014, 32'h0000_0008); // Clear UART_CONFIGURED (bit 3) only
+        axi_read(32'h0010, rdata);
         if (rdata[3] !== 1'b0 || rdata[2] !== 1'b1) begin
-            $display("[FAIL] GLOBAL_CLR[3] failed: expected UART_CFGD=0, AXI_CFGD=1, got 0x%08X", rdata);
+            $display("[FAIL] CONFIG_CLR[3] failed: expected UART_CFGD=0, AXI_CFGD=1, got 0x%08X", rdata);
             errors++;
         end else begin
-            $display("[PASS] GLOBAL_CLR (0x0010[3]): Selectively cleared UART_CONFIGURED while keeping AXI_CONFIGURED=1");
+            $display("[PASS] CONFIG_CLR (0x0014[3]): Selectively cleared UART_CONFIGURED while keeping AXI_CONFIGURED=1");
         end
 
         begin
@@ -501,12 +506,12 @@ module tb_efpga_uart_config;
             #(t_bit_115k * 50.0);
             repeat (10) @(posedge clk);
 
-            axi_read(32'h0004, rdata);
+            axi_read(32'h0010, rdata);
             if (rdata[3] !== 1'b1 || rdata[1] !== 1'b0 ||
                 captured_far !== 32'h0000_00AA ||
                 latched_frame[0] !== 32'h1234_5601 ||
                 latched_frame[3] !== 32'h1234_5604) begin
-                $display("[FAIL] 868-clk/bit ASCII-HEX Auto-Baud re-lock failed! GLOBAL_CTRL=0x%08X FAR=0x%08X F0=0x%08X",
+                $display("[FAIL] 868-clk/bit ASCII-HEX Auto-Baud re-lock failed! CONFIG_STATUS=0x%08X FAR=0x%08X F0=0x%08X",
                          rdata, captured_far, latched_frame[0]);
                 errors++;
             end else begin
@@ -515,28 +520,28 @@ module tb_efpga_uart_config;
         end
 
         // ---------------------------------------------------------------------
-        // TEST 6: Independent Fabric Reset & CONFIG_COUNT Clear via GLOBAL_CLR[7]
+        // TEST 6: Independent Fabric Reset & CONFIG_COUNT Clear via CONFIG_CLR[7]
         // ---------------------------------------------------------------------
         rst_fab_n = 1'b0; // Reset fabric only while efpga_manager stays awake!
         repeat (3) @(posedge clk);
         rst_fab_n = 1'b1;
         repeat (2) @(posedge clk);
 
-        axi_read(32'h0004, rdata);
+        axi_read(32'h0010, rdata);
         if (rdata !== 32'h0000_0000) begin
-            $display("[FAIL] Independent fabric reset did not clear configured flags! GLOBAL_CTRL=0x%08X", rdata);
+            $display("[FAIL] Independent fabric reset did not clear configured flags! CONFIG_STATUS=0x%08X", rdata);
             errors++;
         end else begin
             $display("[PASS] Independent fabric reset (rst_efpga_fabric_n) automatically cleared configured flags to 0");
         end
 
-        axi_write(32'h0010, 32'h0000_0080); // Clear CONFIG_COUNT (bit 7)
+        axi_write(32'h0014, 32'h0000_0080); // Clear CONFIG_COUNT (bit 7)
         axi_read(32'h000C, rdata);
         if (rdata !== 32'd0) begin
-            $display("[FAIL] GLOBAL_CLR[7] did not clear CONFIG_COUNT! Got %0d", rdata);
+            $display("[FAIL] CONFIG_CLR[7] did not clear CONFIG_COUNT! Got %0d", rdata);
             errors++;
         end else begin
-            $display("[PASS] GLOBAL_CLR (0x0010[7]): Cleared CONFIG_COUNT to 0");
+            $display("[PASS] CONFIG_CLR (0x0014[7]): Cleared CONFIG_COUNT to 0");
         end
 
         $display("=================================================================");

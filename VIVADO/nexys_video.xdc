@@ -22,7 +22,7 @@ set_property IOSTANDARD LVCMOS33 [get_ports uart0_txd_o]
 set_property PACKAGE_PIN V18 [get_ports uart0_rxd_i]
 set_property IOSTANDARD LVCMOS33 [get_ports uart0_rxd_i]
 
-## LEDs (gpio_o[7:0])
+## LEDs (LD0..LD6 = gpio_o[6:0], LD7 = efpga_cfg_led_o)
 set_property PACKAGE_PIN T14 [get_ports {gpio_o[0]}]
 set_property IOSTANDARD LVCMOS25 [get_ports {gpio_o[0]}]
 set_property PACKAGE_PIN T15 [get_ports {gpio_o[1]}]
@@ -37,8 +37,8 @@ set_property PACKAGE_PIN W16 [get_ports {gpio_o[5]}]
 set_property IOSTANDARD LVCMOS25 [get_ports {gpio_o[5]}]
 set_property PACKAGE_PIN W15 [get_ports {gpio_o[6]}]
 set_property IOSTANDARD LVCMOS25 [get_ports {gpio_o[6]}]
-set_property PACKAGE_PIN Y13 [get_ports {gpio_o[7]}]
-set_property IOSTANDARD LVCMOS25 [get_ports {gpio_o[7]}]
+set_property PACKAGE_PIN Y13 [get_ports efpga_cfg_led_o]
+set_property IOSTANDARD LVCMOS25 [get_ports efpga_cfg_led_o]
 
 ## Pmod Header JA (8-bit Bidirectional eFPGA Fabric I/O)
 set_property PACKAGE_PIN AB22 [get_ports {ja[0]}]
@@ -58,37 +58,13 @@ set_property IOSTANDARD LVCMOS33 [get_ports {ja[6]}]
 set_property PACKAGE_PIN AA18 [get_ports {ja[7]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {ja[7]}]
 
-## Pmod Header JB (eFPGA UART Configuration: Rx input on jb[0], Config-Active LED output on jb[1])
-set_property PACKAGE_PIN V8 [get_ports {jb[0]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[0]}]
-set_property PULLUP true [get_ports {jb[0]}]
+## Pmod Header JB (Pin 1: eFPGA Auto-Baud UART Config Rx; Pin 10: spare gpio_o[7])
+set_property PACKAGE_PIN V8 [get_ports efpga_cfg_rx_i]
+set_property IOSTANDARD LVCMOS33 [get_ports efpga_cfg_rx_i]
+set_property PULLUP true [get_ports efpga_cfg_rx_i]
 
-set_property PACKAGE_PIN V9 [get_ports {jb[1]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[1]}]
-
-set_property PACKAGE_PIN W7 [get_ports {jb[2]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[2]}]
-set_property PULLDOWN true [get_ports {jb[2]}]
-
-set_property PACKAGE_PIN V7 [get_ports {jb[3]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[3]}]
-set_property PULLDOWN true [get_ports {jb[3]}]
-
-set_property PACKAGE_PIN Y7 [get_ports {jb[4]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[4]}]
-set_property PULLDOWN true [get_ports {jb[4]}]
-
-set_property PACKAGE_PIN Y8 [get_ports {jb[5]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[5]}]
-set_property PULLDOWN true [get_ports {jb[5]}]
-
-set_property PACKAGE_PIN W9 [get_ports {jb[6]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[6]}]
-set_property PULLDOWN true [get_ports {jb[6]}]
-
-set_property PACKAGE_PIN Y9 [get_ports {jb[7]}]
-set_property IOSTANDARD LVCMOS33 [get_ports {jb[7]}]
-set_property PULLDOWN true [get_ports {jb[7]}]
+set_property PACKAGE_PIN Y9 [get_ports {gpio_o[7]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio_o[7]}]
 
 ## Configuration options for Nexys Video
 set_property CONFIG_VOLTAGE 3.3 [current_design]

@@ -24,6 +24,6 @@ CrocoScale SoC uses a **100% Filelist-Driven Target Architecture** with **zero p
 * **`act_buffer/`**:
   - `act_bank_container.v`: `(* blackbox *)` 1-to-1 drop-in stub for the hardened activation memory bank container macro (`act_bank_container`). Place hardened `act_bank_container.{gds,lef,lib}` files here.
 * **`psum_requant/`**:
-  - `psum_requant_container.v`: `(* blackbox *)` 1-to-1 drop-in stub for the hardened partial sum accumulator & requantizer container macro (`psum_requant_container`). Place hardened `psum_requant_container.{gds,lef,lib}` files here.
+  - `psum_requant_container.v`: `(* blackbox *)` 1-to-1 drop-in stub for the hardened pure dual-bank partial sum SRAM container macro (`psum_requant_container`, 2× `512×32` SRAMs; requantizer and packed LUT logic live in `compute_core_top`). Place hardened `psum_requant_container.{gds,lef,lib}` files here.
 * **`FABulous/`**:
   - `eFPGA_top.v`: `(* blackbox *)` 1-to-1 drop-in stub for the hardened FABulous soft-fabric core (`eFPGA_top`). Place hardened `eFPGA_top.{gds,lef,lib}` files here.

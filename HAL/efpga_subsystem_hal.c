@@ -1,4 +1,4 @@
-#include "efpga_subsystem_hal.h"
+erlooke#include "efpga_subsystem_hal.h"
 
 uint32_t efpga_subsystem_init(uintptr_t mgr_base) {
     if (mgr_base == 0) {
@@ -95,7 +95,7 @@ int efpga_subsystem_get_capabilities(uintptr_t mgr_base, efpga_subsystem_capabil
                           EFPGA_SLOT_CTRL_WDOG_CS_EN | EFPGA_SLOT_CTRL_WDOG_DS_EN |
                           EFPGA_SLOT_CTRL_WDOG_CM_EN;
 
-    /* Write probe mask while decoupled so write-locked WB bridge enables can be probed */
+    /* Write probe mask while decoupled so write-locked SLOT_CTRL bits can be probed */
     dev->SLOT_CTRL = orig_val | probe_mask;
     uint32_t probed = dev->SLOT_CTRL;
     dev->SLOT_CTRL = orig_val;
@@ -168,7 +168,7 @@ int efpga_subsystem_load_bitstream(uintptr_t mgr_base, const uint8_t *bitstream_
 
     /* Wait for final 2-cycle LongFrameStrobe latch pulse to finish before recoupling */
     for (uint32_t spin = 0; spin < 64U; spin++) {
-        if ((dev->GLOBAL_CTRL & EFPGA_GLOBAL_CTRL_AXI_CFG_IN_PROGRESS) == 0U) {
+        if ((dev->CONFIG_STATUS & EFPGA_CONFIG_STATUS_AXI_IN_PROGRESS) == 0U) {
             break;
         }
     }
@@ -228,7 +228,7 @@ int efpga_subsystem_load_fragments(uintptr_t mgr_base,
     }
 
     for (uint32_t spin = 0; spin < 64U; spin++) {
-        if ((dev->GLOBAL_CTRL & EFPGA_GLOBAL_CTRL_AXI_CFG_IN_PROGRESS) == 0U) {
+        if ((dev->CONFIG_STATUS & EFPGA_CONFIG_STATUS_AXI_IN_PROGRESS) == 0U) {
             break;
         }
     }
@@ -251,6 +251,7 @@ int efpga_subsystem_get_slot_state(uintptr_t mgr_base, efpga_subsystem_slot_stat
     state->dma_active      = (status & EFPGA_SLOT_STATUS_DMA_ACT) != 0;
     state->pmp_read_fault  = (status & EFPGA_SLOT_STATUS_PMP_R_FAULT) != 0;
     state->pmp_write_fault = (status & EFPGA_SLOT_STATUS_PMP_W_FAULT) != 0;
+    state->wdog_faults     = (uint16_t)(status >> 16);
     state->wdog_fault      = (status & EFPGA_SLOT_STATUS_WDOG_ALL_MASK) != 0;
 
     return 0;
@@ -264,9 +265,9 @@ void efpga_subsystem_clear_faults(uintptr_t mgr_base,
 
     mmio_efpga_manager_t *dev = EFPGA_MGR(mgr_base);
     uint32_t clr_mask = 0;
-    if (clear_pmp_r) clr_mask |= (1U << 8);
-    if (clear_pmp_w) clr_mask |= (1U << 9);
-    if (clear_wdog)  clr_mask |= (0x1FU << 16);
+    if (clear_pmp_r) clr_mask |= EFPGA_SLOT_STATUS_PMP_R_FAULT;
+    if (clear_pmp_w) clr_mask |= EFPGA_SLOT_STATUS_PMP_W_FAULT;
+    if (clear_wdog)  clr_mask |= EFPGA_SLOT_STATUS_WDOG_ALL_MASK;
 
     dev->FAULT_CLEAR = clr_mask;
 }
@@ -321,6 +322,9 @@ int efpga_subsystem_set_dma_prot(uintptr_t mgr_base, uint8_t awprot, uint8_t arp
         return -1;
     }
     mmio_efpga_manager_t *dev = EFPGA_MGR(mgr_base);
+    if (!(dev->SLOT_STATUS & EFPGA_SLOT_STATUS_IS_DECOUPLED)) {
+        return -2;
+    }
     uint32_t ctrl = dev->SLOT_CTRL;
     ctrl &= ~(EFPGA_SLOT_CTRL_AWPROT_MASK | EFPGA_SLOT_CTRL_ARPROT_MASK);
     ctrl |= (((uint32_t)(awprot & 0x7)) << EFPGA_SLOT_CTRL_AWPROT_SHIFT);
@@ -350,12 +354,12 @@ void efpga_subsystem_clear_config_status(uintptr_t mgr_base,
 
     mmio_efpga_manager_t *dev = EFPGA_MGR(mgr_base);
     uint32_t clr_mask = 0U;
-    if (clear_axi_configured)  clr_mask |= EFPGA_GLOBAL_CLR_AXI_CONFIGURED;
-    if (clear_uart_configured) clr_mask |= EFPGA_GLOBAL_CLR_UART_CONFIGURED;
-    if (clear_config_count)    clr_mask |= EFPGA_GLOBAL_CLR_CONFIG_COUNT;
+    if (clear_axi_configured)  clr_mask |= EFPGA_CONFIG_CLR_AXI_CONFIGURED;
+    if (clear_uart_configured) clr_mask |= EFPGA_CONFIG_CLR_UART_CONFIGURED;
+    if (clear_config_count)    clr_mask |= EFPGA_CONFIG_CLR_CONFIG_COUNT;
 
     if (clr_mask != 0U) {
-        dev->GLOBAL_CLR = clr_mask;
+        dev->CONFIG_CLR = clr_mask;
     }
 }
 

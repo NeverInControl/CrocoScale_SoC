@@ -11,7 +11,6 @@ module quant_shift_chain #(
     localparam int QUANT_CFG_WIDTH = SCALE_WIDTH + SHIFT_WIDTH + ACTIVATION_WIDTH
 )(
     input  wire                                               clk_i,
-    input  wire                                               rst_n,
 
     input  wire        [QUANT_CFG_WIDTH-1:0]                  quant_shift_in,
     input  wire                                               quant_shift_en,
@@ -21,12 +20,8 @@ module quant_shift_chain #(
 
     reg [QUANT_CFG_WIDTH-1:0] quant_cfg_chain [0:ARRAY_WIDTH-1];
 
-    always_ff @(posedge clk_i or negedge rst_n) begin
-        if (!rst_n) begin
-            for (int i = 0; i < ARRAY_WIDTH; i++) begin
-                quant_cfg_chain[i] <= '0;
-            end
-        end else if (quant_shift_en) begin
+    always_ff @(posedge clk_i) begin
+        if (quant_shift_en) begin
             quant_cfg_chain[0] <= quant_shift_in;
             for (int i = 1; i < ARRAY_WIDTH; i++) begin
                 quant_cfg_chain[i] <= quant_cfg_chain[i-1];

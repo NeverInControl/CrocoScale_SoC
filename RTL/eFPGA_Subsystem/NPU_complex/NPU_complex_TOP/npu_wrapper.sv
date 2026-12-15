@@ -6,13 +6,13 @@ module npu_wrapper #(
     parameter int TILE_SIZE         = 16,
     parameter int ACT_HALO_PAD      = 2,
     parameter int PSUM_WORDS        = 512,
-    parameter int ACT_WORDS         = 1024,
+    parameter bit ACT_DUAL_PORT     = 1'b1,
+    parameter int ACT_WORDS         = ACT_DUAL_PORT ? 512 : 1024,
     parameter int ACTIVATION_WIDTH  = 8,
     parameter int WEIGHT_WIDTH      = 8,
     parameter int PSUM_WIDTH        = 32,
     parameter int SCALE_WIDTH       = 16,
     parameter bit ENABLE_INT4_MAC   = 1'b1,
-    parameter bit ACT_DUAL_PORT     = 1'b0,
     parameter int USE_LADDER_CLOCKS = target_config_pkg::TARGET_USE_LADDER_CLOCKS,
 
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS),
@@ -26,7 +26,6 @@ module npu_wrapper #(
 )(
     input  wire                                                          clk_i,
     input  wire        [NUM_ACT_BANKS-1:0]                               act_clk_i,
-    input  wire                                                          rst_n,
     input  wire                                                          array_en,
     input  wire                                                          psum_systolic_en,
     input  wire                                                          psum_lut_en,
@@ -50,17 +49,20 @@ module npu_wrapper #(
 
     input  wire        [PSUM_ADDR_WIDTH-1:0]                             psum_A_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                 psum_A_we,
+    input  wire                                                          psum_A_re,
     input  wire signed [PSUM_WIDTH-1:0]                                  psum_A_wdata,
     input  wire        [BANK_SEL_WIDTH-1:0]                              psum_A_read_bank_sel,
     output wire signed [PSUM_WIDTH-1:0]                                  psum_A_rdata,
 
     input  wire        [PSUM_ADDR_WIDTH-1:0]                             psum_B_addr,
     input  wire        [ARRAY_WIDTH-1:0]                                 psum_B_we,
+    input  wire                                                          psum_B_re,
     input  wire signed [PSUM_WIDTH-1:0]                                  psum_B_wdata,
     input  wire        [BANK_SEL_WIDTH-1:0]                              psum_B_read_bank_sel,
     output wire signed [PSUM_WIDTH-1:0]                                  psum_B_rdata,
 
     input  wire        [NUM_ACT_BANKS-1:0]                               ext_act_sram_we,
+    input  wire        [NUM_ACT_BANKS-1:0]                               ext_act_sram_re,
     input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_addr,
     input  wire        [NUM_ACT_BANKS-1:0][ACT_ADDR_WIDTH-1:0]           ext_act_sram_waddr,
     input  wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0]         ext_act_sram_wdata,
@@ -69,21 +71,20 @@ module npu_wrapper #(
 
     wire        [ARRAY_WIDTH-1:0][PSUM_ADDR_WIDTH-1:0] psum_A_sram_addr;
     wire        [ARRAY_WIDTH-1:0]                      psum_A_sram_we;
+    wire        [ARRAY_WIDTH-1:0]                      psum_A_sram_re;
     wire signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]      psum_A_sram_wdata;
     wire signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]      psum_A_sram_rdata;
 
     wire        [ARRAY_WIDTH-1:0][PSUM_ADDR_WIDTH-1:0] psum_B_sram_addr;
     wire        [ARRAY_WIDTH-1:0]                      psum_B_sram_we;
+    wire        [ARRAY_WIDTH-1:0]                      psum_B_sram_re;
     wire signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]      psum_B_sram_wdata;
     wire signed [ARRAY_WIDTH-1:0][PSUM_WIDTH-1:0]      psum_B_sram_rdata;
-
-    wire        [ARRAY_WIDTH-1:0][QUANT_CFG_WIDTH-1:0] quant_cfg;
 
     wire signed [NUM_ACT_BANKS-1:0][ACTIVATION_WIDTH-1:0] act_rdata_core;
     wire signed [ARRAY_HEIGHT-1:0][WEIGHT_WIDTH-1:0]      weight_shift_in_core;
     wire        [ARRAY_HEIGHT-1:0]                        weight_shift_en_core;
     wire        [ARRAY_HEIGHT-1:0][XBAR_SEL_WIDTH-1:0]    crossbar_sel_core;
-    wire signed [ARRAY_WIDTH-1:0][ACTIVATION_WIDTH-1:0]   requant_out_act;
 
     wire [NUM_ACT_BANKS-1:0]                              effective_act_clk;
     wire                                                  act_forwarded_core_clk;
@@ -109,6 +110,7 @@ module npu_wrapper #(
     ) act_buffer_stage (
         .act_clk_i           (effective_act_clk),
         .ext_act_sram_we     (ext_act_sram_we),
+        .ext_act_sram_re     (ext_act_sram_re),
         .ext_act_sram_addr   (ext_act_sram_addr),
         .ext_act_sram_waddr  (ext_act_sram_waddr),
         .ext_act_sram_wdata  (ext_act_sram_wdata),
@@ -139,9 +141,9 @@ module npu_wrapper #(
         .ENABLE_INT4_MAC (ENABLE_INT4_MAC)
     ) npu_compute_core (
         .clk_i               (npu_clk_core),
-        .rst_n               (rst_n),
         .array_en            (array_en),
         .psum_systolic_en    (psum_systolic_en),
+        .psum_lut_en         (psum_lut_en),
         .act_unsigned        (act_unsigned),
         .weight_unsigned     (weight_unsigned),
         .act_int4_en         (act_int4_en),
@@ -157,47 +159,45 @@ module npu_wrapper #(
         .psum_rdata_mode     (psum_rdata_mode),
         .psum_A_addr         (psum_A_addr),
         .psum_A_we           (psum_A_we),
+        .psum_A_re           (psum_A_re),
         .psum_A_wdata        (psum_A_wdata),
         .psum_A_read_bank_sel(psum_A_read_bank_sel),
         .psum_A_rdata        (psum_A_rdata),
         .psum_B_addr         (psum_B_addr),
         .psum_B_we           (psum_B_we),
+        .psum_B_re           (psum_B_re),
         .psum_B_wdata        (psum_B_wdata),
         .psum_B_read_bank_sel(psum_B_read_bank_sel),
         .psum_B_rdata        (psum_B_rdata),
         .act_sram_rdata      (act_rdata_core),
         .psum_A_sram_addr    (psum_A_sram_addr),
         .psum_A_sram_we      (psum_A_sram_we),
+        .psum_A_sram_re      (psum_A_sram_re),
         .psum_A_sram_wdata   (psum_A_sram_wdata),
         .psum_A_sram_rdata   (psum_A_sram_rdata),
         .psum_B_sram_addr    (psum_B_sram_addr),
         .psum_B_sram_we      (psum_B_sram_we),
+        .psum_B_sram_re      (psum_B_sram_re),
         .psum_B_sram_wdata   (psum_B_sram_wdata),
-        .psum_B_sram_rdata   (psum_B_sram_rdata),
-        .quant_cfg_out       (quant_cfg),
-        .requant_out_act     (requant_out_act)
+        .psum_B_sram_rdata   (psum_B_sram_rdata)
     );
 
     psum_requant_top #(
-        .ARRAY_WIDTH     (ARRAY_WIDTH),
-        .PSUM_WIDTH      (PSUM_WIDTH),
-        .PSUM_WORDS      (PSUM_WORDS),
-        .SCALE_WIDTH     (SCALE_WIDTH),
-        .ACTIVATION_WIDTH(ACTIVATION_WIDTH)
+        .ARRAY_WIDTH(ARRAY_WIDTH),
+        .PSUM_WIDTH (PSUM_WIDTH),
+        .PSUM_WORDS (PSUM_WORDS)
     ) psum_requant_stage (
         .clk_i       (npu_clk_core),
-        .rst_n       (rst_n),
-        .psum_lut_en (psum_lut_en),
         .bank_A_addr (psum_A_sram_addr),
         .bank_A_we   (psum_A_sram_we),
+        .bank_A_re   (psum_A_sram_re),
         .bank_A_wdata(psum_A_sram_wdata),
         .bank_A_rdata(psum_A_sram_rdata),
         .bank_B_addr (psum_B_sram_addr),
         .bank_B_we   (psum_B_sram_we),
+        .bank_B_re   (psum_B_sram_re),
         .bank_B_wdata(psum_B_sram_wdata),
-        .bank_B_rdata(psum_B_sram_rdata),
-        .quant_cfg   (quant_cfg),
-        .out_act     (requant_out_act)
+        .bank_B_rdata(psum_B_sram_rdata)
     );
 
 endmodule

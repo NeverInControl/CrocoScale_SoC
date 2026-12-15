@@ -15,7 +15,7 @@ module tb_npu_whole_net;
     parameter int SCALE_WIDTH      = 16;
 
     localparam int PSUM_WORDS       = 512;
-    localparam int ACT_WORDS        = 1024;
+    localparam int ACT_WORDS        = 512;
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS);
     localparam int ACT_ADDR_WIDTH   = $clog2(ACT_WORDS);
     localparam int NUM_ACT_BANKS    = ARRAY_HEIGHT;
@@ -99,18 +99,18 @@ module tb_npu_whole_net;
         .ACT_HALO_PAD(ACT_HALO_PAD), .ACTIVATION_WIDTH(ACTIVATION_WIDTH), .WEIGHT_WIDTH(WEIGHT_WIDTH),
         .PSUM_WIDTH(PSUM_WIDTH), .SCALE_WIDTH(SCALE_WIDTH)
     ) dut (
-        .clk_i(clk_i), .act_clk_i({NUM_ACT_BANKS{clk_i}}), .rst_n(rst_n), .array_en(array_en), .psum_systolic_en(psum_systolic_en),
+        .clk_i(clk_i), .act_clk_i({NUM_ACT_BANKS{clk_i}}), .array_en(array_en), .psum_systolic_en(psum_systolic_en),
         .psum_lut_en(psum_lut_en), .act_unsigned(1'b0), .weight_unsigned(1'b0), .act_int4_en(1'b0), .psum_in_shift(2'b00),
         .psum_rdata_mode(psum_rdata_mode),
         .crossbar_sel(crossbar_sel), .weight_shift_in(weight_shift_in),
         .weight_shift_en(weight_shift_en), .swap_weights(swap_weights), .quant_shift_in(quant_shift_in),
         .quant_shift_en(quant_shift_en),
         .psum_skew_en(psum_skew_en), .compute_bank_swap(compute_bank_swap),
-        .psum_A_addr(psum_A_addr), .psum_A_we(psum_A_we), .psum_A_wdata(psum_A_wdata),
+        .psum_A_addr(psum_A_addr), .psum_A_we(psum_A_we), .psum_A_re(1'b1), .psum_A_wdata(psum_A_wdata),
         .psum_A_read_bank_sel(psum_A_read_bank_sel), .psum_A_rdata(psum_A_rdata),
-        .psum_B_addr(psum_B_addr), .psum_B_we(psum_B_we), .psum_B_wdata(psum_B_wdata),
+        .psum_B_addr(psum_B_addr), .psum_B_we(psum_B_we), .psum_B_re(1'b1), .psum_B_wdata(psum_B_wdata),
         .psum_B_read_bank_sel(psum_B_read_bank_sel), .psum_B_rdata(psum_B_rdata),
-        .ext_act_sram_we(ext_act_sram_we), .ext_act_sram_addr(ext_act_sram_addr), .ext_act_sram_waddr('0),
+        .ext_act_sram_we(ext_act_sram_we), .ext_act_sram_re({NUM_ACT_BANKS{1'b1}}), .ext_act_sram_addr(ext_act_sram_addr), .ext_act_sram_waddr(ext_act_sram_addr),
         .ext_act_sram_wdata(ext_act_sram_wdata), .act_sram_rdata(act_sram_rdata)
     );
 
@@ -339,7 +339,7 @@ module tb_npu_whole_net;
                     @(negedge clk_i); ext_act_sram_we = '0; swap_weights = 0;
 
                     for (int p_idx = 0; p_idx < total_passes; p_idx++) begin
-                        int pass_len = (p_idx == total_passes - 1) ? (256 + 17) : (256 + 9);
+                        int pass_len = (p_idx == total_passes - 1) ? (256 + 16) : (256 + 9);
                         dma_ch = dma_sched[p_idx];
                         for (int b = 0; b < 6; b++) dma_ptr[b] = 0;
                         swap_val = (total_passes % 2 == 0) ? ((p_idx % 2 == 0) ? 1'b0 : 1'b1) : ((p_idx % 2 == 0) ? 1'b1 : 1'b0);
@@ -390,22 +390,21 @@ module tb_npu_whole_net;
                             ext_act_sram_we[6] = 1'b0;
                             ext_act_sram_we[7] = 1'b0;
 
-                            if (p_idx > 0 && k == 0) begin
-                                weight_shift_en = '0; swap_weights = 1'b1;
-                            end else if (p_idx + 1 < total_passes && k >= 32 && k < 40) begin
+                            if (p_idx + 1 < total_passes && k >= 32 && k < 40) begin
                                 weight_shift_en = {ARRAY_HEIGHT{1'b1}};
                                 for (int r = 0; r < 8; r++) weight_shift_in[r] = next_w_slice[r][7 - (k - 32)];
                                 swap_weights = 1'b0;
+                            end else if (p_idx + 1 < total_passes && k == pass_len - 1) begin
+                                weight_shift_en = '0; swap_weights = 1'b1;
                             end else begin
                                 weight_shift_en = '0; swap_weights = 1'b0;
                             end
 
-                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
+                            psum_A_addr = hold_bias ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
                             psum_A_we   = '0;
-                            psum_B_addr = (p_idx > 0 && k == 0) ? (PSUM_ADDR_WIDTH)'(255)
-                                        : ((k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0);
+                            psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
                             for (int c = 0; c < 8; c++) begin
-                                psum_B_we[c] = ((p_idx > 0 && k <= c) || (k >= (10 + c) && (k - (10 + c)) < 256));
+                                psum_B_we[c] = ((p_idx > 0 && k < c) || (k >= (9 + c) && (k - (9 + c)) < 256));
                             end
                         end
                     end
@@ -435,8 +434,10 @@ module tb_npu_whole_net;
                     end else begin
                         psum_rdata_mode = 2'b00;
                         psum_B_we = 8'hFF;
-                        for (int a = 0; a < 256; a++) begin
-                            @(negedge clk_i); psum_B_addr = (PSUM_ADDR_WIDTH)'(a); psum_B_wdata = {24'd0, lut_silu[a]};
+                        for (int w = 0; w < 64; w++) begin
+                            @(negedge clk_i);
+                            psum_B_addr  = (PSUM_ADDR_WIDTH)'((PSUM_WORDS - 64) + w);
+                            psum_B_wdata = {lut_silu[w*4 + 3], lut_silu[w*4 + 2], lut_silu[w*4 + 1], lut_silu[w*4 + 0]};
                         end
                         @(negedge clk_i); psum_B_we = '0; psum_lut_en = 1; psum_rdata_mode = 2'b11;
                         for (int m = 0; m < 256 + 4; m++) begin
@@ -562,7 +563,7 @@ module tb_npu_whole_net;
                         @(negedge clk_i); ext_act_sram_we = '0; swap_weights = 0;
 
                         // 3. Isolated Systolic Compute (Zero Stale Accumulator Overwrite)
-                        for (int k = 0; k < 256 + 17; k++) begin
+                        for (int k = 0; k < 256 + 16; k++) begin
                             @(negedge clk_i);
                             if (k == 0) begin
                                 array_en = 1; psum_systolic_en = 1; psum_skew_en = 1; compute_bank_swap = swap_val;
@@ -572,11 +573,11 @@ module tb_npu_whole_net;
                                 ext_act_sram_addr[r] = (k >= r && (k - r) < 256) ? (ACT_ADDR_WIDTH)'(k - r) : '0;
                             end
 
-                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
+                            psum_A_addr = hold_bias ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
+                            psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
                             psum_A_we   = '0;
                             for (int c = 0; c < 8; c++) begin
-                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
+                                psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256);
                             end
                         end
                         @(negedge clk_i); array_en = 0; psum_systolic_en = 0; psum_skew_en = 0; psum_A_we = '0; psum_B_we = '0;
@@ -688,7 +689,7 @@ module tb_npu_whole_net;
                     // Compute Passes
                     for (int p = 0; p < total_cin_passes; p++) begin
                         int next_p         = p + 1;
-                        int pass_len       = 256 + 17;
+                        int pass_len       = 256 + 16;
                         int cur_bank_base  = (p % 2 == 0) ? 0 : 4;
                         int next_bank_base = (p % 2 == 0) ? 4 : 0;
                         swap_val  = (total_cin_passes % 2 == 0) ? ((p % 2 == 0) ? 1'b0 : 1'b1) : ((p % 2 == 0) ? 1'b1 : 1'b0);
@@ -735,23 +736,23 @@ module tb_npu_whole_net;
                                 for (int b = 0; b < 4; b++) ext_act_sram_we[next_bank_base + b] = 1'b0;
                             end
 
-                            if (p > 0 && k == 0) begin
-                                weight_shift_en = '0;
-                                swap_weights    = 1'b1;
-                            end else if (next_p < total_cin_passes && k >= 32 && k < 40) begin
+                            if (next_p < total_cin_passes && k >= 32 && k < 40) begin
                                 weight_shift_en = {ARRAY_HEIGHT{1'b1}};
                                 for (int r = 0; r < 8; r++) weight_shift_in[r] = next_w_slice[r][7 - (k - 32)];
                                 swap_weights    = 1'b0;
+                            end else if (next_p < total_cin_passes && k == pass_len - 1) begin
+                                weight_shift_en = '0;
+                                swap_weights    = 1'b1;
                             end else begin
                                 weight_shift_en = '0;
                                 swap_weights    = 1'b0;
                             end
 
-                            psum_A_addr = hold_bias ? '0 : ((k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0);
-                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
+                            psum_A_addr = hold_bias ? '0 : ((k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0);
+                            psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
                             psum_A_we   = '0;
                             for (int c = 0; c < 8; c++) begin
-                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256);
+                                psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256);
                             end
                         end
                     end

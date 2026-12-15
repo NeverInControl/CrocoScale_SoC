@@ -113,19 +113,22 @@ module tb_npu_minimal_functional;
 
     wire  [8:0]  npu_psum_A_addr;
     wire  [7:0]  npu_psum_A_we;
+    wire         npu_psum_A_re;
     wire signed [31:0] npu_psum_A_wdata;
     wire  [2:0]  npu_psum_A_read_bank_sel;
     wire signed [31:0] npu_psum_A_rdata;
 
     wire  [8:0]  npu_psum_B_addr;
     wire  [7:0]  npu_psum_B_we;
+    wire         npu_psum_B_re;
     wire signed [31:0] npu_psum_B_wdata;
     wire  [2:0]  npu_psum_B_read_bank_sel;
     wire signed [31:0] npu_psum_B_rdata;
 
     wire  [7:0]  npu_ext_act_sram_we;
-    wire  [7:0][9:0] npu_ext_act_sram_addr;
-    wire  [7:0][9:0] npu_ext_act_sram_waddr;
+    wire  [7:0]  npu_ext_act_sram_re;
+    wire  [7:0][8:0] npu_ext_act_sram_addr;
+    wire  [7:0][8:0] npu_ext_act_sram_waddr;
     wire signed [7:0][7:0] npu_ext_act_sram_wdata;
     wire signed [7:0][7:0] npu_act_sram_rdata;
 
@@ -208,7 +211,6 @@ module tb_npu_minimal_functional;
     ) npu_wrapper_inst (
         .clk_i              (clk),
         .act_clk_i          (npu_act_clk),
-        .rst_n              (rst_n),
 
         .array_en           (npu_array_en),
         .psum_systolic_en   (npu_psum_systolic_en),
@@ -232,17 +234,20 @@ module tb_npu_minimal_functional;
 
         .psum_A_addr        (npu_psum_A_addr),
         .psum_A_we          (npu_psum_A_we),
+        .psum_A_re          (npu_psum_A_re),
         .psum_A_wdata       (npu_psum_A_wdata),
         .psum_A_read_bank_sel(npu_psum_A_read_bank_sel),
         .psum_A_rdata       (npu_psum_A_rdata),
 
         .psum_B_addr        (npu_psum_B_addr),
         .psum_B_we          (npu_psum_B_we),
+        .psum_B_re          (npu_psum_B_re),
         .psum_B_wdata       (npu_psum_B_wdata),
         .psum_B_read_bank_sel(npu_psum_B_read_bank_sel),
         .psum_B_rdata       (npu_psum_B_rdata),
 
         .ext_act_sram_we    (npu_ext_act_sram_we),
+        .ext_act_sram_re    (npu_ext_act_sram_re),
         .ext_act_sram_addr  (npu_ext_act_sram_addr),
         .ext_act_sram_waddr (npu_ext_act_sram_waddr),
         .ext_act_sram_wdata (npu_ext_act_sram_wdata),
@@ -315,18 +320,11 @@ module tb_npu_minimal_functional;
     wire signed [31:0]        fab_psum_B_rdata;
     wire [7:0]                fab_ext_act_sram_we;
     wire [7:0][8:0]           fab_ext_act_sram_addr;
-    logic [7:0][9:0]          fab_ext_act_sram_addr_ext;
     wire signed [7:0][7:0]    fab_ext_act_sram_wdata;
     wire signed [7:0][7:0]    fab_act_sram_rdata;
     wire signed [7:0][7:0]    fab_out_act = '0;
     wire [3:0]                fab_slot_soft_rst_n;
     wire [3:0]                fab_usr_irq;
-
-    always_comb begin
-        for (int r = 0; r < 8; r++) begin
-            fab_ext_act_sram_addr_ext[r] = {1'b0, fab_ext_act_sram_addr[r]};
-        end
-    end
 
     // =========================================================================
     // Perimeter BEL Boundary Test Harness
@@ -339,7 +337,7 @@ module tb_npu_minimal_functional;
         .PSUM_WIDTH      (32),
 
         .CFG_AXI_M       (12'hF3E),
-        .CFG_SLICE       ({9'h01E, 9'h01A, 9'h016, 9'h012, 9'h00E, 9'h00A, 9'h006, 9'h002}),
+        .CFG_SLICE       ({11'h01E, 11'h01A, 11'h016, 11'h012, 11'h00E, 11'h00A, 11'h006, 11'h002}),
         .CFG_NPU_CTRL    (12'h000),
         .CFG_DEBUG       (24'h00_0004)
     ) harness_inst (
@@ -424,17 +422,20 @@ module tb_npu_minimal_functional;
         .npu_weight_shift_in     (npu_weight_shift_in),
         .npu_weight_shift_en     (npu_weight_shift_en),
         .npu_ext_act_sram_we     (npu_ext_act_sram_we),
+        .npu_ext_act_sram_re     (npu_ext_act_sram_re),
         .npu_ext_act_sram_addr   (npu_ext_act_sram_addr),
         .npu_ext_act_sram_waddr  (npu_ext_act_sram_waddr),
         .npu_ext_act_sram_wdata  (npu_ext_act_sram_wdata),
         .npu_act_sram_rdata      (npu_act_sram_rdata),
         .npu_psum_A_addr         (npu_psum_A_addr),
         .npu_psum_A_we           (npu_psum_A_we),
+        .npu_psum_A_re           (npu_psum_A_re),
         .npu_psum_A_wdata        (npu_psum_A_wdata),
         .npu_psum_A_read_bank_sel(npu_psum_A_read_bank_sel),
         .npu_psum_A_rdata        (npu_psum_A_rdata),
         .npu_psum_B_addr         (npu_psum_B_addr),
         .npu_psum_B_we           (npu_psum_B_we),
+        .npu_psum_B_re           (npu_psum_B_re),
         .npu_psum_B_wdata        (npu_psum_B_wdata),
         .npu_psum_B_read_bank_sel(npu_psum_B_read_bank_sel),
         .npu_psum_B_rdata        (npu_psum_B_rdata),
@@ -512,17 +513,20 @@ module tb_npu_minimal_functional;
         .fab_weight_shift_in     (fab_weight_shift_in),
         .fab_weight_shift_en     (fab_weight_shift_en),
         .fab_ext_act_sram_we     (fab_ext_act_sram_we),
-        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr_ext),
-        .fab_ext_act_sram_waddr  ('0),
+        .fab_ext_act_sram_re     (8'hFF),
+        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr),
+        .fab_ext_act_sram_waddr  (fab_ext_act_sram_addr),
         .fab_ext_act_sram_wdata  (fab_ext_act_sram_wdata),
         .fab_act_sram_rdata      (fab_act_sram_rdata),
         .fab_psum_A_addr         ({1'b0, fab_psum_A_addr}),
         .fab_psum_A_we           (fab_psum_A_we),
+        .fab_psum_A_re           (1'b1),
         .fab_psum_A_wdata        (fab_psum_A_wdata),
         .fab_psum_A_read_bank_sel(fab_psum_A_read_bank_sel),
         .fab_psum_A_rdata        (fab_psum_A_rdata),
         .fab_psum_B_addr         ({1'b0, fab_psum_B_addr}),
         .fab_psum_B_we           (fab_psum_B_we),
+        .fab_psum_B_re           (1'b1),
         .fab_psum_B_wdata        (fab_psum_B_wdata),
         .fab_psum_B_read_bank_sel(fab_psum_B_read_bank_sel),
         .fab_psum_B_rdata        (fab_psum_B_rdata),
@@ -569,7 +573,6 @@ module tb_npu_minimal_functional;
         .WEIGHT_WIDTH    (8),
         .PSUM_WIDTH      (32),
         .SCALE_WIDTH     (16),
-        .WEIGHT_SPLIT    (8),
         .AXIL_ADDR_WIDTH (10),
         .AXI_ADDR_WIDTH  (32),
         .AXI_DATA_WIDTH  (32)
@@ -689,7 +692,6 @@ module tb_npu_minimal_functional;
         .WEIGHT_WIDTH    (8),
         .PSUM_WIDTH      (32),
         .SCALE_WIDTH     (16),
-        .WEIGHT_SPLIT    (8),
         .AXIL_ADDR_WIDTH (10),
         .AXI_ADDR_WIDTH  (32),
         .AXI_DATA_WIDTH  (32)

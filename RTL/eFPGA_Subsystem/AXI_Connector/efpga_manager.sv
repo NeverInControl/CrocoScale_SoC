@@ -2,25 +2,27 @@
    Module: efpga_manager
    Description:
      AXI4-Lite management register file, bitstream streaming port, PMP CSR bank,
-     auto-isolation controller, directional kill switch aggregator, and 4-state
-     'X'-isolated fault monitor for CrocoScale eFPGA slots.
+     directional kill switch aggregator, and 4-state 'X'-isolated fault monitor
+     for CrocoScale eFPGA slots.
 
-   Register Map Highlights (18-bit Aperture, 0x00000 - 0x3FFFF):
+   Register Map (18-bit Aperture, 0x00000 - 0x3FFFF):
      0x00000       : HW_VERSION       (RO)
-     0x00004       : GLOBAL_CTRL      (RO: [6:5] FSM State, [4] LastSrc, [3] UartCfgd, [2] AxiCfgd, [1] UartInProg, [0] AxiInProg)
-     0x00008       : CONFIG_DATA      (WO: LE->BE bitstream word)
+     0x00004       : GLOBAL_CTRL      (RO 0: reserved for future global control)
+     0x00008       : CONFIG_DATA      (WO: LE->BE bitstream word; zero-masked by WSTRB; WSTRB==0 ignored)
      0x0000C       : CONFIG_COUNT     (RO: bitstream word counter)
-     0x00010       : GLOBAL_CLR       (WO: [7] CountClr, [3] UartCfgdClr, [2] AxiCfgdClr)
+     0x00010       : CONFIG_STATUS    (RO: [6:5] FSM State, [4] LastSrc, [3] UartCfgd, [2] AxiCfgd, [1] UartInProg, [0] AxiInProg)
+     0x00014       : CONFIG_CLR       (WO: [7] CountClr, [3] UartCfgdClr, [2] AxiCfgdClr)
      0x01000+s*4K  : SLOT_RESET       (RO 0: reserved; external reset controller owns resets)
-     +0x004        : SLOT_CTRL        ([25:24] WB M/S En*,
-                                       [19:16] Wdog En [CM,DS,CS,DM], [15:10] AR/AWPROT,
-                                       [8] PMP En, [3] PMOD En, [2] IRQ En, [1:0] Force/Req)
+     +0x004        : SLOT_CTRL        ([19:16] Wdog En [CM,DS,CS,DM]*,
+                                       [15:10] AR/AWPROT*, [8] PMP En*,
+                                       [5:4] WB M/S En*, [3] PMOD En, [2] IRQ En, [1:0] Force/Req)
                                       (* writable only while slot is decoupled)
-     +0x008        : SLOT_STATUS      ([20:16] Wdog/Proto Faults [SoC,C-TO,C-PR,D-TO,D-PR],
+     +0x008        : SLOT_STATUS      ([31] SoC Wdog, [30:25] CS Wdog [OVF,UNST,RESP,UNSOL,DROP,TO],
+                                       [24:16] DM Wdog [OVF,UNST,WSTRB,WLAST,BURST,SIZE,4K,DROP,TO],
                                        [9:8] PMP W/R, [2:0] DMA_Act/Host_Act/Is_Dec)
-     +0x00C        : FAULT_CLEAR      (WO W1C matching SLOT_STATUS fault bits)
+     +0x00C        : FAULT_CLEAR      (WO W1C matching SLOT_STATUS fault bits [31:16], [9:8])
      +0x010/+0x014 : DEBUG_OUT/IN     (DEBUG_IN clamped to 0 while decoupled)
-     +0x018..      : PMP_BASE/LIMIT   (writable only while slot is decoupled)
+     +0x018..      : PMP_BASE/LIMIT   (writable only while slot is decoupled; unmapped reads 0xBAD00002)
      0x10000-1FFFF : CONFIG_DMA_WIN   (64 KB wildcarded INCR bitstream aperture)
 ============================================================================== */
 
@@ -38,6 +40,9 @@ module efpga_manager #(
     parameter bit          ENABLE_WDOG_DMA_MASTER  = 1'b1,
     parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
     parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
+    parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_STABILITY   = 1'b0,
+    parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0
 )(
@@ -79,13 +84,14 @@ module efpga_manager #(
     output logic [NUM_SLOTS-1:0]       slot_pmod_en_o,
 
     // Security & Protocol Fault Inputs (Clamped Automatically When Decoupled)
+    // DM [8:0] : [8] OVF, [7] UNST, [6] WSTRB, [5] WLAST, [4] BURST, [3] SIZE, [2] 4K, [1] DROP, [0] TO
+    // CS [5:0] : [5] OVF, [4] UNST, [3] RESP,  [2] UNSOL, [1] DROP,  [0] TO
     input  logic [NUM_SLOTS-1:0]       slot_pmp_r_violation_i,
     input  logic [NUM_SLOTS-1:0]       slot_pmp_w_violation_i,
-
-    input  logic [NUM_SLOTS-1:0] slot_wdog_cs_to_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_cs_to_r_i, input logic [NUM_SLOTS-1:0] slot_wdog_cs_pr_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_cs_pr_r_i,
-    input  logic [NUM_SLOTS-1:0] slot_wdog_dm_to_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_dm_to_r_i, input logic [NUM_SLOTS-1:0] slot_wdog_dm_pr_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_dm_pr_r_i,
-    input  logic [NUM_SLOTS-1:0] slot_wdog_cm_to_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_cm_to_r_i, input logic [NUM_SLOTS-1:0] slot_wdog_cm_pr_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_cm_pr_r_i,
-    input  logic [NUM_SLOTS-1:0] slot_wdog_ds_to_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_ds_to_r_i, input logic [NUM_SLOTS-1:0] slot_wdog_ds_pr_w_i, input logic [NUM_SLOTS-1:0] slot_wdog_ds_pr_r_i,
+    input  logic [NUM_SLOTS-1:0][8:0]  slot_wdog_dm_faults_i,
+    input  logic [NUM_SLOTS-1:0][5:0]  slot_wdog_cs_faults_i,
+    input  logic [NUM_SLOTS-1:0]       slot_wdog_cm_fault_i,
+    input  logic [NUM_SLOTS-1:0]       slot_wdog_ds_fault_i,
 
     // PMP Configuration Outputs
     output logic [NUM_SLOTS-1:0]                                                          pmp_g_en_o,
@@ -160,6 +166,15 @@ module efpga_manager #(
     wire [11:0] pmp_ar_off        = (local_araddr[11:0] & 12'hFFC) - 12'h018;
     wire [7:0]  pmp_ar_region_idx = pmp_ar_off[10:3];
 
+    // Bitstream write byte-masking and LE->BE swap (zero-fills masked lanes; ignores WSTRB == 0)
+    wire        cfg_wr_any_strb = |wr_strb;
+    wire [31:0] cfg_wr_be_word  = {
+        wr_strb[0] ? wr_data[7:0]   : 8'h00,
+        wr_strb[1] ? wr_data[15:8]  : 8'h00,
+        wr_strb[2] ? wr_data[23:16] : 8'h00,
+        wr_strb[3] ? wr_data[31:24] : 8'h00
+    };
+
     // Global & Per-Slot Core Control Registers
     logic [31:0]                config_count_reg;
     logic [NUM_SLOTS-1:0]       dec_req_reg, dec_force_reg;
@@ -176,20 +191,18 @@ module efpga_manager #(
 
     // 4-State 'X'-Clamping on All Fabric-Sourced Fault & Debug Inputs
     wire [NUM_SLOTS-1:0]       clean_pmp_r, clean_pmp_w;
-    wire [NUM_SLOTS-1:0]       clean_dm_pr, clean_dm_to;
-    wire [NUM_SLOTS-1:0]       clean_cs_pr, clean_cs_to;
+    wire [NUM_SLOTS-1:0][8:0]  clean_dm_faults;
+    wire [NUM_SLOTS-1:0][5:0]  clean_cs_faults;
     wire [NUM_SLOTS-1:0][31:0] clean_debug_in;
 
     generate
         for (genvar s = 0; s < NUM_SLOTS; s++) begin : gen_x_clamp
             wire slot_dec = decoupler_is_decoupled_i[s];
-            assign clean_pmp_r[s]    = slot_dec ? 1'b0  : slot_pmp_r_violation_i[s];
-            assign clean_pmp_w[s]    = slot_dec ? 1'b0  : slot_pmp_w_violation_i[s];
-            assign clean_dm_pr[s]    = slot_dec ? 1'b0  : (slot_wdog_dm_pr_w_i[s] | slot_wdog_dm_pr_r_i[s]);
-            assign clean_dm_to[s]    = slot_dec ? 1'b0  : (slot_wdog_dm_to_w_i[s] | slot_wdog_dm_to_r_i[s]);
-            assign clean_cs_pr[s]    = slot_dec ? 1'b0  : (slot_wdog_cs_pr_w_i[s] | slot_wdog_cs_pr_r_i[s]);
-            assign clean_cs_to[s]    = slot_dec ? 1'b0  : (slot_wdog_cs_to_w_i[s] | slot_wdog_cs_to_r_i[s]);
-            assign clean_debug_in[s] = slot_dec ? 32'd0 : slot_debug_in_i[s];
+            assign clean_pmp_r[s]     = slot_dec ? 1'b0  : slot_pmp_r_violation_i[s];
+            assign clean_pmp_w[s]     = slot_dec ? 1'b0  : slot_pmp_w_violation_i[s];
+            assign clean_dm_faults[s] = slot_dec ? 9'd0  : slot_wdog_dm_faults_i[s];
+            assign clean_cs_faults[s] = slot_dec ? 6'd0  : slot_wdog_cs_faults_i[s];
+            assign clean_debug_in[s]  = slot_dec ? 32'd0 : slot_debug_in_i[s];
         end
     endgenerate
 
@@ -270,10 +283,10 @@ module efpga_manager #(
                         end
                     end
 
-                    if (is_slot_write) begin
+                    if (is_slot_write && decoupler_is_decoupled_i[wr_s_sel]) begin
                         if (slot_wr_off == 12'h004) begin
                             if (wr_strb[1]) pmp_g_en_reg[wr_s_sel] <= wr_data[8];
-                        end else if ((slot_wr_off >= 12'h018) && decoupler_is_decoupled_i[wr_s_sel]) begin
+                        end else if (slot_wr_off >= 12'h018) begin
                             if (pmp_wr_region_idx < 8'(NUM_PMP_REGIONS)) begin
                                 if (pmp_wr_off[2] == 1'b0) begin
                                     pmp_base_addr_reg[wr_s_sel][pmp_wr_region_idx] <= pmp_w_next_val[ADDR_WIDTH-1 : ADDR_SHIFT];
@@ -299,110 +312,220 @@ module efpga_manager #(
 
     // =========================================================================
     // OPTIONAL SUBSYSTEM: Watchdog & Protocol Fault Aggregation
+    // Universal 16-bit SLOT_STATUS[31:16] & FAULT_CLEAR[31:16] layout;
+    // disabled feature bits synthesize to 0 FFs and tie cleanly to 1'b0.
     // =========================================================================
-    wire [NUM_SLOTS-1:0] wdog_en_dm_wire, wdog_en_cs_wire, wdog_en_ds_wire, wdog_en_cm_wire;
-    wire [NUM_SLOTS-1:0] wdog_dm_pr_wire, wdog_dm_to_wire, wdog_cs_pr_wire, wdog_cs_to_wire, wdog_soc_wire;
-    wire [NUM_SLOTS-1:0] raw_dm_pr, raw_dm_to, raw_cs_pr, raw_cs_to, raw_soc_m, raw_soc_s;
+    wire [NUM_SLOTS-1:0]      wdog_en_dm_wire, wdog_en_cs_wire, wdog_en_ds_wire, wdog_en_cm_wire;
+    wire [NUM_SLOTS-1:0][5:0] wdog_dm_base_wire;
+    wire [NUM_SLOTS-1:0]      wdog_dm_wstrb_wire, wdog_dm_unst_wire, wdog_dm_ovf_wire;
+    wire [NUM_SLOTS-1:0][8:0] wdog_dm_flags_wire;
+
+    wire [NUM_SLOTS-1:0][3:0] wdog_cs_base_wire;
+    wire [NUM_SLOTS-1:0]      wdog_cs_unst_wire, wdog_cs_ovf_wire;
+    wire [NUM_SLOTS-1:0][5:0] wdog_cs_flags_wire;
+
+    wire [NUM_SLOTS-1:0]      wdog_soc_wire;
 
     generate
-        if (ENABLE_WDOG_DMA_MASTER) begin : gen_wdog_dm
-            logic [NUM_SLOTS-1:0] wdog_en_dm_reg, wdog_dm_pr_reg, wdog_dm_to_reg;
-            assign wdog_en_dm_wire = wdog_en_dm_reg;
-            assign wdog_dm_pr_wire = wdog_dm_pr_reg;
-            assign wdog_dm_to_wire = wdog_dm_to_reg;
+        for (genvar s = 0; s < NUM_SLOTS; s++) begin : gen_wdog_pack
+            assign wdog_dm_flags_wire[s] = {
+                wdog_dm_ovf_wire[s],
+                wdog_dm_unst_wire[s],
+                wdog_dm_wstrb_wire[s],
+                wdog_dm_base_wire[s]
+            };
+            assign wdog_cs_flags_wire[s] = {
+                wdog_cs_ovf_wire[s],
+                wdog_cs_unst_wire[s],
+                wdog_cs_base_wire[s]
+            };
+        end
+    endgenerate
 
-            for (genvar j = 0; j < NUM_SLOTS; j++) begin : gen_raw_dm
-                assign raw_dm_pr[j] = clean_dm_pr[j] & wdog_en_dm_reg[j];
-                assign raw_dm_to[j] = clean_dm_to[j] & wdog_en_dm_reg[j];
-            end
+    // Fabric DMA Master Watchdog (SLOT_STATUS[24:16])
+    generate
+        if (ENABLE_WDOG_DMA_MASTER) begin : gen_wdog_dm
+            logic [NUM_SLOTS-1:0]      wdog_en_dm_reg;
+            logic [NUM_SLOTS-1:0][5:0] wdog_dm_base_reg;
+
+            assign wdog_en_dm_wire   = wdog_en_dm_reg;
+            assign wdog_dm_base_wire = wdog_dm_base_reg;
 
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) begin
-                    wdog_en_dm_reg <= '1;
-                    wdog_dm_pr_reg <= '0;
-                    wdog_dm_to_reg <= '0;
+                    wdog_en_dm_reg   <= '1;
+                    wdog_dm_base_reg <= '0;
                 end else begin
                     for (int j = 0; j < NUM_SLOTS; j++) begin
-                        if (raw_dm_pr[j]) begin
-                            wdog_dm_pr_reg[j] <= 1'b1;
-                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[16]) begin
-                            wdog_dm_pr_reg[j] <= 1'b0;
-                        end
-
-                        if (raw_dm_to[j]) begin
-                            wdog_dm_to_reg[j] <= 1'b1;
-                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[17]) begin
-                            wdog_dm_to_reg[j] <= 1'b0;
+                        for (int k = 0; k < 6; k++) begin
+                            if (clean_dm_faults[j][k] & wdog_en_dm_reg[j]) begin
+                                wdog_dm_base_reg[j][k] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[16 + k]) begin
+                                wdog_dm_base_reg[j][k] <= 1'b0;
+                            end
                         end
                     end
 
-                    if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2]) begin
+                    if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2] && decoupler_is_decoupled_i[wr_s_sel]) begin
                         wdog_en_dm_reg[wr_s_sel] <= wr_data[16];
                     end
                 end
             end
+
+            if (ENABLE_WDOG_WSTRB) begin : gen_dm_wstrb
+                logic [NUM_SLOTS-1:0] wdog_dm_wstrb_reg;
+                assign wdog_dm_wstrb_wire = wdog_dm_wstrb_reg;
+                always_ff @(posedge clk_i or negedge rstn_i) begin
+                    if (!rstn_i) begin
+                        wdog_dm_wstrb_reg <= '0;
+                    end else begin
+                        for (int j = 0; j < NUM_SLOTS; j++) begin
+                            if (clean_dm_faults[j][6] & wdog_en_dm_reg[j]) begin
+                                wdog_dm_wstrb_reg[j] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[22]) begin
+                                wdog_dm_wstrb_reg[j] <= 1'b0;
+                            end
+                        end
+                    end
+                end
+            end else begin : gen_no_dm_wstrb
+                assign wdog_dm_wstrb_wire = '0;
+            end
+
+            if (ENABLE_WDOG_STABILITY) begin : gen_dm_unst
+                logic [NUM_SLOTS-1:0] wdog_dm_unst_reg;
+                assign wdog_dm_unst_wire = wdog_dm_unst_reg;
+                always_ff @(posedge clk_i or negedge rstn_i) begin
+                    if (!rstn_i) begin
+                        wdog_dm_unst_reg <= '0;
+                    end else begin
+                        for (int j = 0; j < NUM_SLOTS; j++) begin
+                            if (clean_dm_faults[j][7] & wdog_en_dm_reg[j]) begin
+                                wdog_dm_unst_reg[j] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[23]) begin
+                                wdog_dm_unst_reg[j] <= 1'b0;
+                            end
+                        end
+                    end
+                end
+            end else begin : gen_no_dm_unst
+                assign wdog_dm_unst_wire = '0;
+            end
+
+            if (ENABLE_WDOG_OVERFLOW) begin : gen_dm_ovf
+                logic [NUM_SLOTS-1:0] wdog_dm_ovf_reg;
+                assign wdog_dm_ovf_wire = wdog_dm_ovf_reg;
+                always_ff @(posedge clk_i or negedge rstn_i) begin
+                    if (!rstn_i) begin
+                        wdog_dm_ovf_reg <= '0;
+                    end else begin
+                        for (int j = 0; j < NUM_SLOTS; j++) begin
+                            if (clean_dm_faults[j][8] & wdog_en_dm_reg[j]) begin
+                                wdog_dm_ovf_reg[j] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[3] && wr_data[24]) begin
+                                wdog_dm_ovf_reg[j] <= 1'b0;
+                            end
+                        end
+                    end
+                end
+            end else begin : gen_no_dm_ovf
+                assign wdog_dm_ovf_wire = '0;
+            end
         end else begin : gen_no_wdog_dm
-            assign wdog_en_dm_wire = '0;
-            assign wdog_dm_pr_wire = '0;
-            assign wdog_dm_to_wire = '0;
-            assign raw_dm_pr       = '0;
-            assign raw_dm_to       = '0;
+            assign wdog_en_dm_wire    = '0;
+            assign wdog_dm_base_wire  = '0;
+            assign wdog_dm_wstrb_wire = '0;
+            assign wdog_dm_unst_wire  = '0;
+            assign wdog_dm_ovf_wire   = '0;
         end
     endgenerate
 
+    // Fabric Control Slave Watchdog (SLOT_STATUS[30:25])
     generate
         if (ENABLE_WDOG_CTRL_SLAVE) begin : gen_wdog_cs
-            logic [NUM_SLOTS-1:0] wdog_en_cs_reg, wdog_cs_pr_reg, wdog_cs_to_reg;
-            assign wdog_en_cs_wire = wdog_en_cs_reg;
-            assign wdog_cs_pr_wire = wdog_cs_pr_reg;
-            assign wdog_cs_to_wire = wdog_cs_to_reg;
+            logic [NUM_SLOTS-1:0]      wdog_en_cs_reg;
+            logic [NUM_SLOTS-1:0][3:0] wdog_cs_base_reg;
 
-            for (genvar j = 0; j < NUM_SLOTS; j++) begin : gen_raw_cs
-                assign raw_cs_pr[j] = clean_cs_pr[j] & wdog_en_cs_reg[j];
-                assign raw_cs_to[j] = clean_cs_to[j] & wdog_en_cs_reg[j];
-            end
+            assign wdog_en_cs_wire   = wdog_en_cs_reg;
+            assign wdog_cs_base_wire = wdog_cs_base_reg;
 
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) begin
-                    wdog_en_cs_reg <= '1;
-                    wdog_cs_pr_reg <= '0;
-                    wdog_cs_to_reg <= '0;
+                    wdog_en_cs_reg   <= '1;
+                    wdog_cs_base_reg <= '0;
                 end else begin
                     for (int j = 0; j < NUM_SLOTS; j++) begin
-                        if (raw_cs_pr[j]) begin
-                            wdog_cs_pr_reg[j] <= 1'b1;
-                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[18]) begin
-                            wdog_cs_pr_reg[j] <= 1'b0;
-                        end
-
-                        if (raw_cs_to[j]) begin
-                            wdog_cs_to_reg[j] <= 1'b1;
-                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[19]) begin
-                            wdog_cs_to_reg[j] <= 1'b0;
+                        for (int k = 0; k < 4; k++) begin
+                            if (clean_cs_faults[j][k] & wdog_en_cs_reg[j]) begin
+                                wdog_cs_base_reg[j][k] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[3] && wr_data[25 + k]) begin
+                                wdog_cs_base_reg[j][k] <= 1'b0;
+                            end
                         end
                     end
 
-                    if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2]) begin
+                    if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2] && decoupler_is_decoupled_i[wr_s_sel]) begin
                         wdog_en_cs_reg[wr_s_sel] <= wr_data[17];
                     end
                 end
             end
+
+            if (ENABLE_WDOG_STABILITY) begin : gen_cs_unst
+                logic [NUM_SLOTS-1:0] wdog_cs_unst_reg;
+                assign wdog_cs_unst_wire = wdog_cs_unst_reg;
+                always_ff @(posedge clk_i or negedge rstn_i) begin
+                    if (!rstn_i) begin
+                        wdog_cs_unst_reg <= '0;
+                    end else begin
+                        for (int j = 0; j < NUM_SLOTS; j++) begin
+                            if (clean_cs_faults[j][4] & wdog_en_cs_reg[j]) begin
+                                wdog_cs_unst_reg[j] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[3] && wr_data[29]) begin
+                                wdog_cs_unst_reg[j] <= 1'b0;
+                            end
+                        end
+                    end
+                end
+            end else begin : gen_no_cs_unst
+                assign wdog_cs_unst_wire = '0;
+            end
+
+            if (ENABLE_WDOG_OVERFLOW) begin : gen_cs_ovf
+                logic [NUM_SLOTS-1:0] wdog_cs_ovf_reg;
+                assign wdog_cs_ovf_wire = wdog_cs_ovf_reg;
+                always_ff @(posedge clk_i or negedge rstn_i) begin
+                    if (!rstn_i) begin
+                        wdog_cs_ovf_reg <= '0;
+                    end else begin
+                        for (int j = 0; j < NUM_SLOTS; j++) begin
+                            if (clean_cs_faults[j][5] & wdog_en_cs_reg[j]) begin
+                                wdog_cs_ovf_reg[j] <= 1'b1;
+                            end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[3] && wr_data[30]) begin
+                                wdog_cs_ovf_reg[j] <= 1'b0;
+                            end
+                        end
+                    end
+                end
+            end else begin : gen_no_cs_ovf
+                assign wdog_cs_ovf_wire = '0;
+            end
         end else begin : gen_no_wdog_cs
-            assign wdog_en_cs_wire = '0;
-            assign wdog_cs_pr_wire = '0;
-            assign wdog_cs_to_wire = '0;
-            assign raw_cs_pr       = '0;
-            assign raw_cs_to       = '0;
+            assign wdog_en_cs_wire   = '0;
+            assign wdog_cs_base_wire = '0;
+            assign wdog_cs_unst_wire = '0;
+            assign wdog_cs_ovf_wire  = '0;
         end
     endgenerate
 
+    // Optional SoC-Side Watchdog Enables & Truncated Aggregator (SLOT_STATUS[31])
     generate
         if (ENABLE_WDOG_DMA_SLAVE) begin : gen_wdog_ds
             logic [NUM_SLOTS-1:0] wdog_en_ds_reg;
             assign wdog_en_ds_wire = wdog_en_ds_reg;
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) wdog_en_ds_reg <= '1;
-                else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2]) wdog_en_ds_reg[wr_s_sel] <= wr_data[18];
+                else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2] && decoupler_is_decoupled_i[wr_s_sel])
+                    wdog_en_ds_reg[wr_s_sel] <= wr_data[18];
             end
         end else begin : gen_no_wdog_ds
             assign wdog_en_ds_wire = '0;
@@ -415,7 +538,8 @@ module efpga_manager #(
             assign wdog_en_cm_wire = wdog_en_cm_reg;
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) wdog_en_cm_reg <= '1;
-                else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2]) wdog_en_cm_reg[wr_s_sel] <= wr_data[19];
+                else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[2] && decoupler_is_decoupled_i[wr_s_sel])
+                    wdog_en_cm_reg[wr_s_sel] <= wr_data[19];
             end
         end else begin : gen_no_wdog_cm
             assign wdog_en_cm_wire = '0;
@@ -425,12 +549,14 @@ module efpga_manager #(
     generate
         if (ENABLE_WDOG_CTRL_MASTER || ENABLE_WDOG_DMA_SLAVE) begin : gen_wdog_soc
             logic [NUM_SLOTS-1:0] wdog_soc_reg;
+            wire  [NUM_SLOTS-1:0] raw_soc_fault;
             assign wdog_soc_wire = wdog_soc_reg;
 
             for (genvar j = 0; j < NUM_SLOTS; j++) begin : gen_raw_soc
                 wire slot_dec = decoupler_is_decoupled_i[j];
-                assign raw_soc_m[j] = slot_dec ? 1'b0 : ((slot_wdog_cm_to_w_i[j] | slot_wdog_cm_to_r_i[j] | slot_wdog_cm_pr_w_i[j] | slot_wdog_cm_pr_r_i[j]) & wdog_en_cm_wire[j]);
-                assign raw_soc_s[j] = slot_dec ? 1'b0 : ((slot_wdog_ds_to_w_i[j] | slot_wdog_ds_to_r_i[j] | slot_wdog_ds_pr_w_i[j] | slot_wdog_ds_pr_r_i[j]) & wdog_en_ds_wire[j]);
+                assign raw_soc_fault[j] = slot_dec ? 1'b0 :
+                    ((slot_wdog_cm_fault_i[j] & wdog_en_cm_wire[j]) |
+                     (slot_wdog_ds_fault_i[j] & wdog_en_ds_wire[j]));
             end
 
             always_ff @(posedge clk_i or negedge rstn_i) begin
@@ -438,9 +564,9 @@ module efpga_manager #(
                     wdog_soc_reg <= '0;
                 end else begin
                     for (int j = 0; j < NUM_SLOTS; j++) begin
-                        if (raw_soc_m[j] | raw_soc_s[j]) begin
+                        if (raw_soc_fault[j]) begin
                             wdog_soc_reg[j] <= 1'b1;
-                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[2] && wr_data[20]) begin
+                        end else if (is_slot_write && (wr_s_sel == SLOT_IDX_W'(j)) && (slot_wr_off == 12'h00C) && wr_strb[3] && wr_data[31]) begin
                             wdog_soc_reg[j] <= 1'b0;
                         end
                     end
@@ -448,13 +574,11 @@ module efpga_manager #(
             end
         end else begin : gen_no_wdog_soc
             assign wdog_soc_wire = '0;
-            assign raw_soc_m     = '0;
-            assign raw_soc_s     = '0;
         end
     endgenerate
 
     // =========================================================================
-    // OPTIONAL SUBSYSTEM: Wishbone Bridge Control (Write-Locked While Coupled)
+    // OPTIONAL SUBSYSTEM: Wishbone Bridge Control (SLOT_CTRL[5:4], Write-Locked While Coupled)
     // =========================================================================
     wire [NUM_SLOTS-1:0] wb_s_en_wire, wb_m_en_wire;
 
@@ -467,8 +591,8 @@ module efpga_manager #(
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) begin
                     wb_s_en_reg <= '0;
-                end else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[3] && decoupler_is_decoupled_i[wr_s_sel]) begin
-                    wb_s_en_reg[wr_s_sel] <= wr_data[24];
+                end else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[0] && decoupler_is_decoupled_i[wr_s_sel]) begin
+                    wb_s_en_reg[wr_s_sel] <= wr_data[4];
                 end
             end
         end else begin : gen_no_bridge_ctrl_reg
@@ -486,8 +610,8 @@ module efpga_manager #(
             always_ff @(posedge clk_i or negedge rstn_i) begin
                 if (!rstn_i) begin
                     wb_m_en_reg <= '0;
-                end else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[3] && decoupler_is_decoupled_i[wr_s_sel]) begin
-                    wb_m_en_reg[wr_s_sel] <= wr_data[25];
+                end else if (is_slot_write && (slot_wr_off == 12'h004) && wr_strb[0] && decoupler_is_decoupled_i[wr_s_sel]) begin
+                    wb_m_en_reg[wr_s_sel] <= wr_data[5];
                 end
             end
         end else begin : gen_no_bridge_dma_reg
@@ -498,20 +622,19 @@ module efpga_manager #(
 
     // =========================================================================
     // Directional Kill & Fault Interrupt Aggregation (Pure Registered Fault FFs)
+    // Sticky fault latches hold the decoupler forced until explicitly cleared.
     // =========================================================================
     generate
         for (genvar i = 0; i < NUM_SLOTS; i++) begin : gen_slot_outputs
-            wire master_side_fault = wdog_dm_pr_wire[i] | wdog_dm_to_wire[i] |
+            wire master_side_fault = (|wdog_dm_flags_wire[i]) |
                                      pmp_r_flag_wire[i] | pmp_w_flag_wire[i];
-            wire slave_side_fault  = wdog_cs_pr_wire[i] | wdog_cs_to_wire[i];
+            wire slave_side_fault  = (|wdog_cs_flags_wire[i]);
 
             assign decoupler_force_m_o[i] = dec_force_reg[i] | master_side_fault | wdog_soc_wire[i];
             assign decoupler_force_s_o[i] = dec_force_reg[i] | slave_side_fault  | wdog_soc_wire[i];
             assign decoupler_force_o[i]   = decoupler_force_m_o[i] | decoupler_force_s_o[i];
 
-            assign slot_fault_irq_o[i]    = pmp_r_flag_wire[i]  | pmp_w_flag_wire[i]  |
-                                            wdog_dm_to_wire[i]  | wdog_dm_pr_wire[i]  |
-                                            wdog_cs_to_wire[i]  | wdog_cs_pr_wire[i]  | wdog_soc_wire[i];
+            assign slot_fault_irq_o[i]    = master_side_fault | slave_side_fault | wdog_soc_wire[i];
         end
     endgenerate
 
@@ -553,17 +676,21 @@ module efpga_manager #(
                 axi_bvalid_q <= 1'b1;
 
                 if (is_config_dma_write) begin
-                    config_count_reg    <= config_count_reg + 32'd1;
-                    efpga_config_data_o <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
-                    efpga_config_we_o   <= 1'b1;
+                    if (cfg_wr_any_strb) begin
+                        config_count_reg    <= config_count_reg + 32'd1;
+                        efpga_config_data_o <= cfg_wr_be_word;
+                        efpga_config_we_o   <= 1'b1;
+                    end
                 end else if (is_low_64k_write && (wr_addr[15:0] < 16'h1000)) begin
                     case (wr_addr[11:0] & 12'hFFC)
                         12'h008: begin
-                            config_count_reg    <= config_count_reg + 32'd1;
-                            efpga_config_data_o <= {wr_data[7:0], wr_data[15:8], wr_data[23:16], wr_data[31:24]};
-                            efpga_config_we_o   <= 1'b1;
+                            if (cfg_wr_any_strb) begin
+                                config_count_reg    <= config_count_reg + 32'd1;
+                                efpga_config_data_o <= cfg_wr_be_word;
+                                efpga_config_we_o   <= 1'b1;
+                            end
                         end
-                        12'h010: begin
+                        12'h014: begin
                             if (wr_strb[0]) begin
                                 efpga_axi_cfg_clr_o  <= wr_data[2];
                                 efpga_uart_cfg_clr_o <= wr_data[3];
@@ -581,7 +708,7 @@ module efpga_manager #(
                                 usr_irq_en_reg[wr_s_sel] <= wr_data[2];
                                 pmod_en_reg[wr_s_sel]    <= wr_data[3];
                             end
-                            if (wr_strb[1]) begin
+                            if (wr_strb[1] && decoupler_is_decoupled_i[wr_s_sel]) begin
                                 dma_awprot_reg[wr_s_sel] <= wr_data[12:10];
                                 dma_arprot_reg[wr_s_sel] <= wr_data[15:13];
                             end
@@ -629,7 +756,10 @@ module efpga_manager #(
                 end else if (is_low_64k_read && (local_araddr[15:0] < 16'h1000)) begin
                     case (local_araddr[11:0] & 12'hFFC)
                         12'h000: axi_rdata_q <= HW_VERSION;
-                        12'h004: axi_rdata_q <= {
+                        12'h004: axi_rdata_q <= 32'd0;
+                        12'h008: axi_rdata_q <= 32'd0;
+                        12'h00C: axi_rdata_q <= config_count_reg;
+                        12'h010: axi_rdata_q <= {
                             25'd0,
                             efpga_cfg_fsm_state_i,
                             efpga_last_cfg_src_i,
@@ -638,9 +768,7 @@ module efpga_manager #(
                             efpga_uart_cfg_in_progress_i,
                             efpga_axi_cfg_in_progress_i
                         };
-                        12'h008: axi_rdata_q <= 32'd0;
-                        12'h00C: axi_rdata_q <= config_count_reg;
-                        12'h010: axi_rdata_q <= 32'd0;
+                        12'h014: axi_rdata_q <= 32'd0;
                         default: axi_rdata_q <= 32'hBAD00000;
                     endcase
                 end else if (is_low_64k_read && (ar_slot_idx < 4'(NUM_SLOTS))) begin
@@ -648,20 +776,23 @@ module efpga_manager #(
                         case (local_araddr[11:0] & 12'hFFC)
                             12'h000: axi_rdata_q <= 32'd0;
                             12'h004: axi_rdata_q <= {
-                                6'd0, wb_m_en_wire[ar_slot_sel], wb_s_en_wire[ar_slot_sel],
-                                4'd0, wdog_en_cm_wire[ar_slot_sel], wdog_en_ds_wire[ar_slot_sel], wdog_en_cs_wire[ar_slot_sel], wdog_en_dm_wire[ar_slot_sel],
+                                12'd0,
+                                wdog_en_cm_wire[ar_slot_sel], wdog_en_ds_wire[ar_slot_sel], wdog_en_cs_wire[ar_slot_sel], wdog_en_dm_wire[ar_slot_sel],
                                 dma_arprot_reg[ar_slot_sel], dma_awprot_reg[ar_slot_sel], 1'b0, pmp_g_en_wire[ar_slot_sel],
-                                4'd0, pmod_en_reg[ar_slot_sel], usr_irq_en_reg[ar_slot_sel], dec_force_reg[ar_slot_sel], dec_req_reg[ar_slot_sel]
+                                2'd0, wb_m_en_wire[ar_slot_sel], wb_s_en_wire[ar_slot_sel],
+                                pmod_en_reg[ar_slot_sel], usr_irq_en_reg[ar_slot_sel], dec_force_reg[ar_slot_sel], dec_req_reg[ar_slot_sel]
                             };
                             12'h008: axi_rdata_q <= {
-                                11'd0, wdog_soc_wire[ar_slot_sel], wdog_cs_to_wire[ar_slot_sel], wdog_cs_pr_wire[ar_slot_sel], wdog_dm_to_wire[ar_slot_sel], wdog_dm_pr_wire[ar_slot_sel],
+                                wdog_soc_wire[ar_slot_sel],
+                                wdog_cs_flags_wire[ar_slot_sel],
+                                wdog_dm_flags_wire[ar_slot_sel],
                                 6'd0, pmp_w_flag_wire[ar_slot_sel], pmp_r_flag_wire[ar_slot_sel],
                                 5'd0, decoupler_dma_act_i[ar_slot_sel], decoupler_host_act_i[ar_slot_sel], decoupler_is_decoupled_i[ar_slot_sel]
                             };
                             12'h00C: axi_rdata_q <= 32'd0;
                             12'h010: axi_rdata_q <= slot_debug_out_reg[ar_slot_sel];
                             12'h014: axi_rdata_q <= clean_debug_in[ar_slot_sel];
-                            default: axi_rdata_q <= 32'hBAD00001;
+                            default: axi_rdata_q <= 32'd0;
                         endcase
                     end else if (PMP_ACTIVE) begin
                         if (pmp_ar_region_idx < 8'(NUM_PMP_REGIONS)) begin
@@ -671,7 +802,7 @@ module efpga_manager #(
                             axi_rdata_q <= 32'hBAD00002;
                         end
                     end else begin
-                        axi_rdata_q <= 32'd0;
+                        axi_rdata_q <= 32'hBAD00002;
                     end
                 end else begin
                     axi_rdata_q <= 32'hBAD00003;

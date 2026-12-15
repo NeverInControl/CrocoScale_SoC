@@ -26,7 +26,6 @@ module npu_min_sequencer #(
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
     parameter int SCALE_WIDTH      = 16,
-    parameter int WEIGHT_SPLIT     = 2,
     parameter int TOTAL_PASSES     = (KERNEL_SIZE == 1) ? 1 : 9,
 
     localparam int PASSES_PER_CHUNK = (KERNEL_SIZE == 1) ? 1 : 9,

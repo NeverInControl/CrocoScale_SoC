@@ -2,16 +2,17 @@
 
 module act_bank_container #(
     parameter int ACTIVATION_WIDTH = 8,
-    parameter int ACT_WORDS        = 1024,
+    parameter bit ACT_DUAL_PORT    = 1'b1,
+    parameter int ACT_WORDS        = ACT_DUAL_PORT ? 512 : 1024,
     parameter int WEIGHT_WIDTH     = 8,
     parameter int XBAR_SEL_WIDTH   = 4,
-    parameter bit ACT_DUAL_PORT    = 1'b0,
 
     localparam int ACT_ADDR_WIDTH  = $clog2(ACT_WORDS)
 )(
     // West Interface (facing Slice 2 / eFPGA Fabric)
     input  wire                                           clk_i,
     input  wire                                           act_we,
+    input  wire                                           act_re,
     input  wire        [ACT_ADDR_WIDTH-1:0]               act_addr,
     input  wire        [ACT_ADDR_WIDTH-1:0]               act_waddr,
     input  wire signed [ACTIVATION_WIDTH-1:0]             act_wdata,
@@ -38,6 +39,7 @@ module act_bank_container #(
     ) act_sram_inst (
         .clk_i(clk_i),
         .we   (act_we),
+        .re   (act_re),
         .addr (act_addr),
         .waddr(act_waddr),
         .wdata(act_wdata),

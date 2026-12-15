@@ -8,6 +8,7 @@ module sram_bank #(
 )(
     input  wire                          clk_i,
     input  wire                          we,
+    input  wire                          re,
     input  wire         [ADDR_WIDTH-1:0] addr,
     input  wire         [ADDR_WIDTH-1:0] waddr,
     input  wire signed  [DATA_WIDTH-1:0] wdata,
@@ -22,14 +23,17 @@ module sram_bank #(
                 if (we) begin
                     mem[waddr] <= wdata;
                 end
-                rdata <= mem[addr];
+                if (re) begin
+                    rdata <= mem[addr];
+                end
             end
         end else begin : gen_1p
             always_ff @(posedge clk_i) begin
                 if (we) begin
                     mem[addr] <= wdata;
+                end else if (re) begin
+                    rdata <= mem[addr];
                 end
-                rdata <= mem[addr];
             end
         end
     endgenerate

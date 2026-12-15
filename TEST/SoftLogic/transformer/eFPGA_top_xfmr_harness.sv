@@ -211,8 +211,7 @@ module eFPGA_top #(
     wire signed [PSUM_WIDTH-1:0]                     fab_psum_B_rdata;
     wire        [ARRAY_HEIGHT-1:0]                   fab_ext_act_sram_we;
     wire        [ARRAY_HEIGHT-1:0][8:0]              fab_ext_act_sram_addr;
-    logic       [ARRAY_HEIGHT-1:0][9:0]              fab_ext_act_sram_addr_ext;
-    wire        [ARRAY_HEIGHT-1:0][9:0]              npu_ext_act_sram_addr_w;
+    wire        [ARRAY_HEIGHT-1:0][8:0]              npu_ext_act_sram_addr_w;
     wire        [8:0]                                npu_psum_A_addr_w, npu_psum_B_addr_w;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_ext_act_sram_wdata;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_act_sram_rdata;
@@ -220,14 +219,9 @@ module eFPGA_top #(
     wire        [3:0]                                fab_usr_irq;
     wire        [3:0]                                fab_slot_soft_rst_n;
 
-    always_comb begin
-        for (int r = 0; r < ARRAY_HEIGHT; r++) begin
-            fab_ext_act_sram_addr_ext[r] = {1'b0, fab_ext_act_sram_addr[r]};
-        end
-    end
     generate
         for (genvar gr = 0; gr < ARRAY_HEIGHT; gr++) begin : gen_legacy_act_addr
-            assign NPU_ACT_ADDR[gr*9 +: 9] = npu_ext_act_sram_addr_w[gr][8:0];
+            assign NPU_ACT_ADDR[gr*9 +: 9] = npu_ext_act_sram_addr_w[gr];
         end
     endgenerate
     assign NPU_ADDR = {npu_psum_A_addr_w[7:0], npu_psum_B_addr_w[7:0]};
@@ -326,6 +320,7 @@ module eFPGA_top #(
         .npu_weight_shift_in     (NPU_WEIGHT_IN),
         .npu_weight_shift_en     (NPU_WEIGHT_SHIFT_EN),
         .npu_ext_act_sram_we     (NPU_ACT_WE),
+        .npu_ext_act_sram_re     (),
         .npu_ext_act_sram_addr   (npu_ext_act_sram_addr_w),
         .npu_ext_act_sram_waddr  (),
         .npu_ext_act_sram_wdata  (NPU_ACT_WDATA),
@@ -334,11 +329,13 @@ module eFPGA_top #(
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
         .npu_psum_A_addr         (npu_psum_A_addr_w),
         .npu_psum_A_we           (NPU_WE[15:8]),
+        .npu_psum_A_re           (),
         .npu_psum_A_wdata        (NPU_WDATA[63:32]),
         .npu_psum_A_read_bank_sel(NPU_READ_BANK_SEL[5:3]),
         .npu_psum_A_rdata        (NPU_RDATA[63:32]),
         .npu_psum_B_addr         (npu_psum_B_addr_w),
         .npu_psum_B_we           (NPU_WE[7:0]),
+        .npu_psum_B_re           (),
         .npu_psum_B_wdata        (NPU_WDATA[31:0]),
         .npu_psum_B_read_bank_sel(NPU_READ_BANK_SEL[2:0]),
         .npu_psum_B_rdata        (NPU_RDATA[31:0]),
@@ -415,17 +412,20 @@ module eFPGA_top #(
         .fab_weight_shift_in     (fab_weight_shift_in),
         .fab_weight_shift_en     (fab_weight_shift_en),
         .fab_ext_act_sram_we     (fab_ext_act_sram_we),
-        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr_ext),
-        .fab_ext_act_sram_waddr  ('0),
+        .fab_ext_act_sram_re     ({ARRAY_HEIGHT{1'b1}}),
+        .fab_ext_act_sram_addr   (fab_ext_act_sram_addr),
+        .fab_ext_act_sram_waddr  (fab_ext_act_sram_addr),
         .fab_ext_act_sram_wdata  (fab_ext_act_sram_wdata),
         .fab_act_sram_rdata      (fab_act_sram_rdata),
         .fab_psum_A_addr         ({1'b0, fab_psum_A_addr}),
         .fab_psum_A_we           (fab_psum_A_we),
+        .fab_psum_A_re           (1'b1),
         .fab_psum_A_wdata        (fab_psum_A_wdata),
         .fab_psum_A_read_bank_sel(3'd0),
         .fab_psum_A_rdata        (fab_psum_A_rdata),
         .fab_psum_B_addr         ({1'b0, fab_psum_B_addr}),
         .fab_psum_B_we           (fab_psum_B_we),
+        .fab_psum_B_re           (1'b1),
         .fab_psum_B_wdata        (fab_psum_B_wdata),
         .fab_psum_B_read_bank_sel(3'd0),
         .fab_psum_B_rdata        (fab_psum_B_rdata),

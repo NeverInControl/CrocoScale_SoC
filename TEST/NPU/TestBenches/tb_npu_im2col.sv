@@ -15,7 +15,7 @@ module tb_npu_im2col;
     parameter int SCALE_WIDTH      = 16;
 
     localparam int PSUM_WORDS       = 512;
-    localparam int ACT_WORDS        = 1024;
+    localparam int ACT_WORDS        = 512;
     localparam int PSUM_ADDR_WIDTH  = $clog2(PSUM_WORDS);
     localparam int ACT_ADDR_WIDTH   = $clog2(ACT_WORDS);
     localparam int NUM_ACT_BANKS    = ARRAY_HEIGHT;
@@ -106,7 +106,6 @@ module tb_npu_im2col;
     ) dut (
         .clk_i              (clk_i),
         .act_clk_i          ({NUM_ACT_BANKS{clk_i}}),
-        .rst_n              (rst_n),
         .array_en           (array_en),
         .psum_systolic_en   (psum_systolic_en),
         .psum_lut_en        (psum_lut_en),
@@ -125,17 +124,20 @@ module tb_npu_im2col;
         .compute_bank_swap  (compute_bank_swap),
         .psum_A_addr        (psum_A_addr),
         .psum_A_we          (psum_A_we),
+        .psum_A_re          (1'b1),
         .psum_A_wdata       (psum_A_wdata),
         .psum_A_read_bank_sel(psum_A_read_bank_sel),
         .psum_A_rdata       (psum_A_rdata),
         .psum_B_addr        (psum_B_addr),
         .psum_B_we          (psum_B_we),
+        .psum_B_re          (1'b1),
         .psum_B_wdata       (psum_B_wdata),
         .psum_B_read_bank_sel(psum_B_read_bank_sel),
         .psum_B_rdata       (psum_B_rdata),
         .ext_act_sram_we    (ext_act_sram_we),
+        .ext_act_sram_re    ({NUM_ACT_BANKS{1'b1}}),
         .ext_act_sram_addr  (ext_act_sram_addr),
-        .ext_act_sram_waddr ('0),
+        .ext_act_sram_waddr (ext_act_sram_addr),
         .ext_act_sram_wdata (ext_act_sram_wdata),
         .act_sram_rdata     (act_sram_rdata)
     );
@@ -578,15 +580,15 @@ module tb_npu_im2col;
                         // Execute compute wave across the 8x8 PE array
                         swap_val = (total_passes % 2 == 0) ? ((p_idx % 2 == 0) ? 1'b0 : 1'b1) : ((p_idx % 2 == 0) ? 1'b1 : 1'b0);
 
-                        @(negedge clk_i);
-                        array_en          = 1; 
-                        psum_systolic_en  = 1; 
-                        psum_lut_en       = 0; 
-                        psum_skew_en      = 1; 
-                        compute_bank_swap = swap_val;
-
-                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH + 1; k++) begin
+                        for (k = 0; k < 256 + ARRAY_HEIGHT + ARRAY_WIDTH; k++) begin
                             @(negedge clk_i);
+                            if (k == 0) begin
+                                array_en          = 1;
+                                psum_systolic_en  = 1;
+                                psum_lut_en       = 0;
+                                psum_skew_en      = 1;
+                                compute_bank_swap = swap_val;
+                            end
                             
                             for (r = 0; r < ARRAY_HEIGHT; r++) begin
                                 g_idx = p_idx * 8 + r;
@@ -611,11 +613,11 @@ module tb_npu_im2col;
                                 end
                             end
 
-                            psum_A_addr = (k >= 1 && (k - 1) < 256) ? (PSUM_ADDR_WIDTH)'(k - 1) : '0;
-                            psum_B_addr = (k >= 10 && (k - 10) < 256) ? (PSUM_ADDR_WIDTH)'(k - 10) : '0;
+                            psum_A_addr = (k < 256) ? (PSUM_ADDR_WIDTH)'(k) : '0;
+                            psum_B_addr = (k >= 9 && (k - 9) < 256) ? (PSUM_ADDR_WIDTH)'(k - 9) : '0;
                             psum_A_we   = 8'h00;
                             for (c = 0; c < ARRAY_WIDTH; c++) begin
-                                psum_B_we[c] = (k >= (10 + c) && (k - (10 + c)) < 256) ? 1'b1 : 1'b0;
+                                psum_B_we[c] = (k >= (9 + c) && (k - (9 + c)) < 256) ? 1'b1 : 1'b0;
                             end
                         end
 

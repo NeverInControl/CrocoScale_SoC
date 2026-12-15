@@ -12,7 +12,6 @@ module tb_soc_rst_ctrl;
     logic                      sw_rst_mem;
     logic                      sw_rst_conn;
     logic                      sw_rst_fabric;
-    logic [NUM_SLOTS-1:0]      sw_rst_npu;
     logic [NUM_SLOTS-1:0][3:0] sw_rst_slot;
 
     wire                       rst_cpu_n;
@@ -20,14 +19,12 @@ module tb_soc_rst_ctrl;
     wire                       rst_mem_n;
     wire                       rst_conn_n;
     wire                       rst_fabric_n;
-    wire [NUM_SLOTS-1:0]       rst_npu_n;
     wire [NUM_SLOTS-1:0][3:0]  rst_slot_n;
 
-    wire [9:0] all_leaf_rst_n = {
+    wire [8:0] all_leaf_rst_n = {
         rst_mem_n,
         rst_conn_n,
         rst_fabric_n,
-        rst_npu_n[0],
         rst_slot_n[0][3],
         rst_slot_n[0][2],
         rst_slot_n[0][1],
@@ -47,14 +44,12 @@ module tb_soc_rst_ctrl;
         .sw_rst_mem_i            (sw_rst_mem),
         .sw_rst_efpga_conn_i     (sw_rst_conn),
         .sw_rst_efpga_fabric_i   (sw_rst_fabric),
-        .sw_rst_efpga_npu_i      (sw_rst_npu),
         .sw_rst_efpga_slot_i     (sw_rst_slot),
         .rst_cpu_n_o             (rst_cpu_n),
         .rst_bus_n_o             (rst_bus_n),
         .rst_mem_n_o             (rst_mem_n),
         .rst_efpga_connector_n_o (rst_conn_n),
         .rst_efpga_fabric_n_o    (rst_fabric_n),
-        .rst_efpga_npu_n_o       (rst_npu_n),
         .rst_efpga_slot_n_o      (rst_slot_n)
     );
 
@@ -68,20 +63,19 @@ module tb_soc_rst_ctrl;
         end
     end
 
-    task automatic drive_sw_vec(input logic [7:0] vec);
+    task automatic drive_sw_vec(input logic [6:0] vec);
         begin
             sw_rst_slot[0] = vec[3:0];
-            sw_rst_npu[0]  = vec[4];
-            sw_rst_fabric  = vec[5];
-            sw_rst_conn    = vec[6];
-            sw_rst_mem     = vec[7];
+            sw_rst_fabric  = vec[4];
+            sw_rst_conn    = vec[5];
+            sw_rst_mem     = vec[6];
         end
     endtask
 
-    task automatic check_mask(input logic [9:0] expected, input [8*64-1:0] label);
+    task automatic check_mask(input logic [8:0] expected, input [8*64-1:0] label);
         begin
             if (all_leaf_rst_n !== expected) begin
-                $display("[FAIL] %0s at t=%0t: got 10'b%b, expected 10'b%b",
+                $display("[FAIL] %0s at t=%0t: got 9'b%b, expected 9'b%b",
                          label, $time, all_leaf_rst_n, expected);
                 errors = errors + 1;
             end
@@ -92,13 +86,13 @@ module tb_soc_rst_ctrl;
         int idx;
         int phase_idx;
         int edge_cnt;
-        logic [7:0] sw_mask;
-        logic [9:0] exp_active_mask;
+        logic [6:0] sw_mask;
+        logic [8:0] exp_active_mask;
 
         errors   = 0;
         clk_en   = 1'b0;
         por_rstn = 1'b1;
-        drive_sw_vec(8'h00);
+        drive_sw_vec(7'h00);
 
         $display("=================================================================");
         $display("Starting Two-Tier Active-Low AASD soc_rst_ctrl Verification");
@@ -108,16 +102,16 @@ module tb_soc_rst_ctrl;
         #3;
         por_rstn = 1'b0;
         #1;
-        check_mask(10'b00_0000_0000, "Dead-clock POR async assertion");
-        if (all_leaf_rst_n === 10'b00_0000_0000) begin
-            $display("[PASS] Power-up POR asserted all 10 active-low resets with clock stopped");
+        check_mask(9'b0_0000_0000, "Dead-clock POR async assertion");
+        if (all_leaf_rst_n === 9'b0_0000_0000) begin
+            $display("[PASS] Power-up POR asserted all 9 active-low resets with clock stopped");
         end
 
         // Start clock while POR remains held low, then verify exact same-clock wakeup across phases
         #12;
         clk_en = 1'b1;
         repeat (3) @(posedge clk);
-        check_mask(10'b00_0000_0000, "POR held low with active clock");
+        check_mask(9'b0_0000_0000, "POR held low with active clock");
 
         for (phase_idx = 0; phase_idx < 3; phase_idx = phase_idx + 1) begin
             @(negedge clk);
@@ -129,31 +123,31 @@ module tb_soc_rst_ctrl;
             else if (phase_idx == 1) #4 por_rstn = 1'b1;
             else                     #8 por_rstn = 1'b1;
 
-            // Every leaf must remain 0 until all 10 wake simultaneously on Edge K+2 (4 rising edges)
+            // Every leaf must remain 0 until all 9 wake simultaneously on Edge K+2 (4 rising edges)
             for (edge_cnt = 1; edge_cnt <= 3; edge_cnt = edge_cnt + 1) begin
                 @(posedge clk);
                 #1;
-                check_mask(10'b00_0000_0000, "Pre-wakeup synchronization hold");
+                check_mask(9'b0_0000_0000, "Pre-wakeup synchronization hold");
             end
 
             @(posedge clk);
             #1;
-            if ((all_leaf_rst_n !== 10'b11_1111_1111) && (all_leaf_rst_n !== 10'b00_0000_0000)) begin
-                $display("[FAIL] Skewed boot wakeup at phase %0d: mask=10'b%b", phase_idx, all_leaf_rst_n);
+            if ((all_leaf_rst_n !== 9'b1_1111_1111) && (all_leaf_rst_n !== 9'b0_0000_0000)) begin
+                $display("[FAIL] Skewed boot wakeup at phase %0d: mask=9'b%b", phase_idx, all_leaf_rst_n);
                 errors = errors + 1;
             end
-            if (all_leaf_rst_n === 10'b00_0000_0000) begin
+            if (all_leaf_rst_n === 9'b0_0000_0000) begin
                 @(posedge clk);
                 #1;
             end
-            check_mask(10'b11_1111_1111, "Simultaneous 10-domain cold-boot wakeup");
+            check_mask(9'b1_1111_1111, "Simultaneous 9-domain cold-boot wakeup");
         end
-        $display("[PASS] All 10 domains (incl. CPU, Bus, Mem, eFPGA, NPU) woke on the exact same clock edge");
+        $display("[PASS] All 9 domains (incl. CPU, Bus, Mem, eFPGA) woke on the exact same clock edge");
 
         // 1-to-1 single-bit CPU GPIO software reset tests (1-cycle synchronous pulse -> 2-edge AASD stretch)
-        for (idx = 0; idx < 8; idx = idx + 1) begin
-            sw_mask         = (8'h01 << idx);
-            exp_active_mask = ~(10'b00_0000_0100 << idx);
+        for (idx = 0; idx < 7; idx = idx + 1) begin
+            sw_mask         = (7'h01 << idx);
+            exp_active_mask = ~(9'b0_0000_0100 << idx);
 
             @(posedge clk);
             drive_sw_vec(sw_mask);
@@ -165,7 +159,7 @@ module tb_soc_rst_ctrl;
             #1;
             // Leaf is still 0 across this first rising edge while sw_rst was 1
             check_mask(exp_active_mask, "SW reset synchronous edge 1 hold");
-            drive_sw_vec(8'h00);
+            drive_sw_vec(7'h00);
 
             // First rising edge after release shifts 1 into meta flop; output remains 0
             @(posedge clk);
@@ -175,39 +169,39 @@ module tb_soc_rst_ctrl;
             // Second rising edge after release deasserts leaf output synchronously
             @(posedge clk);
             #1;
-            check_mask(10'b11_1111_1111, "SW reset AASD synchronous deassertion");
+            check_mask(9'b1_1111_1111, "SW reset AASD synchronous deassertion");
         end
-        $display("[PASS] All 8 software-resettable leaves verified 1-to-1 with zero sibling disturbance");
+        $display("[PASS] All 7 software-resettable leaves verified 1-to-1 with zero sibling disturbance");
 
-        // Multi-domain simultaneous software reset & same-clock wakeup (slot[3:0] + npu + conn)
+        // Multi-domain simultaneous software reset & same-clock wakeup (slot[3:0] + conn)
         @(posedge clk);
-        drive_sw_vec(8'b0101_1111);
+        drive_sw_vec(7'b010_1111);
         #1;
-        // cpu (bit 0), bus (bit 1), fabric (bit 7), mem (bit 9) must stay 1; others 0
-        check_mask(10'b10_1000_0011, "Multi-domain SW reset assertion");
+        // cpu (bit 0), bus (bit 1), fabric (bit 6), mem (bit 8) must stay 1; others 0
+        check_mask(9'b1_0100_0011, "Multi-domain SW reset assertion");
 
         repeat (3) @(posedge clk);
-        drive_sw_vec(8'h00);
+        drive_sw_vec(7'h00);
 
         @(posedge clk);
         #1;
-        check_mask(10'b10_1000_0011, "Multi-domain SW reset stage-0 hold");
+        check_mask(9'b1_0100_0011, "Multi-domain SW reset stage-0 hold");
 
         @(posedge clk);
         #1;
-        check_mask(10'b11_1111_1111, "Multi-domain SW reset simultaneous wakeup");
+        check_mask(9'b1_1111_1111, "Multi-domain SW reset simultaneous wakeup");
         $display("[PASS] Multi-domain GPIO release woke all targeted leaves on the exact same clock edge");
 
         // Mid-run clock freeze + asynchronous POR drop while software resets are active
         @(posedge clk);
-        drive_sw_vec(8'b1000_0001);
+        drive_sw_vec(7'b100_0001);
         #2;
         clk_en = 1'b0;
         #7;
         por_rstn = 1'b0;
         #1;
-        check_mask(10'b00_0000_0000, "Stopped-clock POR override");
-        $display("[PASS] Stopped-clock POR override cleared all 10 domains immediately");
+        check_mask(9'b0_0000_0000, "Stopped-clock POR override");
+        $display("[PASS] Stopped-clock POR override cleared all 9 domains immediately");
 
         $display("=================================================================");
         if (errors == 0) begin

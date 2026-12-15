@@ -38,7 +38,6 @@ module tb_npu_xfmr_gpt_chat;
     localparam int AXI_ID_WIDTH = 8;
     localparam int M_ID_WIDTH   = AXI_ID_WIDTH;
     parameter  int RAM_ADDR_W   = 25;
-    localparam int WEIGHT_SPLIT = 8;
 
     // Pretrained Veyra2-Mango-15M-Instruct Dimensions
     localparam int NUM_LAYERS   = 8;
@@ -575,7 +574,6 @@ module tb_npu_xfmr_gpt_chat;
         .rst_efpga_connector_n_i (rst_n),
         .rst_efpga_fabric_n_i    (rst_n),
         .rst_efpga_slot_n_i      ({4{rst_n}}),
-        .rst_efpga_npu_n_i       (rst_n),
         .s_axil_mgr_awaddr       (axil_mgr_awaddr),
         .s_axil_mgr_awprot       (axil_mgr_awprot),
         .s_axil_mgr_awvalid      (axil_mgr_awvalid),

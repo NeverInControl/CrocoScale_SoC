@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+dsfsdfsdfsd`timescale 1ns / 1ps
 
 module crocoscale_soc #(
     parameter int NUM_SLOTS        = 1,          // Dynamically scales Crossbar, Bridges, and eFPGA
@@ -7,12 +7,13 @@ module crocoscale_soc #(
     parameter int AXI_ID_WIDTH     = 8
 )(
     input  logic       clk_i,        
-    input  logic       rstn_i,      // Raw async button
+    input  logic       rstn_i,          // Raw async button / POR
     output logic [7:0] gpio_o,      
     output logic       uart0_txd_o,
     input  logic       uart0_rxd_i,
-    inout  wire  [7:0] ja,          // External PMOD Header JA (eFPGA Fabric User I/O)
-    inout  wire  [7:0] jb           // External PMOD Header JB (eFPGA UART Config Rx & Activity LED)
+    inout  wire  [7:0] ja,              // External PMOD Header JA (eFPGA Fabric User I/O)
+    input  logic       efpga_cfg_rx_i,  // External eFPGA Auto-Baud UART Configuration Rx
+    output logic       efpga_cfg_led_o  // External eFPGA Configuration-Active LED
 );
 
     // ===========================================================================
@@ -33,17 +34,14 @@ module crocoscale_soc #(
     logic                      rst_mem_n;
     logic                      rst_efpga_connector_n;
     logic                      rst_efpga_fabric_n;
-    logic [NUM_SLOTS-1:0]      rst_efpga_npu_n;
     logic [NUM_SLOTS-1:0][3:0] rst_efpga_slot_n;
 
     logic [NUM_SLOTS-1:0][3:0] sw_rst_efpga_slot;
-    logic [NUM_SLOTS-1:0]      sw_rst_efpga_npu;
 
+    // con_gpio_out[12] is reserved (hardened NPU is feed-forward and reset-free)
     always_comb begin
         sw_rst_efpga_slot    = '0;
-        sw_rst_efpga_npu     = '0;
         sw_rst_efpga_slot[0] = con_gpio_out[11:8];
-        sw_rst_efpga_npu[0]  = con_gpio_out[12];
     end
 
     soc_rst_ctrl #(
@@ -54,14 +52,12 @@ module crocoscale_soc #(
         .sw_rst_mem_i            (con_gpio_out[15]),
         .sw_rst_efpga_conn_i     (con_gpio_out[14]),
         .sw_rst_efpga_fabric_i   (con_gpio_out[13]),
-        .sw_rst_efpga_npu_i      (sw_rst_efpga_npu),
         .sw_rst_efpga_slot_i     (sw_rst_efpga_slot),
         .rst_cpu_n_o             (rst_cpu_n),
         .rst_bus_n_o             (rst_bus_n),
         .rst_mem_n_o             (rst_mem_n),
         .rst_efpga_connector_n_o (rst_efpga_connector_n),
         .rst_efpga_fabric_n_o    (rst_efpga_fabric_n),
-        .rst_efpga_npu_n_o       (rst_efpga_npu_n),
         .rst_efpga_slot_n_o      (rst_efpga_slot_n)
     );
 
@@ -387,17 +383,6 @@ module crocoscale_soc #(
     end
 
     // ===========================================================================
-    // External UART Configuration & Activity LED Interface (Header JB)
-    // ===========================================================================
-    logic efpga_cfg_rx;
-    logic efpga_cfg_led;
-
-    assign jb[0]        = 1'bz;
-    assign efpga_cfg_rx = jb[0];
-    assign jb[1]        = efpga_cfg_led;
-    assign jb[7:2]      = 6'bz;
-
-    // ===========================================================================
     // eFPGA Subsystem (Encapsulated Connector & eFPGA Fabric)
     // ===========================================================================
     efpga_subsystem_top #(
@@ -409,7 +394,6 @@ module crocoscale_soc #(
         .rst_efpga_connector_n_i (rst_efpga_connector_n),
         .rst_efpga_fabric_n_i    (rst_efpga_fabric_n),
         .rst_efpga_slot_n_i      (rst_efpga_slot_n),
-        .rst_efpga_npu_n_i       (rst_efpga_npu_n),
 
         // Global Management Interface (from Manager Bridge M1)
         .s_axil_mgr_awaddr  (axil_mgr_awaddr),
@@ -496,8 +480,8 @@ module crocoscale_soc #(
         .pmod_io_oe_o       (pmod_io_oe_o),
 
         // External UART Configuration & Activity LED Interface
-        .efpga_cfg_rx_i     (efpga_cfg_rx),
-        .efpga_cfg_led_o    (efpga_cfg_led),
+        .efpga_cfg_rx_i     (efpga_cfg_rx_i),
+        .efpga_cfg_led_o    (efpga_cfg_led_o),
 
         // Interrupt Lines to CPU / SoC (5 Lines)
         .efpga_usr_irq_o    (efpga_usr_irq),

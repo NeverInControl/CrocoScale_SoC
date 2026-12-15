@@ -1,4 +1,4 @@
-/* ==============================================================================
+sdfsdf/* ==============================================================================
    Module: efpga_connector
    Description:
      AXI4 / AXI4-Lite eFPGA Slot Connector for CrocoScale SoC.
@@ -42,6 +42,7 @@ module efpga_connector #(
     parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
     parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
     parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_STABILITY   = 1'b0,
     parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0
@@ -133,10 +134,10 @@ module efpga_connector #(
     logic [NUM_SLOTS-1:0][PMP_PORT_REGIONS-1:0][31:0] p_base;
     logic [NUM_SLOTS-1:0][PMP_PORT_REGIONS-1:0][31:0] p_limit;
 
-    logic [NUM_SLOTS-1:0] wdog_cs_to_w, wdog_cs_to_r, wdog_cs_pr_w, wdog_cs_pr_r;
-    logic [NUM_SLOTS-1:0] wdog_dm_to_w, wdog_dm_to_r, wdog_dm_pr_w, wdog_dm_pr_r;
-    logic [NUM_SLOTS-1:0] wdog_cm_to_w, wdog_cm_to_r, wdog_cm_pr_w, wdog_cm_pr_r;
-    logic [NUM_SLOTS-1:0] wdog_ds_to_w, wdog_ds_to_r, wdog_ds_pr_w, wdog_ds_pr_r;
+    logic [NUM_SLOTS-1:0][8:0] wdog_dm_faults;
+    logic [NUM_SLOTS-1:0][5:0] wdog_cs_faults;
+    logic [NUM_SLOTS-1:0]      wdog_cm_fault;
+    logic [NUM_SLOTS-1:0]      wdog_ds_fault;
 
     // -------------------------------------------------------------------------
     // Management CSRs, Auto-Isolation & Directional Kill Aggregator
@@ -152,6 +153,9 @@ module efpga_connector #(
         .ENABLE_WDOG_DMA_MASTER  (ENABLE_WDOG_DMA_MASTER),
         .ENABLE_WDOG_CTRL_MASTER (ENABLE_WDOG_CTRL_MASTER),
         .ENABLE_WDOG_DMA_SLAVE   (ENABLE_WDOG_DMA_SLAVE),
+        .ENABLE_WDOG_WSTRB       (ENABLE_WDOG_WSTRB),
+        .ENABLE_WDOG_STABILITY   (ENABLE_WDOG_STABILITY),
+        .ENABLE_WDOG_OVERFLOW    (ENABLE_WDOG_OVERFLOW),
         .ENABLE_BRIDGE_CTRL      (ENABLE_BRIDGE_CTRL),
         .ENABLE_BRIDGE_DMA       (ENABLE_BRIDGE_DMA)
     ) manager_inst (
@@ -189,10 +193,10 @@ module efpga_connector #(
         .slot_pmp_r_violation_i  (pmp_r_violation),
         .slot_pmp_w_violation_i  (pmp_w_violation),
 
-        .slot_wdog_cs_to_w_i     (wdog_cs_to_w), .slot_wdog_cs_to_r_i (wdog_cs_to_r), .slot_wdog_cs_pr_w_i (wdog_cs_pr_w), .slot_wdog_cs_pr_r_i (wdog_cs_pr_r),
-        .slot_wdog_dm_to_w_i     (wdog_dm_to_w), .slot_wdog_dm_to_r_i (wdog_dm_to_r), .slot_wdog_dm_pr_w_i (wdog_dm_pr_w), .slot_wdog_dm_pr_r_i (wdog_dm_pr_r),
-        .slot_wdog_cm_to_w_i     (wdog_cm_to_w), .slot_wdog_cm_to_r_i (wdog_cm_to_r), .slot_wdog_cm_pr_w_i (wdog_cm_pr_w), .slot_wdog_cm_pr_r_i (wdog_cm_pr_r),
-        .slot_wdog_ds_to_w_i     (wdog_ds_to_w), .slot_wdog_ds_to_r_i (wdog_ds_to_r), .slot_wdog_ds_pr_w_i (wdog_ds_pr_w), .slot_wdog_ds_pr_r_i (wdog_ds_pr_r),
+        .slot_wdog_dm_faults_i   (wdog_dm_faults),
+        .slot_wdog_cs_faults_i   (wdog_cs_faults),
+        .slot_wdog_cm_fault_i    (wdog_cm_fault),
+        .slot_wdog_ds_fault_i    (wdog_ds_fault),
 
         .pmp_g_en_o              (p_g_en),
         .pmp_base_o              (p_base),
@@ -391,7 +395,7 @@ module efpga_connector #(
                 axil_watchdog_master_monitor #(
                     .ENABLE_TIMEOUT           (1'b1),
                     .ENABLE_DROPPED_VALID     (1'b1),
-                    .ENABLE_PAYLOAD_STABILITY (1'b0),
+                    .ENABLE_PAYLOAD_STABILITY (ENABLE_WDOG_STABILITY),
                     .ENABLE_OVERFLOW_CHECK    (ENABLE_WDOG_OVERFLOW),
                     .MAX_OUTSTANDING          (MAX_OUTSTANDING),
                     .WATCHDOG_LIMIT           (WATCHDOG_LIMIT)
@@ -411,13 +415,12 @@ module efpga_connector #(
                     .fault_overflow_w_o      (cm_fault_ovf_w),
                     .fault_overflow_r_o      (cm_fault_ovf_r)
                 );
-                assign wdog_cm_to_w[i] = cm_fault_to_w;
-                assign wdog_cm_to_r[i] = cm_fault_to_r;
-                assign wdog_cm_pr_w[i] = cm_fault_drop_w || cm_fault_unst_w || cm_fault_ovf_w;
-                assign wdog_cm_pr_r[i] = cm_fault_drop_r || cm_fault_unst_r || cm_fault_ovf_r;
+                assign wdog_cm_fault[i] = cm_fault_to_w | cm_fault_to_r |
+                                          cm_fault_drop_w | cm_fault_drop_r |
+                                          cm_fault_unst_w | cm_fault_unst_r |
+                                          cm_fault_ovf_w  | cm_fault_ovf_r;
             end else begin : gen_no_wdog_cm
-                assign wdog_cm_to_w[i] = 1'b0; assign wdog_cm_to_r[i] = 1'b0;
-                assign wdog_cm_pr_w[i] = 1'b0; assign wdog_cm_pr_r[i] = 1'b0;
+                assign wdog_cm_fault[i] = 1'b0;
             end
 
             // -----------------------------------------------------------------
@@ -431,7 +434,7 @@ module efpga_connector #(
                 axil_watchdog_slave_monitor #(
                     .ENABLE_TIMEOUT           (1'b1),
                     .ENABLE_DROPPED_VALID     (1'b1),
-                    .ENABLE_PAYLOAD_STABILITY (1'b0),
+                    .ENABLE_PAYLOAD_STABILITY (ENABLE_WDOG_STABILITY),
                     .ENABLE_UNSOLICITED_CHECK (1'b1),
                     .ENABLE_EXOKAY_CHECK      (1'b1),
                     .ENABLE_OVERFLOW_CHECK    (ENABLE_WDOG_OVERFLOW),
@@ -457,13 +460,16 @@ module efpga_connector #(
                     .fault_overflow_w_o      (cs_fault_ovf_w),
                     .fault_overflow_r_o      (cs_fault_ovf_r)
                 );
-                assign wdog_cs_to_w[i] = cs_fault_to_w;
-                assign wdog_cs_to_r[i] = cs_fault_to_r;
-                assign wdog_cs_pr_w[i] = cs_fault_drop_w || cs_fault_unst_w || cs_fault_uns_w || cs_fault_resp_w || cs_fault_ovf_w;
-                assign wdog_cs_pr_r[i] = cs_fault_drop_r || cs_fault_unst_r || cs_fault_uns_r || cs_fault_resp_r || cs_fault_ovf_r;
+                assign wdog_cs_faults[i] = {
+                    (cs_fault_ovf_w  | cs_fault_ovf_r),
+                    (cs_fault_unst_w | cs_fault_unst_r),
+                    (cs_fault_resp_w | cs_fault_resp_r),
+                    (cs_fault_uns_w  | cs_fault_uns_r),
+                    (cs_fault_drop_w | cs_fault_drop_r),
+                    (cs_fault_to_w   | cs_fault_to_r)
+                };
             end else begin : gen_no_wdog_cs
-                assign wdog_cs_to_w[i] = 1'b0; assign wdog_cs_to_r[i] = 1'b0;
-                assign wdog_cs_pr_w[i] = 1'b0; assign wdog_cs_pr_r[i] = 1'b0;
+                assign wdog_cs_faults[i] = 6'd0;
             end
 
             // -----------------------------------------------------------------
@@ -480,7 +486,7 @@ module efpga_connector #(
                 axi_watchdog_master_monitor #(
                     .ENABLE_TIMEOUT           (1'b1),
                     .ENABLE_DROPPED_VALID     (1'b1),
-                    .ENABLE_PAYLOAD_STABILITY (1'b0),
+                    .ENABLE_PAYLOAD_STABILITY (ENABLE_WDOG_STABILITY),
                     .ENABLE_4K_CHECK          (1'b1),
                     .ENABLE_SIZE_CHECK        (1'b1),
                     .ENABLE_BURST_CHECK       (1'b1),
@@ -529,17 +535,22 @@ module efpga_connector #(
                     .fault_precommit_w_o     (dm_precommit_w),
                     .fault_precommit_ar_o    (dm_precommit_ar)
                 );
-                assign wdog_dm_to_w[i] = dm_fault_to_w;
-                assign wdog_dm_to_r[i] = dm_fault_to_r;
-                assign wdog_dm_pr_w[i] = dm_fault_drop_w || dm_fault_unst_w || dm_fault_4k_w ||
-                                         dm_fault_size_w || dm_fault_burst_w || dm_fault_wlast ||
-                                         dm_fault_wstrb || dm_fault_ovf_w;
-                assign wdog_dm_pr_r[i] = dm_fault_drop_r || dm_fault_unst_r || dm_fault_4k_r ||
-                                         dm_fault_size_r || dm_fault_burst_r || dm_fault_ovf_r;
+                assign wdog_dm_faults[i] = {
+                    (dm_fault_ovf_w   | dm_fault_ovf_r),
+                    (dm_fault_unst_w  | dm_fault_unst_r),
+                    dm_fault_wstrb,
+                    dm_fault_wlast,
+                    (dm_fault_burst_w | dm_fault_burst_r),
+                    (dm_fault_size_w  | dm_fault_size_r),
+                    (dm_fault_4k_w    | dm_fault_4k_r),
+                    (dm_fault_drop_w  | dm_fault_drop_r),
+                    (dm_fault_to_w    | dm_fault_to_r)
+                };
             end else begin : gen_no_wdog_dm
-                assign wdog_dm_to_w[i] = 1'b0; assign wdog_dm_to_r[i] = 1'b0;
-                assign wdog_dm_pr_w[i] = 1'b0; assign wdog_dm_pr_r[i] = 1'b0;
-                assign dm_precommit_aw = 1'b0; assign dm_precommit_w  = 1'b0; assign dm_precommit_ar = 1'b0;
+                assign wdog_dm_faults[i] = 9'd0;
+                assign dm_precommit_aw   = 1'b0;
+                assign dm_precommit_w    = 1'b0;
+                assign dm_precommit_ar   = 1'b0;
             end
 
             // -----------------------------------------------------------------
@@ -553,7 +564,7 @@ module efpga_connector #(
                 axi_watchdog_slave_monitor #(
                     .ENABLE_TIMEOUT           (1'b1),
                     .ENABLE_DROPPED_VALID     (1'b1),
-                    .ENABLE_PAYLOAD_STABILITY (1'b0),
+                    .ENABLE_PAYLOAD_STABILITY (ENABLE_WDOG_STABILITY),
                     .ENABLE_UNSOLICITED_CHECK (1'b1),
                     .ENABLE_ID_RLAST_CHECK    (1'b0),
                     .ENABLE_EXOKAY_CHECK      (1'b0),
@@ -594,13 +605,13 @@ module efpga_connector #(
                     .fault_precommit_b_o     (),
                     .fault_precommit_r_o     ()
                 );
-                assign wdog_ds_to_w[i] = ds_fault_to_w;
-                assign wdog_ds_to_r[i] = ds_fault_to_r;
-                assign wdog_ds_pr_w[i] = ds_fault_drop_w || ds_fault_unst_w || ds_fault_uns_w || ds_fault_ovf_w;
-                assign wdog_ds_pr_r[i] = ds_fault_drop_r || ds_fault_unst_r || ds_fault_uns_r || ds_fault_ovf_r;
+                assign wdog_ds_fault[i] = ds_fault_to_w | ds_fault_to_r |
+                                          ds_fault_drop_w | ds_fault_drop_r |
+                                          ds_fault_unst_w | ds_fault_unst_r |
+                                          ds_fault_uns_w  | ds_fault_uns_r  |
+                                          ds_fault_ovf_w  | ds_fault_ovf_r;
             end else begin : gen_no_wdog_ds
-                assign wdog_ds_to_w[i] = 1'b0; assign wdog_ds_to_r[i] = 1'b0;
-                assign wdog_ds_pr_w[i] = 1'b0; assign wdog_ds_pr_r[i] = 1'b0;
+                assign wdog_ds_fault[i] = 1'b0;
             end
 
             // -----------------------------------------------------------------

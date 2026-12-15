@@ -15,11 +15,12 @@ module efpga_subsystem_top #(
     parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
     parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
     parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_STABILITY   = 1'b0,
     parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
     parameter bit          ENABLE_INT4_MAC         = 1'b1,
-    parameter bit          ACT_DUAL_PORT           = 1'b0,
+    parameter bit          ACT_DUAL_PORT           = 1'b1,
     parameter bit          ENABLE_CFG_LED          = 1'b1,
     parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (
@@ -28,7 +29,6 @@ module efpga_subsystem_top #(
     input  logic                                rst_efpga_connector_n_i, // Active-Low Reset for eFPGA AXI Connector (Manager, Decouplers, Watchdogs, Bridges)
     input  logic                                rst_efpga_fabric_n_i,    // Active-Low Configuration FSM Reset for eFPGA Fabric
     input  logic [NUM_SLOTS-1:0][3:0]           rst_efpga_slot_n_i,      // Active-Low Soft Resets for eFPGA User Softlogic Slots (4 per slot)
-    input  logic [NUM_SLOTS-1:0]                rst_efpga_npu_n_i,       // Active-Low Reset for Hardened NPU Complex
 
     // =========================================================================
     // AXI4-Lite Slave: Global Manager Interface
@@ -199,6 +199,7 @@ module efpga_subsystem_top #(
         .ENABLE_WDOG_CTRL_MASTER (ENABLE_WDOG_CTRL_MASTER),
         .ENABLE_WDOG_DMA_SLAVE   (ENABLE_WDOG_DMA_SLAVE),
         .ENABLE_WDOG_WSTRB       (ENABLE_WDOG_WSTRB),
+        .ENABLE_WDOG_STABILITY   (ENABLE_WDOG_STABILITY),
         .ENABLE_WDOG_OVERFLOW    (ENABLE_WDOG_OVERFLOW),
         .ENABLE_BRIDGE_CTRL      (ENABLE_BRIDGE_CTRL),
         .ENABLE_BRIDGE_DMA       (ENABLE_BRIDGE_DMA)
@@ -377,13 +378,16 @@ module efpga_subsystem_top #(
     wire        [63:0] npu_rdata;
     wire        [5:0]  npu_read_bank_sel;
     wire        [63:0] npu_wdata;
+    localparam int ACT_WORDS_EFF  = ACT_DUAL_PORT ? 512 : 1024;
+    localparam int ACT_ADDR_W_EFF = $clog2(ACT_WORDS_EFF);
+
     wire        [15:0] npu_we;
     wire signed [63:0] npu_weight_in;
-    logic       [7:0][9:0] npu_act_addr_ext;
+    logic       [7:0][ACT_ADDR_W_EFF-1:0] npu_act_addr_ext;
 
     always_comb begin
         for (int r = 0; r < 8; r++) begin
-            npu_act_addr_ext[r] = {1'b0, npu_act_addr[r*9 +: 9]};
+            npu_act_addr_ext[r] = ACT_ADDR_W_EFF'(npu_act_addr[r*9 +: 9]);
         end
     end
 
@@ -524,18 +528,17 @@ module efpga_subsystem_top #(
         .TILE_SIZE           (16),
         .ACT_HALO_PAD        (2),
         .PSUM_WORDS          (512),
-        .ACT_WORDS           (1024),
+        .ACT_DUAL_PORT       (ACT_DUAL_PORT),
+        .ACT_WORDS           (ACT_WORDS_EFF),
         .ACTIVATION_WIDTH    (8),
         .WEIGHT_WIDTH        (8),
         .PSUM_WIDTH          (32),
         .SCALE_WIDTH         (16),
         .ENABLE_INT4_MAC     (ENABLE_INT4_MAC),
-        .ACT_DUAL_PORT       (ACT_DUAL_PORT),
         .USE_LADDER_CLOCKS   (USE_LADDER_CLOCKS)
     ) npu_inst (
         .clk_i               (clk_i),
         .act_clk_i           (npu_act_clk),
-        .rst_n               (rst_efpga_npu_n_i[0]),
 
         .crossbar_sel        (npu_xbar_sel),
 
@@ -560,19 +563,22 @@ module efpga_subsystem_top #(
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
         .psum_A_addr         ({1'b0, npu_addr[15:8]}),
         .psum_A_we           (npu_we[15:8]),
+        .psum_A_re           (1'b1),
         .psum_A_wdata        (npu_wdata[63:32]),
         .psum_A_read_bank_sel(npu_read_bank_sel[5:3]),
         .psum_A_rdata        (npu_rdata[63:32]),
 
         .psum_B_addr         ({1'b0, npu_addr[7:0]}),
         .psum_B_we           (npu_we[7:0]),
+        .psum_B_re           (1'b1),
         .psum_B_wdata        (npu_wdata[31:0]),
         .psum_B_read_bank_sel(npu_read_bank_sel[2:0]),
         .psum_B_rdata        (npu_rdata[31:0]),
 
         .ext_act_sram_we     (npu_act_we),
+        .ext_act_sram_re     (8'hFF),
         .ext_act_sram_addr   (npu_act_addr_ext),
-        .ext_act_sram_waddr  ('0),
+        .ext_act_sram_waddr  (npu_act_addr_ext),
         .ext_act_sram_wdata  (npu_act_wdata),
         .act_sram_rdata      (npu_act_rdata)
     );

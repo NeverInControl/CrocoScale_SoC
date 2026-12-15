@@ -28,7 +28,6 @@ module npu_min_controller #(
     parameter int WEIGHT_WIDTH     = 8,
     parameter int PSUM_WIDTH       = 32,
     parameter int SCALE_WIDTH      = 16,
-    parameter int WEIGHT_SPLIT     = 8,
     parameter int TOTAL_PASSES     = (KERNEL_SIZE == 1) ? 1 : 9,
     parameter int AXIL_ADDR_WIDTH  = 10,
     parameter int AXI_ADDR_WIDTH   = 32,
@@ -276,8 +275,7 @@ module npu_min_controller #(
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
         .AXI_ADDR_WIDTH  (AXI_ADDR_WIDTH),
-        .AXI_DATA_WIDTH  (AXI_DATA_WIDTH),
-        .WEIGHT_SPLIT    (WEIGHT_SPLIT)
+        .AXI_DATA_WIDTH  (AXI_DATA_WIDTH)
     ) dma_inst (
         .clk_i               (clk_i),
         .rst_n               (rst_n),
@@ -342,7 +340,6 @@ module npu_min_controller #(
         .WEIGHT_WIDTH    (WEIGHT_WIDTH),
         .PSUM_WIDTH      (PSUM_WIDTH),
         .SCALE_WIDTH     (SCALE_WIDTH),
-        .WEIGHT_SPLIT    (WEIGHT_SPLIT),
         .TOTAL_PASSES    (TOTAL_PASSES)
     ) seq_inst (
         .clk_i                    (clk_i),

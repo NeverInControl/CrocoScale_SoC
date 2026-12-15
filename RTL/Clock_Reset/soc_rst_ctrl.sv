@@ -68,7 +68,6 @@ module soc_rst_ctrl #(
     input  logic                        sw_rst_mem_i,
     input  logic                        sw_rst_efpga_conn_i,
     input  logic                        sw_rst_efpga_fabric_i,
-    input  logic [NUM_SLOTS-1:0]        sw_rst_efpga_npu_i,
     input  logic [NUM_SLOTS-1:0][3:0]   sw_rst_efpga_slot_i,
 
     // Active-Low AASD Leaf Reset Outputs
@@ -77,7 +76,6 @@ module soc_rst_ctrl #(
     output logic                        rst_mem_n_o,
     output logic                        rst_efpga_connector_n_o,
     output logic                        rst_efpga_fabric_n_o,
-    output logic [NUM_SLOTS-1:0]        rst_efpga_npu_n_o,
     output logic [NUM_SLOTS-1:0][3:0]   rst_efpga_slot_n_o
 );
 
@@ -139,14 +137,6 @@ module soc_rst_ctrl #(
 
     generate
         for (genvar s = 0; s < NUM_SLOTS; s = s + 1) begin : gen_slots
-            soc_aasd_sync_n #(
-                .SYNC_STAGES (SYNC_STAGES)
-            ) u_leaf_efpga_npu (
-                .clk_i   (clk_i),
-                .arst_ni (root_rst_n & ~sw_rst_efpga_npu_i[s]),
-                .srst_no (rst_efpga_npu_n_o[s])
-            );
-
             for (genvar b = 0; b < 4; b = b + 1) begin : gen_slot_rst
                 soc_aasd_sync_n #(
                     .SYNC_STAGES (SYNC_STAGES)

@@ -33,11 +33,12 @@ module crocoscale_soc_vcu118 #(
     input  logic       clk_p_i,
     input  logic       clk_n_i,
     input  logic       rstn_i,
-    output logic [7:0] gpio_o,
+    output logic [6:0] gpio_o,          // Onboard LEDs DS6..DS12 (soc_gpio_o[6:0])
+    output logic       efpga_cfg_led_o, // Onboard LED DS13 (eFPGA Config-Active LED)
     output logic       uart0_txd_o,
     input  logic       uart0_rxd_i,
     inout  wire  [7:0] ja,
-    inout  wire  [7:0] jb
+    input  logic       efpga_cfg_rx_i   // PMOD1 J53 Pin 1: eFPGA UART Config Rx
 );
 
     // -------------------------------------------------------------------------------------------
@@ -156,7 +157,7 @@ module crocoscale_soc_vcu118 #(
     // GPIO Command Synchronizer & Multi-Bit Bus Stability Filter (sys_clk -> clk_125m)
     // -------------------------------------------------------------------------------------------
     logic [7:0] soc_gpio_o;
-    assign gpio_o = soc_gpio_o;
+    assign gpio_o = soc_gpio_o[6:0];
 
     (* ASYNC_REG = "TRUE" *) logic [7:0] gpio_sync_0;
     (* ASYNC_REG = "TRUE" *) logic [7:0] gpio_sync_1;
@@ -453,13 +454,14 @@ module crocoscale_soc_vcu118 #(
         .HW_VERSION   (HW_VERSION),
         .AXI_ID_WIDTH (AXI_ID_WIDTH)
     ) u_crocoscale_soc (
-        .clk_i       (sys_clk),
-        .rstn_i      (soc_rstn),
-        .gpio_o      (soc_gpio_o),
-        .uart0_txd_o (uart0_txd_o),
-        .uart0_rxd_i (uart0_rxd_i),
-        .ja          (ja),
-        .jb          (jb)
+        .clk_i           (sys_clk),
+        .rstn_i          (soc_rstn),
+        .gpio_o          (soc_gpio_o),
+        .uart0_txd_o     (uart0_txd_o),
+        .uart0_rxd_i     (uart0_rxd_i),
+        .ja              (ja),
+        .efpga_cfg_rx_i  (efpga_cfg_rx_i),
+        .efpga_cfg_led_o (efpga_cfg_led_o)
     );
 
 endmodule

@@ -14,6 +14,7 @@ module sram_bank #(
 )(
     input  wire                         clk_i,
     input  wire                         we,
+    input  wire                         re,
     input  wire        [ADDR_WIDTH-1:0] addr,
     input  wire        [ADDR_WIDTH-1:0] waddr,
     input  wire signed [DATA_WIDTH-1:0] wdata,
@@ -23,61 +24,12 @@ module sram_bank #(
     localparam bit DLY_TIE = 1'b1; // Required 1'b1 tie-off per IHP sg13cmos5l specification
 
     generate
-        if (DUAL_PORT && DEPTH == 1024 && DATA_WIDTH == 8) begin : gen_ihp_2p_1024x8
-            // Byte-masked RM_IHPSG13_2P_512x16: Port A = Read, Port B = Byte-Masked Write
-            wire [15:0] dout_16;
-            reg         raddr_msb_q;
-
-            always_ff @(posedge clk_i) begin
-                raddr_msb_q <= addr[9];
-            end
-
-            RM_IHPSG13_2P_512x16_c2_bm_bist u_sram_2p_512x16 (
-                .A_CLK       (clk_i),
-                .A_MEN       (1'b1),
-                .A_WEN       (1'b0),
-                .A_REN       (1'b1),
-                .A_ADDR      (addr[8:0]),
-                .A_DIN       (16'd0),
-                .A_DLY       (DLY_TIE),
-                .A_DOUT      (dout_16),
-                .A_BM        (16'd0),
-                .A_BIST_CLK  (1'b0),
-                .A_BIST_EN   (1'b0),
-                .A_BIST_MEN  (1'b0),
-                .A_BIST_WEN  (1'b0),
-                .A_BIST_REN  (1'b0),
-                .A_BIST_ADDR (9'd0),
-                .A_BIST_DIN  (16'd0),
-                .A_BIST_BM   (16'd0),
-
-                .B_CLK       (clk_i),
-                .B_MEN       (we),
-                .B_WEN       (we),
-                .B_REN       (1'b0),
-                .B_ADDR      (waddr[8:0]),
-                .B_DIN       ({wdata[7:0], wdata[7:0]}),
-                .B_DLY       (DLY_TIE),
-                .B_DOUT      (),
-                .B_BM        (waddr[9] ? 16'hFF00 : 16'h00FF),
-                .B_BIST_CLK  (1'b0),
-                .B_BIST_EN   (1'b0),
-                .B_BIST_MEN  (1'b0),
-                .B_BIST_WEN  (1'b0),
-                .B_BIST_REN  (1'b0),
-                .B_BIST_ADDR (9'd0),
-                .B_BIST_DIN  (16'd0),
-                .B_BIST_BM   (16'd0)
-            );
-
-            assign rdata = raddr_msb_q ? dout_16[15:8] : dout_16[7:0];
-
-        end else if (DUAL_PORT && DEPTH == 512 && DATA_WIDTH == 8) begin : gen_ihp_2p_512x8
+        if (DUAL_PORT && DEPTH == 512 && DATA_WIDTH == 8) begin : gen_ihp_2p_512x8
             RM_IHPSG13_2P_512x8_c2_bm_bist u_sram_2p_512x8 (
                 .A_CLK       (clk_i),
                 .A_MEN       (1'b1),
                 .A_WEN       (1'b0),
-                .A_REN       (1'b1),
+                .A_REN       (re),
                 .A_ADDR      (addr[8:0]),
                 .A_DIN       (8'd0),
                 .A_DLY       (DLY_TIE),
@@ -93,7 +45,7 @@ module sram_bank #(
                 .A_BIST_BM   (8'd0),
 
                 .B_CLK       (clk_i),
-                .B_MEN       (we),
+                .B_MEN       (1'b1),
                 .B_WEN       (we),
                 .B_REN       (1'b0),
                 .B_ADDR      (waddr[8:0]),
@@ -116,7 +68,7 @@ module sram_bank #(
                 .A_CLK       (clk_i),
                 .A_MEN       (1'b1),
                 .A_WEN       (we),
-                .A_REN       (~we),
+                .A_REN       (~we & re),
                 .A_ADDR      (addr[9:0]),
                 .A_DIN       (wdata[7:0]),
                 .A_DLY       (DLY_TIE),
@@ -137,7 +89,7 @@ module sram_bank #(
                 .A_CLK       (clk_i),
                 .A_MEN       (1'b1),
                 .A_WEN       (we),
-                .A_REN       (~we),
+                .A_REN       (~we & re),
                 .A_ADDR      (addr[8:0]),
                 .A_DIN       (wdata[7:0]),
                 .A_DLY       (DLY_TIE),
@@ -158,7 +110,7 @@ module sram_bank #(
                 .A_CLK       (clk_i),
                 .A_MEN       (1'b1),
                 .A_WEN       (we),
-                .A_REN       (~we),
+                .A_REN       (~we & re),
                 .A_ADDR      (addr[8:0]),
                 .A_DIN       (wdata[31:0]),
                 .A_DLY       (DLY_TIE),
@@ -179,7 +131,7 @@ module sram_bank #(
                 .A_CLK       (clk_i),
                 .A_MEN       (1'b1),
                 .A_WEN       (we),
-                .A_REN       (~we),
+                .A_REN       (~we & re),
                 .A_ADDR      (addr[7:0]),
                 .A_DIN       (wdata[31:0]),
                 .A_DLY       (DLY_TIE),
@@ -196,7 +148,7 @@ module sram_bank #(
             );
 
         end else begin : gen_unsupported_config
-            assign rdata = {DATA_WIDTH{1'b0}};
+            unsupported_ihp_sram_bank_configuration u_unsupported ();
         end
     endgenerate
 

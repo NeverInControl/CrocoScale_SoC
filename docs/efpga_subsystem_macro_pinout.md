@@ -16,11 +16,12 @@ module efpga_subsystem_top #(
     parameter bit          ENABLE_WDOG_CTRL_MASTER = 1'b0,
     parameter bit          ENABLE_WDOG_DMA_SLAVE   = 1'b0,
     parameter bit          ENABLE_WDOG_WSTRB       = 1'b0,
+    parameter bit          ENABLE_WDOG_STABILITY   = 1'b0,
     parameter bit          ENABLE_WDOG_OVERFLOW    = 1'b0,
     parameter bit          ENABLE_BRIDGE_CTRL      = 1'b0,
     parameter bit          ENABLE_BRIDGE_DMA       = 1'b0,
     parameter bit          ENABLE_INT4_MAC         = 1'b1,
-    parameter bit          ACT_DUAL_PORT           = 1'b0,
+    parameter bit          ACT_DUAL_PORT           = 1'b1,
     parameter bit          ENABLE_CFG_LED          = 1'b1,
     parameter int          USE_LADDER_CLOCKS       = target_config_pkg::TARGET_USE_LADDER_CLOCKS
 ) (
@@ -136,10 +137,10 @@ module efpga_subsystem_top #(
 
 
     // #########################################################################
-    // # SOUTH (49 Pins — 36p South AXI Slice + 13p in Left South Routing Channel)
+    // # SOUTH (48 Pins — 36p South AXI Slice + 12p in Left South Routing Channel)
     // #   1. South of AXI Slice (36p):
     // #      s_axil_mgr Read Data (R) Channel (rdata[31:0], rresp[1:0], rvalid, rready)
-    // #   2. Left Half of South Routing Channel (13p — All Clk, Resets & Interrupts)
+    // #   2. Left Half of South Routing Channel (12p — All Clk, Resets & Interrupts)
     // #########################################################################
 
     // =========================================================================
@@ -157,12 +158,11 @@ module efpga_subsystem_top #(
     output logic [NUM_SLOTS-1:0]                efpga_fault_irq_o,
 
     // =========================================================================
-    // Global Clock & eFPGA Subsystem Reset Domain Inputs (8 Pins — Left South Routing Channel)
+    // Global Clock & eFPGA Subsystem Reset Domain Inputs (7 Pins — Left South Routing Channel)
     // =========================================================================
     input  logic                                clk_i,
     input  logic                                rst_efpga_connector_n_i, // Active-Low Reset for eFPGA AXI Connector
     input  logic                                rst_efpga_fabric_n_i,    // Active-Low Configuration FSM Reset for eFPGA
-    input  logic [NUM_SLOTS-1:0][3:0]           rst_efpga_slot_n_i,      // Active-Low Soft Resets for User Softlogic Slots
-    input  logic [NUM_SLOTS-1:0]                rst_efpga_npu_n_i        // Active-Low Reset for Hardened NPU Complex
+    input  logic [NUM_SLOTS-1:0][3:0]           rst_efpga_slot_n_i       // Active-Low Soft Resets for User Softlogic Slots
 );
 ```
