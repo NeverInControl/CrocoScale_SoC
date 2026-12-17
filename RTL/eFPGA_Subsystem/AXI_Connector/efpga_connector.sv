@@ -94,6 +94,7 @@ module efpga_connector #(
     // Direct eFPGA Control & Configuration Status Wires
     output logic                       efpga_config_we_o,
     output logic [31:0]                efpga_config_data_o,
+    input  logic                       efpga_config_ready_i,
     output logic                       efpga_axi_cfg_clr_o,
     output logic                       efpga_uart_cfg_clr_o,
     input  logic                       efpga_axi_cfg_in_progress_i,
@@ -169,6 +170,7 @@ module efpga_connector #(
 
         .efpga_config_data_o         (efpga_config_data_o),
         .efpga_config_we_o           (efpga_config_we_o),
+        .efpga_config_ready_i        (efpga_config_ready_i),
         .efpga_axi_cfg_clr_o         (efpga_axi_cfg_clr_o),
         .efpga_uart_cfg_clr_o        (efpga_uart_cfg_clr_o),
         .efpga_axi_cfg_in_progress_i (efpga_axi_cfg_in_progress_i),

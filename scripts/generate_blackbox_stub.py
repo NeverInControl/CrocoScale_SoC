@@ -122,6 +122,8 @@ def generate_blackbox_stub(src_path: Path, dst_path: Path):
                 rhs = clk_port
         elif pname == "clk_o" and clk_port:
             rhs = clk_port
+        elif pname == "SelfWriteReady":
+            rhs = "1'b1"
         else:
             m = re.match(r"\[\s*(\d+)\s*:\s*(\d+)\s*\]", width_str)
             if m:

@@ -44,6 +44,7 @@ module tb_efpga_manager;
 
     logic [31:0] efpga_config_data_o;
     logic        efpga_config_we_o;
+    logic        efpga_config_ready_i;
     logic        efpga_axi_cfg_clr_o;
     logic        efpga_uart_cfg_clr_o;
     logic        efpga_axi_cfg_in_progress_i;
@@ -148,6 +149,7 @@ module tb_efpga_manager;
         .s_axil_rready                (m_axil_rready && !rd_full_latched),
         .efpga_config_data_o          (efpga_config_data_o),
         .efpga_config_we_o            (efpga_config_we_o),
+        .efpga_config_ready_i         (efpga_config_ready_i),
         .efpga_axi_cfg_clr_o          (efpga_axi_cfg_clr_o),
         .efpga_uart_cfg_clr_o         (efpga_uart_cfg_clr_o),
         .efpga_axi_cfg_in_progress_i  (efpga_axi_cfg_in_progress_i),
@@ -223,6 +225,7 @@ module tb_efpga_manager;
         .s_axil_rready                (m_axil_rready && rd_full_latched),
         .efpga_config_data_o          (),
         .efpga_config_we_o            (),
+        .efpga_config_ready_i         (1'b1),
         .efpga_axi_cfg_clr_o          (),
         .efpga_uart_cfg_clr_o         (),
         .efpga_axi_cfg_in_progress_i  (1'b0),
@@ -328,6 +331,7 @@ module tb_efpga_manager;
         m_axil_araddr = 0; m_axil_arprot = 0; m_axil_arvalid = 0;
         m_axil_rready = 0;
 
+        efpga_config_ready_i         = 1'b1;
         efpga_axi_cfg_in_progress_i  = 0;
         efpga_uart_cfg_in_progress_i = 0;
         efpga_axi_configured_i       = 0;
@@ -744,6 +748,106 @@ module tb_efpga_manager;
             errors++;
         end else begin
             $display("[PASS] DEBUG_OUT (0x1010) & DEBUG_IN (0x1014) verified");
+        end
+
+        // ---------------------------------------------------------------------
+        // TEST 9: Config Port Valid/Ready Backpressure & AXI-Lite Stall Control
+        // ---------------------------------------------------------------------
+        axi_write(32'h0014, 32'h0000_0080); // Clear CONFIG_COUNT to 0
+
+        // Unrelated CSR writes must not stall when ready=0 and no config word is pending
+        efpga_config_ready_i = 1'b0;
+        @(posedge clk);
+        axi_write(32'h1010, 32'h1357_2468);
+        if (slot_debug_out_o[0] !== 32'h1357_2468 || efpga_config_we_o !== 1'b0) begin
+            $display("[FAIL] Non-config CSR write affected by ready=0! dbg=0x%08X we=%b", slot_debug_out_o[0], efpga_config_we_o);
+            errors++;
+        end
+
+        // First config write fills the output register and holds data/we steady while ready=0
+        axi_write(32'h10000, 32'h1122_3344); // BE = 0x44332211
+        repeat (3) begin
+            @(posedge clk);
+            if (!efpga_config_we_o || efpga_config_data_o !== 32'h4433_2211 ||
+                m_axil_awready !== 1'b0 || m_axil_wready !== 1'b0) begin
+                $display("[FAIL] Backpressure hold violated! we=%b data=0x%08X awr=%b wr=%b",
+                         efpga_config_we_o, efpga_config_data_o, m_axil_awready, m_axil_wready);
+                errors++;
+            end
+        end
+
+        // Reads remain unblocked while a pending config write stalls write channels
+        axi_read(32'h0000, rdata);
+        if (rdata !== HW_VERSION || !efpga_config_we_o || efpga_config_data_o !== 32'h4433_2211) begin
+            $display("[FAIL] Read during config write stall failed! rdata=0x%08X we=%b data=0x%08X",
+                     rdata, efpga_config_we_o, efpga_config_data_o);
+            errors++;
+        end
+
+        // Second write must stay stalled on AW/W until ready returns high, then advance cleanly
+        begin
+            int stall_cycles;
+            stall_cycles = 0;
+            fork
+                axi_write(32'h10004, 32'h5566_7788); // BE = 0x88776655
+                begin
+                    repeat (4) begin
+                        @(posedge clk);
+                        if (m_axil_awvalid && !m_axil_awready && !m_axil_bvalid) stall_cycles++;
+                        if (!efpga_config_we_o || efpga_config_data_o !== 32'h4433_2211) begin
+                            $display("[FAIL] Held config word corrupted during AXI stall! we=%b data=0x%08X",
+                                     efpga_config_we_o, efpga_config_data_o);
+                            errors++;
+                        end
+                    end
+                    efpga_config_ready_i <= 1'b1;
+                end
+            join
+            if (stall_cycles < 3 || efpga_config_data_o !== 32'h8877_6655 || efpga_config_we_o !== 1'b0) begin
+                $display("[FAIL] Post-stall handoff mismatch! stalls=%0d data=0x%08X we=%b",
+                         stall_cycles, efpga_config_data_o, efpga_config_we_o);
+                errors++;
+            end
+        end
+
+        // Split AW-before-W arrival across a ready=0 stall
+        efpga_config_ready_i = 1'b0;
+        axi_write(32'h0008, 32'hAABB_CCDD); // Word 3 held in output register (BE = 0xDDCCBBAA)
+        @(posedge clk);
+        m_axil_awaddr  <= 32'h0008;
+        m_axil_awprot  <= 3'b000;
+        m_axil_awvalid <= 1'b1;
+        m_axil_bready  <= 1'b1;
+        repeat (3) begin
+            @(posedge clk);
+            if (m_axil_awready !== 1'b0) begin
+                $display("[FAIL] Split AW accepted while config port stalled!");
+                errors++;
+            end
+        end
+        efpga_config_ready_i <= 1'b1;
+        wait (m_axil_awready);
+        @(posedge clk);
+        m_axil_awvalid <= 1'b0;
+        repeat (2) @(posedge clk);
+        m_axil_wdata  <= 32'h0102_0304; // Word 4 (BE = 0x04030201)
+        m_axil_wstrb  <= 4'hF;
+        m_axil_wvalid <= 1'b1;
+        wait (m_axil_wready);
+        @(posedge clk);
+        m_axil_wvalid <= 1'b0;
+        wait (m_axil_bvalid);
+        @(posedge clk);
+        m_axil_bready <= 1'b0;
+        @(posedge clk);
+
+        axi_read(32'h000C, rdata);
+        if (efpga_config_data_o !== 32'h0403_0201 || efpga_config_we_o !== 1'b0 || rdata !== 32'd4) begin
+            $display("[FAIL] Split AW/W after backpressure mismatch! data=0x%08X we=%b cnt=%0d",
+                     efpga_config_data_o, efpga_config_we_o, rdata);
+            errors++;
+        end else begin
+            $display("[PASS] Config Valid/Ready Backpressure: Output retention, AXI stall, concurrent read & split AW/W verified");
         end
 
         $display("=================================================================");

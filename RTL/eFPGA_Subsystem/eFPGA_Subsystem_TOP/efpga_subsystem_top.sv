@@ -157,6 +157,7 @@ module efpga_subsystem_top #(
 
     logic [31:0]                        efpga_config_data;
     logic                               efpga_config_we;
+    logic                               efpga_config_ready;
     logic                               efpga_axi_cfg_clr;
     logic                               efpga_uart_cfg_clr;
     logic                               efpga_cfg_led_raw;
@@ -347,6 +348,7 @@ module efpga_subsystem_top #(
         // eFPGA Global Management Signals
         .efpga_config_data_o         (efpga_config_data),
         .efpga_config_we_o           (efpga_config_we),
+        .efpga_config_ready_i        (efpga_config_ready),
         .efpga_axi_cfg_clr_o         (efpga_axi_cfg_clr),
         .efpga_uart_cfg_clr_o        (efpga_uart_cfg_clr),
         .efpga_axi_cfg_in_progress_i (efpga_axi_cfg_in_progress),
@@ -418,6 +420,7 @@ module efpga_subsystem_top #(
         // Bitstream Configuration & Status
         .SelfWriteData       (efpga_config_data),
         .SelfWriteStrobe     (efpga_config_we),
+        .SelfWriteReady      (efpga_config_ready),
         .Rx                  (efpga_cfg_rx_i),
         .AxiCfgClr           (efpga_axi_cfg_clr),
         .UartCfgClr          (efpga_uart_cfg_clr),

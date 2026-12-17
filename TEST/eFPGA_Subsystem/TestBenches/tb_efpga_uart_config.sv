@@ -34,6 +34,7 @@ module tb_efpga_uart_config;
     // Manager <-> eFPGA_Config Interconnect
     wire  [31:0] efpga_config_data;
     wire         efpga_config_we;
+    wire         efpga_config_ready;
     wire         efpga_axi_cfg_clr;
     wire         efpga_uart_cfg_clr;
     wire         efpga_cfg_led;
@@ -110,6 +111,7 @@ module tb_efpga_uart_config;
         .s_axil_rready                (s_axil_rready),
         .efpga_config_data_o          (efpga_config_data),
         .efpga_config_we_o            (efpga_config_we),
+        .efpga_config_ready_i         (efpga_config_ready),
         .efpga_axi_cfg_clr_o          (efpga_axi_cfg_clr),
         .efpga_uart_cfg_clr_o         (efpga_uart_cfg_clr),
         .efpga_axi_cfg_in_progress_i  (efpga_axi_cfg_in_progress),
@@ -156,6 +158,7 @@ module tb_efpga_uart_config;
         .Rx                   (uart_rx),
         .SelfWriteData        (efpga_config_data),
         .SelfWriteStrobe      (efpga_config_we),
+        .SelfWriteReady       (efpga_config_ready),
         .AxiCfgClr            (efpga_axi_cfg_clr),
         .UartCfgClr           (efpga_uart_cfg_clr),
         .CfgInProgressLED     (efpga_cfg_led),
@@ -172,34 +175,82 @@ module tb_efpga_uart_config;
         .RowSelect            (row_select)
     );
 
-    // Simple 4-row Frame_Data_Reg capture array to verify actual latched frame contents
+    // Simple 4-row Frame_Data_Reg capture array plus strobe-stability checker
     logic [31:0] latched_frame [0:NUM_ROWS-1];
     logic [31:0] frame_shift   [0:NUM_ROWS-1];
     logic [31:0] captured_far;
-    int          frame_latch_count;
+    logic [31:0] frame_log_far  [0:15];
+    logic [31:0] frame_log_data [0:15][0:NUM_ROWS-1];
+    int          frame_log_cnt;
+    logic [31:0] prev_far;
+    logic [31:0] prev_shift    [0:NUM_ROWS-1];
+    logic        prev_lfs;
+    int          strobe_width;
+    int          strobe_protocol_errors = 0;
 
     always_ff @(posedge clk or negedge rst_fab_n) begin
         if (!rst_fab_n) begin
             for (int r = 0; r < NUM_ROWS; r++) begin
                 frame_shift[r]   <= 32'd0;
                 latched_frame[r] <= 32'd0;
+                prev_shift[r]    <= 32'd0;
             end
-            captured_far      <= 32'd0;
-            frame_latch_count <= 0;
+            captured_far           <= 32'd0;
+            prev_far               <= 32'd0;
+            frame_log_cnt          <= 0;
+            strobe_width           <= 0;
         end else begin
+            prev_far <= frame_addr_reg;
+            for (int r = 0; r < NUM_ROWS; r++) begin
+                prev_shift[r] <= frame_shift[r];
+            end
+
             if (cfg_write_strobe && (row_select >= 5'd1) && (row_select <= 5'(NUM_ROWS))) begin
                 frame_shift[row_select - 5'd1] <= cfg_write_data;
             end
             if (long_frame_strobe) begin
+                strobe_width <= strobe_width + 1;
+                if (frame_addr_reg !== prev_far) begin
+                    $display("[FAIL] FAR changed during LongFrameStrobe! prev=0x%08X cur=0x%08X", prev_far, frame_addr_reg);
+                    strobe_protocol_errors <= strobe_protocol_errors + 1;
+                end
                 for (int r = 0; r < NUM_ROWS; r++) begin
+                    if (frame_shift[r] !== prev_shift[r]) begin
+                        $display("[FAIL] FrameData row %0d changed during LongFrameStrobe!", r);
+                        strobe_protocol_errors <= strobe_protocol_errors + 1;
+                    end
                     latched_frame[r] <= frame_shift[r];
                 end
                 captured_far <= frame_addr_reg;
+                if (!prev_lfs && (frame_log_cnt < 16)) begin
+                    frame_log_far[frame_log_cnt] <= frame_addr_reg;
+                    for (int r = 0; r < NUM_ROWS; r++) begin
+                        frame_log_data[frame_log_cnt][r] <= frame_shift[r];
+                    end
+                    frame_log_cnt <= frame_log_cnt + 1;
+                end
+            end else begin
+                if (prev_lfs) begin
+                    if (strobe_width != 2) begin
+                        $display("[FAIL] LongFrameStrobe width=%0d (expected 2 cycles)!", strobe_width);
+                        strobe_protocol_errors <= strobe_protocol_errors + 1;
+                    end
+                    if (frame_addr_reg !== prev_far) begin
+                        $display("[FAIL] FAR violated 1-cycle post-strobe hold! prev=0x%08X cur=0x%08X", prev_far, frame_addr_reg);
+                        strobe_protocol_errors <= strobe_protocol_errors + 1;
+                    end
+                    for (int r = 0; r < NUM_ROWS; r++) begin
+                        if (frame_shift[r] !== prev_shift[r]) begin
+                            $display("[FAIL] FrameData row %0d violated post-strobe hold!", r);
+                            strobe_protocol_errors <= strobe_protocol_errors + 1;
+                        end
+                    end
+                end
+                strobe_width <= 0;
             end
         end
     end
 
-    logic prev_lfs;
     always_ff @(posedge clk or negedge rst_fab_n) begin
         if (!rst_fab_n) prev_lfs <= 1'b0;
         else            prev_lfs <= long_frame_strobe;
@@ -542,6 +593,152 @@ module tb_efpga_uart_config;
             errors++;
         end else begin
             $display("[PASS] CONFIG_CLR (0x0014[7]): Cleared CONFIG_COUNT to 0");
+        end
+
+        // ---------------------------------------------------------------------
+        // TEST 7: Zero-Idle Multi-Frame AXI Burst Backpressure (CONFIG_DMA_WIN)
+        // ---------------------------------------------------------------------
+        begin
+            localparam int BURST_FRAMES = 4;
+            localparam int BURST_WORDS  = 1 + BURST_FRAMES * (1 + NUM_ROWS) + 1;
+            logic [31:0] burst_be [0:BURST_WORDS-1];
+            int idx;
+            int log_base;
+            int saw_wait_strobe;
+            int saw_axil_stall;
+            int dead_gap_seen;
+
+            idx = 0;
+            burst_be[idx++] = 32'hFAB0_FAB1;
+            for (int f = 0; f < BURST_FRAMES; f++) begin
+                burst_be[idx++] = 32'h0000_0020 + 32'(f);
+                for (int r = NUM_ROWS; r >= 1; r--) begin
+                    burst_be[idx++] = (32'hA000_0000) | (32'(f) << 16) | 32'(r);
+                end
+            end
+            burst_be[idx++] = 32'h0010_0000; // DESYNC
+
+            log_base        = frame_log_cnt;
+            saw_wait_strobe = 0;
+            saw_axil_stall  = 0;
+            dead_gap_seen   = 0;
+
+            // Stream all 22 words back-to-back with zero idle cycles on AW/W/B
+            @(posedge clk);
+            s_axil_bready <= 1'b1;
+            for (int w = 0; w < BURST_WORDS; w++) begin
+                s_axil_awaddr  <= 32'h0001_0000 + (32'(w) << 2);
+                s_axil_awprot  <= 3'b000;
+                s_axil_awvalid <= 1'b1;
+                s_axil_wdata   <= be_to_le(burst_be[w]);
+                s_axil_wstrb   <= 4'hF;
+                s_axil_wvalid  <= 1'b1;
+                while (1) begin
+                    @(posedge clk);
+                    if (efpga_cfg_fsm_state == 2'd3) saw_wait_strobe++;
+                    if (s_axil_awvalid && !s_axil_awready && !s_axil_bvalid) saw_axil_stall++;
+                    if (s_axil_awready && s_axil_wready) break;
+                end
+            end
+            s_axil_awvalid <= 1'b0;
+            s_axil_wvalid  <= 1'b0;
+
+            // Wait for final B response and monitor seamless InProgress -> Configured handoff
+            while (!efpga_axi_configured) begin
+                @(posedge clk);
+                if (efpga_cfg_fsm_state == 2'd3) saw_wait_strobe++;
+                if (!efpga_axi_cfg_in_progress && !efpga_axi_configured) dead_gap_seen++;
+            end
+            s_axil_bready <= 1'b0;
+
+            axi_read(32'h000C, rdata);
+            if (rdata !== 32'(BURST_WORDS)) begin
+                $display("[FAIL] Burst CONFIG_COUNT=%0d (expected %0d)", rdata, BURST_WORDS);
+                errors++;
+            end
+            if ((frame_log_cnt - log_base) != BURST_FRAMES) begin
+                $display("[FAIL] Burst latched %0d frames (expected %0d)", frame_log_cnt - log_base, BURST_FRAMES);
+                errors++;
+            end
+            for (int f = 0; f < BURST_FRAMES; f++) begin
+                if (frame_log_far[log_base + f] !== (32'h0000_0020 + 32'(f))) begin
+                    $display("[FAIL] Burst frame %0d FAR=0x%08X (expected 0x%08X)",
+                             f, frame_log_far[log_base + f], 32'h0000_0020 + 32'(f));
+                    errors++;
+                end
+                for (int r = 0; r < NUM_ROWS; r++) begin
+                    logic [31:0] exp_word;
+                    exp_word = 32'hA000_0000 | (32'(f) << 16) | 32'(r + 1);
+                    if (frame_log_data[log_base + f][r] !== exp_word) begin
+                        $display("[FAIL] Burst frame %0d row %0d got 0x%08X (expected 0x%08X)",
+                                 f, r, frame_log_data[log_base + f][r], exp_word);
+                        errors++;
+                    end
+                end
+            end
+            if (saw_wait_strobe == 0 || saw_axil_stall == 0 || dead_gap_seen != 0) begin
+                $display("[FAIL] Burst backpressure check failed! wait_strobe=%0d axil_stalls=%0d dead_gaps=%0d",
+                         saw_wait_strobe, saw_axil_stall, dead_gap_seen);
+                errors++;
+            end else begin
+                $display("[PASS] Zero-idle 4-frame AXI burst verified (WAIT_STROBE=%0d cyc, AXI stalls=%0d cyc, 0 dead gaps)",
+                         saw_wait_strobe, saw_axil_stall);
+            end
+        end
+
+        // ---------------------------------------------------------------------
+        // TEST 8: Aborted UART Mid-Frame Timeout -> Clean AXI Recovery
+        // ---------------------------------------------------------------------
+        axi_write(32'h0014, 32'h0000_000C); // Clear AXI & UART configured flags
+        begin
+            real t_bit_abort;
+            int  log_before;
+            t_bit_abort = 137.0;
+            log_before  = frame_log_cnt;
+
+            // Send valid UART header, sync, FAR, and only 2 of 4 rows, then drop the link
+            uart_send_byte(8'h00, t_bit_abort);
+            uart_send_byte(8'hAA, t_bit_abort);
+            uart_send_byte(8'hFF, t_bit_abort);
+            uart_send_byte(8'h01, t_bit_abort);
+            uart_send_word_be(32'hFAB0_FAB1, t_bit_abort);
+            uart_send_word_be(32'h0000_0077, t_bit_abort);
+            uart_send_word_be(32'hDEAD_0004, t_bit_abort);
+            uart_send_word_be(32'hDEAD_0003, t_bit_abort);
+
+            // Wait for UART active timeout to release bus back to AXI
+            wait (!efpga_uart_cfg_in_progress);
+            repeat (4) @(posedge clk);
+
+            // Immediately run a valid AXI configuration and verify clean recovery
+            axi_write(32'h10000, be_to_le(32'hFAB0_FAB1));
+            axi_write(32'h10004, be_to_le(32'h0000_0088));
+            axi_write(32'h10008, be_to_le(32'h55AA_0004));
+            axi_write(32'h1000C, be_to_le(32'h55AA_0003));
+            axi_write(32'h10010, be_to_le(32'h55AA_0002));
+            axi_write(32'h10014, be_to_le(32'h55AA_0001));
+            axi_write(32'h10018, be_to_le(32'h0010_0000));
+
+            while (!efpga_axi_configured) @(posedge clk);
+            axi_read(32'h0010, rdata);
+            if (rdata[6:0] !== 7'b00_0_0_1_0_0 ||
+                (frame_log_cnt - log_before) != 1 ||
+                frame_log_far[log_before] !== 32'h0000_0088 ||
+                frame_log_data[log_before][0] !== 32'h55AA_0001 ||
+                frame_log_data[log_before][3] !== 32'h55AA_0004) begin
+                $display("[FAIL] Post-UART-abort AXI recovery failed! STATUS=0x%08X frames=%0d FAR=0x%08X",
+                         rdata, frame_log_cnt - log_before, frame_log_far[log_before]);
+                errors++;
+            end else begin
+                $display("[PASS] Aborted UART mid-frame timeout -> clean AXI recovery verified (STATUS=0x04)");
+            end
+        end
+
+        if (strobe_protocol_errors != 0) begin
+            $display("[FAIL] Observed %0d LongFrameStrobe stability/hold protocol errors!", strobe_protocol_errors);
+            errors += strobe_protocol_errors;
+        end else begin
+            $display("[PASS] Continuous LongFrameStrobe 2-cycle width & FAR/FrameData setup+hold monitor: 0 violations");
         end
 
         $display("=================================================================");

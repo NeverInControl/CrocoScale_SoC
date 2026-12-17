@@ -97,6 +97,7 @@ module eFPGA_top #(
     input           resetn,
     input           SelfWriteStrobe,
     input  [31:0]   SelfWriteData,
+    output          SelfWriteReady,
     input           Rx,
     input           AxiCfgClr,
     input           UartCfgClr,
@@ -161,6 +162,7 @@ module eFPGA_top #(
     assign PMOD_IO_O             = 8'h0;
     assign PMOD_IO_OE_O          = 8'h0;
     assign USR_IRQ               = 4'h0;
+    assign SelfWriteReady        = 1'b1;
     assign CfgInProgressLED      = 1'b0;
     assign AxiCfgInProgress      = 1'b0;
     assign UartCfgInProgress     = 1'b0;

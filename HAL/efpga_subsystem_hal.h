@@ -140,7 +140,7 @@ enum efpga_config_status_bits {
     EFPGA_CONFIG_STATUS_AXI_CONFIGURED    = (1U << 2),  /**< Valid AXI bitstream completed since reset/clear (RO) */
     EFPGA_CONFIG_STATUS_UART_CONFIGURED   = (1U << 3),  /**< Valid UART bitstream completed since reset/clear (RO) */
     EFPGA_CONFIG_STATUS_LAST_SRC_UART     = (1U << 4),  /**< Source of last completed bitstream: 0 = AXI, 1 = UART (RO) */
-    EFPGA_CONFIG_STATUS_FSM_STATE_SHIFT   = 5U,         /**< Direct ConfigFSM state shift (0=UNSYNCED, 1=SYNC_HDR, 2=WRITE_DATA) */
+    EFPGA_CONFIG_STATUS_FSM_STATE_SHIFT   = 5U,         /**< Direct ConfigFSM state shift (0=UNSYNCED, 1=SYNC_HDR, 2=WRITE_DATA, 3=WAIT_STROBE) */
     EFPGA_CONFIG_STATUS_FSM_STATE_MASK    = (0x3U << 5) /**< Direct ConfigFSM state bitmask (RO) */
 };
 

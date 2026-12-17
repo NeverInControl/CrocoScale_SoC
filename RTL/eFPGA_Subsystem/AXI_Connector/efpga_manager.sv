@@ -59,6 +59,7 @@ module efpga_manager #(
     // Global eFPGA Configuration Interface
     output logic [31:0] efpga_config_data_o,
     output logic        efpga_config_we_o,
+    input  logic        efpga_config_ready_i,
     output logic        efpga_axi_cfg_clr_o,
     output logic        efpga_uart_cfg_clr_o,
     input  logic        efpga_axi_cfg_in_progress_i,
@@ -130,8 +131,10 @@ module efpga_manager #(
     logic        axi_bvalid_q, axi_rvalid_q;
     logic [31:0] axi_rdata_q;
 
-    wire aw_ready_w = !aw_cap_q && !axi_bvalid_q;
-    wire w_ready_w  = !w_cap_q  && !axi_bvalid_q;
+    wire cfg_tx_stall = efpga_config_we_o && !efpga_config_ready_i;
+
+    wire aw_ready_w = !aw_cap_q && !axi_bvalid_q && !cfg_tx_stall;
+    wire w_ready_w  = !w_cap_q  && !axi_bvalid_q && !cfg_tx_stall;
     wire ar_ready_w = !axi_rvalid_q;
 
     assign s_axil_awready = aw_ready_w;
@@ -147,7 +150,7 @@ module efpga_manager #(
     wire        w_hs  = s_axil_wvalid  && w_ready_w;
     wire        ar_hs = s_axil_arvalid && ar_ready_w;
 
-    wire        wr_fire    = (aw_hs || aw_cap_q) && (w_hs || w_cap_q) && !axi_bvalid_q;
+    wire        wr_fire    = (aw_hs || aw_cap_q) && (w_hs || w_cap_q) && !axi_bvalid_q && !cfg_tx_stall;
     wire [17:0] wr_addr    = aw_cap_q ? awaddr_cap_q : local_awaddr;
     wire [31:0] wr_data    = w_cap_q  ? wdata_cap_q  : s_axil_wdata;
     wire [3:0]  wr_strb    = w_cap_q  ? wstrb_cap_q  : s_axil_wstrb;
@@ -662,7 +665,9 @@ module efpga_manager #(
             dma_awprot_reg         <= '0;
             dma_arprot_reg         <= '0;
         end else begin
-            efpga_config_we_o    <= 1'b0;
+            if (efpga_config_we_o && efpga_config_ready_i) begin
+                efpga_config_we_o <= 1'b0;
+            end
             efpga_axi_cfg_clr_o  <= 1'b0;
             efpga_uart_cfg_clr_o <= 1'b0;
 

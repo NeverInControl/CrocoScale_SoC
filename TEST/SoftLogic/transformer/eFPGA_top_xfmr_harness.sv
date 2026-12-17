@@ -119,6 +119,7 @@ module eFPGA_top #(
     input  wire         resetn,
     input  wire         SelfWriteStrobe,
     input  wire  [31:0] SelfWriteData,
+    output wire         SelfWriteReady,
     input  wire         Rx,
     input  wire         AxiCfgClr,
     input  wire         UartCfgClr,
@@ -139,6 +140,7 @@ module eFPGA_top #(
 
     wire unused_cfg_ok = &{1'b0, NPU_OUT_ACT, resetn, SelfWriteStrobe, SelfWriteData, Rx, AxiCfgClr, UartCfgClr};
 
+    assign SelfWriteReady    = 1'b1;
     assign CfgInProgressLED  = 1'b0;
     assign AxiCfgInProgress  = 1'b0;
     assign UartCfgInProgress = 1'b0;
