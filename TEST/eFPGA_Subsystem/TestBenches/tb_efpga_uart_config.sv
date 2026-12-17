@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+asdasdasdad`timescale 1ns / 1ps
 
 module tb_efpga_uart_config;
 
@@ -732,6 +732,61 @@ module tb_efpga_uart_config;
             end else begin
                 $display("[PASS] Aborted UART mid-frame timeout -> clean AXI recovery verified (STATUS=0x04)");
             end
+        end
+
+        // ---------------------------------------------------------------------
+        // TEST 9: Exact UART_ComActive Falling-Edge AXI Sync Word Retention
+        // ---------------------------------------------------------------------
+        axi_write(32'h0014, 32'h0000_000C); // Clear AXI & UART configured flags
+        begin
+            real t_bit_edge;
+            logic ready_on_fall_edge;
+            t_bit_edge = 137.0;
+
+            // Complete a normal 1-frame UART transfer so ConfigFSM is already UNSYNCED during tail
+            uart_send_byte(8'h00, t_bit_edge);
+            uart_send_byte(8'hAA, t_bit_edge);
+            uart_send_byte(8'hFF, t_bit_edge);
+            uart_send_byte(8'h01, t_bit_edge);
+            uart_send_word_be(32'hFAB0_FAB1, t_bit_edge);
+            uart_send_word_be(32'h0000_0033, t_bit_edge);
+            uart_send_word_be(32'h3333_0004, t_bit_edge);
+            uart_send_word_be(32'h3333_0003, t_bit_edge);
+            uart_send_word_be(32'h3333_0002, t_bit_edge);
+            uart_send_word_be(32'h3333_0001, t_bit_edge);
+            uart_send_word_be(32'h0010_0000, t_bit_edge);
+
+            wait (efpga_uart_configured);
+
+            // Launch 0xFAB0_FAB1 on the exact cycle rx_timeout drops UART_ComActive (1 -> 0)
+            wait (u_cfg.INST_config_UART.rx_timeout === 1'b1);
+            s_axil_awaddr  <= 32'h0001_0000;
+            s_axil_awprot  <= 3'b000;
+            s_axil_awvalid <= 1'b1;
+            s_axil_wdata   <= be_to_le(32'hFAB0_FAB1);
+            s_axil_wstrb   <= 4'hF;
+            s_axil_wvalid  <= 1'b1;
+            s_axil_bready  <= 1'b1;
+            @(posedge clk);
+            s_axil_awvalid <= 1'b0;
+            s_axil_wvalid  <= 1'b0;
+            #1;
+            ready_on_fall_edge = efpga_config_ready;
+            @(posedge clk);
+            s_axil_bready <= 1'b0;
+            repeat (2) @(posedge clk);
+
+            if (ready_on_fall_edge !== 1'b0 || efpga_cfg_fsm_state !== 2'd1 || efpga_config_we !== 1'b0) begin
+                $display("[FAIL] UART falling-edge sync handoff failed! ready_on_fall=%b fsm=%0d we=%b",
+                         ready_on_fall_edge, efpga_cfg_fsm_state, efpga_config_we);
+                errors++;
+            end else begin
+                $display("[PASS] Exact UART_ComActive falling-edge handoff: SelfWriteReady=0 held 0xFAB0_FAB1 for 1 cyc -> FSM=SYNC_HEADER");
+            end
+
+            // Return ConfigFSM to UNSYNCED cleanly
+            axi_write(32'h10004, be_to_le(32'h0010_0000));
+            repeat (2) @(posedge clk);
         end
 
         if (strobe_protocol_errors != 0) begin
