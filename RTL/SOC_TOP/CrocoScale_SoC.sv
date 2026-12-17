@@ -1,4 +1,4 @@
-dsfsdfsdfsd`timescale 1ns / 1ps
+`timescale 1ns / 1ps
 
 module crocoscale_soc #(
     parameter int NUM_SLOTS        = 1,          // Dynamically scales Crossbar, Bridges, and eFPGA
