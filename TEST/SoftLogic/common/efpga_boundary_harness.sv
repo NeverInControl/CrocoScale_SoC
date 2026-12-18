@@ -17,7 +17,7 @@
 //       1x NPU_ACCUM_SRAM_BEL          (Cols 5..9:   Port A, 9b addr, BYPASS_IN/OUT_REG)
 //   - East Edge:
 //       8x NPU_SLICE_DATA_SRAM_BEL_1P  (ACT_DUAL_PORT=0: 10b addr, BYPASS_IN/OUT_REG)
-//       or NPU_SLICE_DATA_SRAM_BEL_2P  (ACT_DUAL_PORT=1: 9b raddr + 9b waddr)
+//       or NPU_SLICE_DATA_SRAM_BEL     (ACT_DUAL_PORT=1: 9b raddr + 9b waddr)
 //   - South Edge:
 //       1x NPU_ACCUM_SRAM_BEL          (Cols 5..9:   Port B, 9b addr, BYPASS_IN/OUT_REG)
 //       4x SOC_DEBUG_CTRL_BEL          (Cols 1..4:   Slots 0..3, BYPASS_RST/IRQ/IN/OUT)
@@ -412,7 +412,7 @@ module efpga_boundary_harness #(
         .NPU_COMPUTE_BANK_SWAP (npu_compute_bank_swap),
         .NPU_ACT_UNSIGNED      (npu_act_unsigned),
         .NPU_WEIGHT_UNSIGNED   (npu_weight_unsigned),
-        .NPU_ACT_INT4_EN       (npu_act_int4_en),
+        .NPU_ACT_INT_FOUR_EN   (npu_act_int4_en),
         .NPU_PSUM_IN_SHIFT     (npu_psum_in_shift),
         .NPU_PSUM_RDATA_MODE   (npu_psum_rdata_mode),
 
@@ -426,7 +426,7 @@ module efpga_boundary_harness #(
         .FAB_COMPUTE_BANK_SWAP (fab_npu_compute_bank_swap),
         .FAB_ACT_UNSIGNED      (fab_npu_act_unsigned),
         .FAB_WEIGHT_UNSIGNED   (fab_npu_weight_unsigned),
-        .FAB_ACT_INT4_EN       (fab_npu_act_int4_en),
+        .FAB_ACT_INT_FOUR_EN   (fab_npu_act_int4_en),
         .FAB_PSUM_IN_SHIFT     (fab_npu_psum_in_shift),
         .FAB_PSUM_RDATA_MODE   (fab_npu_psum_rdata_mode),
 
@@ -485,7 +485,7 @@ module efpga_boundary_harness #(
     generate
         for (genvar r = 0; r < ARRAY_HEIGHT; r = r + 1) begin : gen_slice
             if (ACT_DUAL_PORT) begin : gen_2p_bel
-                NPU_SLICE_DATA_SRAM_BEL_2P #(
+                NPU_SLICE_DATA_SRAM_BEL #(
                     .NoConfigBits(11)
                 ) u_slice_bel (
                     .NPU_ACT_ADDR        (npu_ext_act_sram_addr[r]),

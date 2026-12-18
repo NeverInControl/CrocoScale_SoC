@@ -323,22 +323,6 @@ set_case_analysis 0 [get_pins -quiet [list \
 ]]
 
 set_case_analysis 1 [get_pins -quiet [list \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -350,35 +334,35 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -390,35 +374,35 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -430,35 +414,35 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -470,40 +454,37 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
@@ -515,36 +496,36 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
@@ -556,29 +537,36 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -586,39 +574,39 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
@@ -626,302 +614,310 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -943,29 +939,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -980,24 +975,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1019,29 +1015,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1056,24 +1051,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1095,29 +1091,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1132,24 +1127,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1171,29 +1167,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1208,24 +1203,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1247,29 +1243,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1284,24 +1279,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1323,29 +1319,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1360,24 +1355,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1399,29 +1395,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1436,24 +1431,25 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
@@ -1475,29 +1471,28 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
@@ -1512,19 +1507,24 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Tile_X0Y0_EXT_PMOD_0/Inst_EXT_PMOD_0_ConfigMem/Inst_frame0_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Tile_X0Y0_EXT_PMOD_0/Inst_EXT_PMOD_0_ConfigMem/Inst_frame0_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Tile_X0Y0_EXT_PMOD_0/Inst_EXT_PMOD_0_ConfigMem/Inst_frame0_bit10/Q_reg/Q \
@@ -2235,8 +2235,6 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame0_bit4/Q_reg/Q \
@@ -2309,6 +2307,8 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X2Y0_NPU_ACCUM_N_2/Inst_NPU_ACCUM_N_2_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X3Y0_NPU_ACCUM_N_3/Inst_NPU_ACCUM_N_3_ConfigMem/Inst_frame0_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X3Y0_NPU_ACCUM_N_3/Inst_NPU_ACCUM_N_3_ConfigMem/Inst_frame0_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y0_NPU_ACCUM_N/Tile_X3Y0_NPU_ACCUM_N_3/Inst_NPU_ACCUM_N_3_ConfigMem/Inst_frame0_bit10/Q_reg/Q \
@@ -2555,8 +2555,6 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame0_bit4/Q_reg/Q \
@@ -2629,6 +2627,8 @@ set_case_analysis 1 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X2Y0_NPU_ACCUM_S_2/Inst_NPU_ACCUM_S_2_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X3Y0_NPU_ACCUM_S_3/Inst_NPU_ACCUM_S_3_ConfigMem/Inst_frame0_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X3Y0_NPU_ACCUM_S_3/Inst_NPU_ACCUM_S_3_ConfigMem/Inst_frame0_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X5Y17_NPU_ACCUM_S/Tile_X3Y0_NPU_ACCUM_S_3/Inst_NPU_ACCUM_S_3_ConfigMem/Inst_frame0_bit10/Q_reg/Q \
@@ -2736,21 +2736,37 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -2762,35 +2778,29 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -2805,18 +2815,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y0_AXIL_S_IO_W_5/Inst_AXIL_S_IO_W_5_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -2864,21 +2864,37 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -2890,35 +2906,29 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -2933,18 +2943,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y1_AXIL_S_IO_W_4/Inst_AXIL_S_IO_W_4_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -2992,21 +2992,37 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -3018,35 +3034,29 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -3061,18 +3071,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y2_AXIL_S_IO_W_3/Inst_AXIL_S_IO_W_3_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -3120,21 +3120,37 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -3146,35 +3162,29 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -3189,18 +3199,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -3224,6 +3224,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame7_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame7_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y3_AXIL_S_IO_W_2/Inst_AXIL_S_IO_W_2_ConfigMem/Inst_frame7_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit11/Q_reg/Q \
@@ -3235,6 +3236,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit22/Q_reg/Q \
@@ -3246,27 +3248,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -3277,38 +3296,25 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -3329,13 +3335,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -3352,6 +3352,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame7_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame7_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y4_AXIL_S_IO_W_1/Inst_AXIL_S_IO_W_1_ConfigMem/Inst_frame7_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit11/Q_reg/Q \
@@ -3363,6 +3364,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit22/Q_reg/Q \
@@ -3376,26 +3378,43 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -3406,39 +3425,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
@@ -3461,11 +3465,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y11_AXIL_S_IO_W/Tile_X0Y5_AXIL_S_IO_W_0/Inst_AXIL_S_IO_W_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -3538,6 +3538,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame4_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -3588,9 +3589,12 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
@@ -3614,13 +3618,9 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y0_AXI_M_IO_W_9/Inst_AXI_M_IO_W_9_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
@@ -3660,13 +3660,22 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
@@ -3677,8 +3686,11 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -3686,61 +3698,49 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y1_AXI_M_IO_W_8/Inst_AXI_M_IO_W_8_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -3788,13 +3788,22 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
@@ -3805,8 +3814,11 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
@@ -3814,61 +3826,49 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y2_AXI_M_IO_W_7/Inst_AXI_M_IO_W_7_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
@@ -3912,12 +3912,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -3931,32 +3938,42 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -3964,44 +3981,27 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y3_AXI_M_IO_W_6/Inst_AXI_M_IO_W_6_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -4038,14 +4038,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4059,33 +4064,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4093,43 +4109,27 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y4_AXI_M_IO_W_5/Inst_AXI_M_IO_W_5_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4168,8 +4168,11 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
@@ -4177,6 +4180,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4190,33 +4194,45 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit12/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4224,42 +4240,26 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y5_AXI_M_IO_W_4/Inst_AXI_M_IO_W_4_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4302,14 +4302,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4323,30 +4328,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4354,42 +4373,23 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y6_AXI_M_IO_W_3/Inst_AXI_M_IO_W_3_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4430,14 +4430,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4451,30 +4456,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4482,42 +4501,23 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y7_AXI_M_IO_W_2/Inst_AXI_M_IO_W_2_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4558,14 +4558,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4579,30 +4584,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4610,42 +4629,23 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y8_AXI_M_IO_W_1/Inst_AXI_M_IO_W_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4686,14 +4686,19 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit22/Q_reg/Q \
@@ -4707,30 +4712,44 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit19/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit3/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
@@ -4738,42 +4757,23 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit11/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit13/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit15/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit17/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit19/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit20/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit21/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit22/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit23/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit24/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
@@ -4808,18 +4808,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X0Y1_AXI_M_IO_W/Tile_X0Y9_AXI_M_IO_W_0/Inst_AXI_M_IO_W_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -4857,21 +4853,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -4904,6 +4896,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -4934,17 +4928,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -4958,16 +4953,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -4983,25 +4976,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5023,11 +5015,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -5066,20 +5054,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y11_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -5117,21 +5113,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5164,6 +5156,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -5194,17 +5188,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -5218,16 +5213,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -5243,25 +5236,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5283,11 +5275,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -5326,20 +5314,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y13_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -5377,21 +5373,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5424,6 +5416,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -5454,17 +5448,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -5478,16 +5473,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -5503,25 +5496,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5543,11 +5535,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -5586,20 +5574,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y15_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -5637,21 +5633,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5684,6 +5676,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -5714,17 +5708,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -5738,16 +5733,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -5763,25 +5756,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5803,11 +5795,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -5846,20 +5834,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y1_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -5897,21 +5893,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -5944,6 +5936,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -5974,17 +5968,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -5998,16 +5993,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -6023,25 +6016,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6063,11 +6055,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -6106,20 +6094,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y3_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -6157,21 +6153,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6204,6 +6196,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -6234,17 +6228,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -6258,16 +6253,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -6283,25 +6276,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6323,11 +6315,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -6366,20 +6354,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y5_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -6417,21 +6413,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6464,6 +6456,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -6494,17 +6488,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -6518,16 +6513,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -6543,25 +6536,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6583,11 +6575,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -6626,20 +6614,28 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y7_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame2_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame3_bit19/Q_reg/Q \
@@ -6677,21 +6673,17 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit8/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6724,6 +6716,8 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame6_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit0/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit12/Q_reg/Q \
@@ -6754,17 +6748,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit2/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit4/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit6/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame2_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y0_NPU_SLICE_1/Inst_NPU_SLICE_1_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit12/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit14/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit17/Q_reg/Q \
@@ -6778,16 +6773,14 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit31/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit5/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame3_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit1/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit10/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit11/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit13/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit15/Q_reg/Q \
@@ -6803,25 +6796,24 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame4_bit9/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit0/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit1/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit11/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit13/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit14/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit15/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit17/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit18/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit19/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit2/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit21/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit23/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit25/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit28/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit29/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit3/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit30/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit31/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit5/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit6/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit7/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame5_bit9/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit0/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit1/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit10/Q_reg/Q \
@@ -6843,11 +6835,7 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit25/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit26/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit27/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit28/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit29/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit3/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit30/Q_reg/Q \
-    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit4/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit5/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame6_bit6/Q_reg/Q \
@@ -6886,6 +6874,18 @@ set_case_analysis 0 [get_pins -quiet [list \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit7/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit8/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame7_bit9/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit20/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit21/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit22/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit23/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit24/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit25/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit26/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit27/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit28/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit29/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit30/Q_reg/Q \
+    u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X10Y9_NPU_SLICE/Tile_X0Y1_NPU_SLICE_0/Inst_NPU_SLICE_0_ConfigMem/Inst_frame8_bit31/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Inst_EXT_PMOD_ConfigMem/Inst_frame3_bit15/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Inst_EXT_PMOD_ConfigMem/Inst_frame3_bit16/Q_reg/Q \
     u_crocoscale_soc/efpga_subsystem_top_inst/fabric_inst/eFPGA_inst/Tile_X1Y0_EXT_PMOD/Inst_EXT_PMOD_ConfigMem/Inst_frame3_bit17/Q_reg/Q \

@@ -68,25 +68,32 @@ module eFPGA_top #(
     input  [31:0]   DEBUG_OUT,
     output [7:0]    FAB_USER_CLK,
     output [71:0]   NPU_ACT_ADDR,
+    output [0:0]    NPU_ACT_INT_FOUR_EN,
     input  [63:0]   NPU_ACT_RDATA,
+    output [7:0]    NPU_ACT_RE,
+    output [0:0]    NPU_ACT_UNSIGNED,
+    output [71:0]   NPU_ACT_WADDR,
     output [63:0]   NPU_ACT_WDATA,
     output [7:0]    NPU_ACT_WE,
-    output [15:0]   NPU_ADDR,
+    output [17:0]   NPU_ADDR,
     output [0:0]    NPU_ARRAY_EN,
     output [0:0]    NPU_COMPUTE_BANK_SWAP,
-    input  [63:0]   NPU_OUT_ACT,
+    output [1:0]    NPU_PSUM_IN_SHIFT,
     output [0:0]    NPU_PSUM_LUT_EN,
+    output [1:0]    NPU_PSUM_RDATA_MODE,
     output [0:0]    NPU_PSUM_SKEW_EN,
     output [0:0]    NPU_PSUM_SYSTOLIC_EN,
     output [0:0]    NPU_QUANT_SHIFT_EN,
     output [29:0]   NPU_QUANT_SHIFT_IN,
     input  [63:0]   NPU_RDATA,
+    output [1:0]    NPU_RE,
     output [5:0]    NPU_READ_BANK_SEL,
     output [0:0]    NPU_SWAP_WEIGHTS,
     output [63:0]   NPU_WDATA,
     output [15:0]   NPU_WE,
     output [63:0]   NPU_WEIGHT_IN,
     output [7:0]    NPU_WEIGHT_SHIFT_EN,
+    output [0:0]    NPU_WEIGHT_UNSIGNED,
     output [31:0]   NPU_XBAR_SEL,
     input  [7:0]    PMOD_IO_I,
     output [7:0]    PMOD_IO_O,
@@ -97,8 +104,8 @@ module eFPGA_top #(
     input           resetn,
     input           SelfWriteStrobe,
     input  [31:0]   SelfWriteData,
-    output          SelfWriteReady,
     input           Rx,
+    output          SelfWriteReady,
     input           AxiCfgClr,
     input           UartCfgClr,
     output          CfgInProgressLED,
@@ -142,22 +149,30 @@ module eFPGA_top #(
     assign DEBUG_IN              = 32'h0;
     assign FAB_USER_CLK          = {8{CLK}};
     assign NPU_ACT_ADDR          = 72'h0;
+    assign NPU_ACT_INT_FOUR_EN   = 1'b0;
+    assign NPU_ACT_RE            = 8'h0;
+    assign NPU_ACT_UNSIGNED      = 1'b0;
+    assign NPU_ACT_WADDR         = 72'h0;
     assign NPU_ACT_WDATA         = 64'h0;
     assign NPU_ACT_WE            = 8'h0;
-    assign NPU_ADDR              = 16'h0;
+    assign NPU_ADDR              = 18'h0;
     assign NPU_ARRAY_EN          = 1'b0;
     assign NPU_COMPUTE_BANK_SWAP = 1'b0;
+    assign NPU_PSUM_IN_SHIFT     = 2'b00;
     assign NPU_PSUM_LUT_EN       = 1'b0;
+    assign NPU_PSUM_RDATA_MODE   = 2'b00;
     assign NPU_PSUM_SKEW_EN      = 1'b0;
     assign NPU_PSUM_SYSTOLIC_EN  = 1'b0;
     assign NPU_QUANT_SHIFT_EN    = 1'b0;
     assign NPU_QUANT_SHIFT_IN    = 30'h0;
+    assign NPU_RE                = 2'b00;
     assign NPU_READ_BANK_SEL     = 6'h0;
     assign NPU_SWAP_WEIGHTS      = 1'b0;
     assign NPU_WDATA             = 64'h0;
     assign NPU_WE                = 16'h0;
     assign NPU_WEIGHT_IN         = 64'h0;
     assign NPU_WEIGHT_SHIFT_EN   = 8'h0;
+    assign NPU_WEIGHT_UNSIGNED   = 1'b0;
     assign NPU_XBAR_SEL          = 32'h0;
     assign PMOD_IO_O             = 8'h0;
     assign PMOD_IO_OE_O          = 8'h0;

@@ -86,25 +86,32 @@ module eFPGA_top #(
 
     // Dedicated NPU Complex Interconnect
     output wire  [71:0] NPU_ACT_ADDR,
+    output wire  [0:0]  NPU_ACT_INT_FOUR_EN,
     input  wire  [63:0] NPU_ACT_RDATA,
+    output wire  [7:0]  NPU_ACT_RE,
+    output wire  [0:0]  NPU_ACT_UNSIGNED,
+    output wire  [71:0] NPU_ACT_WADDR,
     output wire  [63:0] NPU_ACT_WDATA,
     output wire  [7:0]  NPU_ACT_WE,
-    output wire  [15:0] NPU_ADDR,
+    output wire  [17:0] NPU_ADDR,
     output wire  [0:0]  NPU_ARRAY_EN,
     output wire  [0:0]  NPU_COMPUTE_BANK_SWAP,
-    input  wire  [63:0] NPU_OUT_ACT,
+    output wire  [1:0]  NPU_PSUM_IN_SHIFT,
     output wire  [0:0]  NPU_PSUM_LUT_EN,
+    output wire  [1:0]  NPU_PSUM_RDATA_MODE,
     output wire  [0:0]  NPU_PSUM_SKEW_EN,
     output wire  [0:0]  NPU_PSUM_SYSTOLIC_EN,
     output wire  [0:0]  NPU_QUANT_SHIFT_EN,
     output wire  [29:0] NPU_QUANT_SHIFT_IN,
     input  wire  [63:0] NPU_RDATA,
+    output wire  [1:0]  NPU_RE,
     output wire  [5:0]  NPU_READ_BANK_SEL,
     output wire  [0:0]  NPU_SWAP_WEIGHTS,
     output wire  [63:0] NPU_WDATA,
     output wire  [15:0] NPU_WE,
     output wire  [63:0] NPU_WEIGHT_IN,
     output wire  [7:0]  NPU_WEIGHT_SHIFT_EN,
+    output wire  [0:0]  NPU_WEIGHT_UNSIGNED,
     output wire  [31:0] NPU_XBAR_SEL,
 
     // External PMOD Padring & Slot Signals
@@ -148,7 +155,6 @@ module eFPGA_top #(
     assign UartConfigured    = 1'b0;
     assign LastCfgSrc        = 1'b0;
     assign CfgFsmState       = 2'd0;
-    wire unused_npu_out_act_ok = &{1'b0, NPU_OUT_ACT};
 
     // Internal Fabric-Facing Wires (Boundary BELs <-> Soft-Logic Sequencer)
     wire [9:0]  fab_axil_awaddr;
@@ -215,6 +221,7 @@ module eFPGA_top #(
     wire        [ARRAY_HEIGHT-1:0]                   fab_ext_act_sram_we;
     wire        [ARRAY_HEIGHT-1:0][8:0]              fab_ext_act_sram_addr;
     wire        [ARRAY_HEIGHT-1:0][8:0]              npu_ext_act_sram_addr_w;
+    wire        [ARRAY_HEIGHT-1:0][8:0]              npu_ext_act_sram_waddr_w;
     wire        [8:0]                                npu_psum_A_addr_w, npu_psum_B_addr_w;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_ext_act_sram_wdata;
     wire        [ARRAY_HEIGHT-1:0][ACTIVATION_WIDTH-1:0] fab_act_sram_rdata;
@@ -224,10 +231,11 @@ module eFPGA_top #(
 
     generate
         for (genvar gr = 0; gr < ARRAY_HEIGHT; gr++) begin : gen_legacy_act_addr
-            assign NPU_ACT_ADDR[gr*9 +: 9] = npu_ext_act_sram_addr_w[gr];
+            assign NPU_ACT_ADDR[gr*9 +: 9]  = npu_ext_act_sram_addr_w[gr];
+            assign NPU_ACT_WADDR[gr*9 +: 9] = npu_ext_act_sram_waddr_w[gr];
         end
     endgenerate
-    assign NPU_ADDR = {npu_psum_A_addr_w[7:0], npu_psum_B_addr_w[7:0]};
+    assign NPU_ADDR = {npu_psum_A_addr_w, npu_psum_B_addr_w};
 
     // 1. Physical Perimeter BEL Boundary Harness
     efpga_boundary_harness #(
@@ -312,31 +320,31 @@ module eFPGA_top #(
         .npu_swap_weights        (NPU_SWAP_WEIGHTS),
         .npu_quant_shift_in      (NPU_QUANT_SHIFT_IN),
         .npu_quant_shift_en      (NPU_QUANT_SHIFT_EN),
-        .npu_act_unsigned        (),
-        .npu_weight_unsigned     (),
-        .npu_act_int4_en         (),
-        .npu_psum_in_shift       (),
-        .npu_psum_rdata_mode     (),
+        .npu_act_unsigned        (NPU_ACT_UNSIGNED),
+        .npu_weight_unsigned     (NPU_WEIGHT_UNSIGNED),
+        .npu_act_int4_en         (NPU_ACT_INT_FOUR_EN),
+        .npu_psum_in_shift       (NPU_PSUM_IN_SHIFT),
+        .npu_psum_rdata_mode     (NPU_PSUM_RDATA_MODE),
         .npu_crossbar_sel        (NPU_XBAR_SEL),
         .npu_weight_shift_in     (NPU_WEIGHT_IN),
         .npu_weight_shift_en     (NPU_WEIGHT_SHIFT_EN),
         .npu_ext_act_sram_we     (NPU_ACT_WE),
-        .npu_ext_act_sram_re     (),
+        .npu_ext_act_sram_re     (NPU_ACT_RE),
         .npu_ext_act_sram_addr   (npu_ext_act_sram_addr_w),
-        .npu_ext_act_sram_waddr  (),
+        .npu_ext_act_sram_waddr  (npu_ext_act_sram_waddr_w),
         .npu_ext_act_sram_wdata  (NPU_ACT_WDATA),
         .npu_act_sram_rdata      (NPU_ACT_RDATA),
         // North (Tile_X5Y0_NPU_ACCUM_N) occupies the upper slice of eFPGA_top;
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
         .npu_psum_A_addr         (npu_psum_A_addr_w),
         .npu_psum_A_we           (NPU_WE[15:8]),
-        .npu_psum_A_re           (),
+        .npu_psum_A_re           (NPU_RE[1]),
         .npu_psum_A_wdata        (NPU_WDATA[63:32]),
         .npu_psum_A_read_bank_sel(NPU_READ_BANK_SEL[5:3]),
         .npu_psum_A_rdata        (NPU_RDATA[63:32]),
         .npu_psum_B_addr         (npu_psum_B_addr_w),
         .npu_psum_B_we           (NPU_WE[7:0]),
-        .npu_psum_B_re           (),
+        .npu_psum_B_re           (NPU_RE[0]),
         .npu_psum_B_wdata        (NPU_WDATA[31:0]),
         .npu_psum_B_read_bank_sel(NPU_READ_BANK_SEL[2:0]),
         .npu_psum_B_rdata        (NPU_RDATA[31:0]),

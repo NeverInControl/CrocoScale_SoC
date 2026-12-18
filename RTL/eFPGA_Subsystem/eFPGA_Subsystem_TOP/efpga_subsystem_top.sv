@@ -373,10 +373,13 @@ module efpga_subsystem_top #(
     // Interconnect Buses (eFPGA Fabric <-> NPU Complex)
     wire        [7:0]  npu_act_clk;
     wire        [71:0] npu_act_addr;
+    wire        [71:0] npu_act_waddr;
     wire        [63:0] npu_act_rdata;
     wire        [63:0] npu_act_wdata;
     wire        [7:0]  npu_act_we;
-    wire        [15:0] npu_addr;
+    wire        [7:0]  npu_act_re;
+    wire        [17:0] npu_addr;
+    wire        [1:0]  npu_re;
     wire        [63:0] npu_rdata;
     wire        [5:0]  npu_read_bank_sel;
     wire        [63:0] npu_wdata;
@@ -386,10 +389,12 @@ module efpga_subsystem_top #(
     wire        [15:0] npu_we;
     wire signed [63:0] npu_weight_in;
     logic       [7:0][ACT_ADDR_W_EFF-1:0] npu_act_addr_ext;
+    logic       [7:0][ACT_ADDR_W_EFF-1:0] npu_act_waddr_ext;
 
     always_comb begin
         for (int r = 0; r < 8; r++) begin
-            npu_act_addr_ext[r] = ACT_ADDR_W_EFF'(npu_act_addr[r*9 +: 9]);
+            npu_act_addr_ext[r]  = ACT_ADDR_W_EFF'(npu_act_addr[r*9 +: 9]);
+            npu_act_waddr_ext[r] = ACT_ADDR_W_EFF'(npu_act_waddr[r*9 +: 9]);
         end
     end
 
@@ -401,6 +406,11 @@ module efpga_subsystem_top #(
     wire               npu_compute_bank_swap;
     wire        [29:0] npu_quant_shift_in;
     wire               npu_quant_shift_en;
+    wire               npu_act_unsigned;
+    wire               npu_weight_unsigned;
+    wire               npu_act_int4_en;
+    wire        [1:0]  npu_psum_in_shift;
+    wire        [1:0]  npu_psum_rdata_mode;
     wire        [31:0] npu_xbar_sel;
     wire        [7:0]  npu_weight_shift_en;
 
@@ -505,21 +515,28 @@ module efpga_subsystem_top #(
         .NPU_SWAP_WEIGHTS    (npu_swap_weights),
         .NPU_QUANT_SHIFT_EN  (npu_quant_shift_en),
         .NPU_QUANT_SHIFT_IN  (npu_quant_shift_in),
+        .NPU_ACT_UNSIGNED    (npu_act_unsigned),
+        .NPU_WEIGHT_UNSIGNED (npu_weight_unsigned),
+        .NPU_ACT_INT_FOUR_EN (npu_act_int4_en),
+        .NPU_PSUM_IN_SHIFT   (npu_psum_in_shift),
+        .NPU_PSUM_RDATA_MODE (npu_psum_rdata_mode),
         .NPU_XBAR_SEL        (npu_xbar_sel),
         .NPU_WEIGHT_SHIFT_EN (npu_weight_shift_en),
         .NPU_WEIGHT_IN       (npu_weight_in),
 
         .NPU_ADDR            (npu_addr),
         .NPU_WE              (npu_we),
+        .NPU_RE              (npu_re),
         .NPU_WDATA           (npu_wdata),
         .NPU_RDATA           (npu_rdata),
         .NPU_READ_BANK_SEL   (npu_read_bank_sel),
 
         .NPU_ACT_ADDR        (npu_act_addr),
+        .NPU_ACT_WADDR       (npu_act_waddr),
         .NPU_ACT_WE          (npu_act_we),
+        .NPU_ACT_RE          (npu_act_re),
         .NPU_ACT_WDATA       (npu_act_wdata),
-        .NPU_ACT_RDATA       (npu_act_rdata),
-        .NPU_OUT_ACT         (64'd0)
+        .NPU_ACT_RDATA       (npu_act_rdata)
     );
 
     // -------------------------------------------------------------------------
@@ -548,11 +565,11 @@ module efpga_subsystem_top #(
         .array_en            (npu_array_en),
         .psum_systolic_en    (npu_psum_systolic_en),
         .psum_lut_en         (npu_psum_lut_en),
-        .act_unsigned        (1'b0),
-        .weight_unsigned     (1'b0),
-        .act_int4_en         (1'b0),
-        .psum_in_shift       (2'b00),
-        .psum_rdata_mode     (2'b00),
+        .act_unsigned        (npu_act_unsigned),
+        .weight_unsigned     (npu_weight_unsigned),
+        .act_int4_en         (npu_act_int4_en),
+        .psum_in_shift       (npu_psum_in_shift),
+        .psum_rdata_mode     (npu_psum_rdata_mode),
         .weight_shift_en     (npu_weight_shift_en),
         .swap_weights        (npu_swap_weights),
         .psum_skew_en        (npu_psum_skew_en),
@@ -564,24 +581,24 @@ module efpga_subsystem_top #(
 
         // North (Tile_X5Y0_NPU_ACCUM_N) occupies the upper slice of eFPGA_top;
         // South (Tile_X5Y17_NPU_ACCUM_S) occupies the lower slice.
-        .psum_A_addr         ({1'b0, npu_addr[15:8]}),
+        .psum_A_addr         (npu_addr[17:9]),
         .psum_A_we           (npu_we[15:8]),
-        .psum_A_re           (1'b1),
+        .psum_A_re           (npu_re[1]),
         .psum_A_wdata        (npu_wdata[63:32]),
         .psum_A_read_bank_sel(npu_read_bank_sel[5:3]),
         .psum_A_rdata        (npu_rdata[63:32]),
 
-        .psum_B_addr         ({1'b0, npu_addr[7:0]}),
+        .psum_B_addr         (npu_addr[8:0]),
         .psum_B_we           (npu_we[7:0]),
-        .psum_B_re           (1'b1),
+        .psum_B_re           (npu_re[0]),
         .psum_B_wdata        (npu_wdata[31:0]),
         .psum_B_read_bank_sel(npu_read_bank_sel[2:0]),
         .psum_B_rdata        (npu_rdata[31:0]),
 
         .ext_act_sram_we     (npu_act_we),
-        .ext_act_sram_re     (8'hFF),
+        .ext_act_sram_re     (npu_act_re),
         .ext_act_sram_addr   (npu_act_addr_ext),
-        .ext_act_sram_waddr  (npu_act_addr_ext),
+        .ext_act_sram_waddr  (npu_act_waddr_ext),
         .ext_act_sram_wdata  (npu_act_wdata),
         .act_sram_rdata      (npu_act_rdata)
     );
