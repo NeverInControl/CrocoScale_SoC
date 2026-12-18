@@ -132,6 +132,30 @@ typedef volatile struct __attribute__((packed, aligned(4))) {
  * =============================================================================================== */
 
 /**
+ * @brief ConfigFSM state encodings reported in CONFIG_STATUS[6:5].
+ */
+enum efpga_config_fsm_state {
+    EFPGA_CONFIG_FSM_UNSYNCED             = 0U,         /**< Idle / awaiting SyncWord (0xFAB0_FAB1) */
+    EFPGA_CONFIG_FSM_SYNC_HEADER          = 1U,         /**< Reading frame address / desync header */
+    EFPGA_CONFIG_FSM_WRITE_DATA           = 2U,         /**< Shifting configuration frame payload words */
+    EFPGA_CONFIG_FSM_WAIT_STROBE          = 3U          /**< Backpressuring AXI while FrameStrobe settles */
+};
+
+/**
+ * @brief Bare-metal HAL status and error return codes.
+ */
+enum efpga_hal_err {
+    EFPGA_OK                              =  0,
+    EFPGA_ERR_INVALID_ARG                 = -1,
+    EFPGA_ERR_DECOUPLE_TIMEOUT            = -2,         /**< Decoupler did not settle or slot is live */
+    EFPGA_ERR_WORD_COUNT                  = -3,         /**< CONFIG_COUNT mismatch after streaming */
+    EFPGA_ERR_UART_BUSY                   = -4,         /**< External UART config active or preempted AXI */
+    EFPGA_ERR_CONFIG_INCOMPLETE           = -5,         /**< ConfigFSM did not complete cleanly */
+    EFPGA_ERR_FAULT_LOCKED                = -6,         /**< Latched PMP/WDOG faults prevented recoupling */
+    EFPGA_ERR_NOT_SUPPORTED               = -7          /**< Feature parameterized out in silicon */
+};
+
+/**
  * @brief CONFIG_STATUS register bit positions (mgr_base + 0x0010, RO).
  */
 enum efpga_config_status_bits {
@@ -140,7 +164,7 @@ enum efpga_config_status_bits {
     EFPGA_CONFIG_STATUS_AXI_CONFIGURED    = (1U << 2),  /**< Valid AXI bitstream completed since reset/clear (RO) */
     EFPGA_CONFIG_STATUS_UART_CONFIGURED   = (1U << 3),  /**< Valid UART bitstream completed since reset/clear (RO) */
     EFPGA_CONFIG_STATUS_LAST_SRC_UART     = (1U << 4),  /**< Source of last completed bitstream: 0 = AXI, 1 = UART (RO) */
-    EFPGA_CONFIG_STATUS_FSM_STATE_SHIFT   = 5U,         /**< Direct ConfigFSM state shift (0=UNSYNCED, 1=SYNC_HDR, 2=WRITE_DATA, 3=WAIT_STROBE) */
+    EFPGA_CONFIG_STATUS_FSM_STATE_SHIFT   = 5U,         /**< Direct ConfigFSM state shift (0..3) */
     EFPGA_CONFIG_STATUS_FSM_STATE_MASK    = (0x3U << 5) /**< Direct ConfigFSM state bitmask (RO) */
 };
 
@@ -271,6 +295,16 @@ typedef struct {
     uint16_t wdog_faults; /**< Raw universal watchdog fault bits (SLOT_STATUS[31:16] >> 16) */
 } efpga_subsystem_slot_state_t;
 
+typedef struct {
+    bool axi_in_progress;
+    bool uart_in_progress;
+    bool axi_configured;
+    bool uart_configured;
+    bool last_src_is_uart;
+    uint8_t fsm_state;    /**< enum efpga_config_fsm_state (0..3) */
+    uint32_t word_count;  /**< Running bitstream word counter from CONFIG_COUNT */
+} efpga_subsystem_config_status_t;
+
 /* ===============================================================================================
  * Driver API Functions
  * =============================================================================================== */
@@ -279,8 +313,10 @@ uint32_t efpga_subsystem_init(uintptr_t mgr_base);
 int efpga_subsystem_get_capabilities(uintptr_t mgr_base, efpga_subsystem_capabilities_t *caps);
 int efpga_subsystem_decouple(uintptr_t mgr_base, bool force, uint32_t timeout_cycles);
 void efpga_subsystem_recouple(uintptr_t mgr_base);
+int efpga_subsystem_recouple_checked(uintptr_t mgr_base, uint32_t timeout_cycles);
 
 int efpga_subsystem_load_bitstream(uintptr_t mgr_base, const uint8_t *bitstream_bytes, size_t byte_count);
+int efpga_subsystem_load_bitstream_dma_window(uintptr_t mgr_base, const uint32_t *words, size_t word_count);
 int efpga_subsystem_load_fragments(uintptr_t mgr_base,
                                    const efpga_subsystem_fragment_t *fragments,
                                    size_t num_fragments);
@@ -292,10 +328,16 @@ uint32_t efpga_subsystem_get_slot_reset(uintptr_t mgr_base);
 int efpga_subsystem_get_slot_state(uintptr_t mgr_base, efpga_subsystem_slot_state_t *state);
 void efpga_subsystem_clear_faults(uintptr_t mgr_base,
                                   bool clear_pmp_r, bool clear_pmp_w, bool clear_wdog);
+void efpga_subsystem_clear_fault_mask(uintptr_t mgr_base, uint32_t raw_w1c_mask);
 
+int efpga_subsystem_set_pmp_enable(uintptr_t mgr_base, bool enable);
 int efpga_subsystem_set_pmp_region(uintptr_t mgr_base, uint32_t region,
                                    uint32_t start_addr, uint32_t end_addr,
                                    bool read_en, bool write_en, bool req_priv, bool req_sec);
+int efpga_subsystem_set_wdog_enable(uintptr_t mgr_base, uint8_t wdog_mask);
+int efpga_subsystem_set_wb_bridges(uintptr_t mgr_base, bool wb_slave_en, bool wb_master_en);
+int efpga_subsystem_set_usr_irq_en(uintptr_t mgr_base, bool enable);
+int efpga_subsystem_set_pmod_en(uintptr_t mgr_base, bool enable);
 
 void efpga_subsystem_write_debug_io(uintptr_t mgr_base, uint32_t val);
 uint32_t efpga_subsystem_read_debug_io(uintptr_t mgr_base);
@@ -307,6 +349,10 @@ uint32_t efpga_subsystem_read_debug_io(uintptr_t mgr_base);
 int efpga_subsystem_set_dma_prot(uintptr_t mgr_base, uint8_t awprot, uint8_t arprot);
 int efpga_subsystem_get_dma_prot(uintptr_t mgr_base, uint8_t *awprot, uint8_t *arprot);
 
+int efpga_subsystem_get_config_status(uintptr_t mgr_base, efpga_subsystem_config_status_t *status);
+bool efpga_subsystem_is_uart_config_active(uintptr_t mgr_base);
+int efpga_subsystem_wait_config_idle(uintptr_t mgr_base, uint32_t timeout_cycles);
+const char *efpga_subsystem_fsm_state_str(uint8_t fsm_state);
 void efpga_subsystem_clear_config_status(uintptr_t mgr_base,
                                          bool clear_axi_configured,
                                          bool clear_uart_configured,
